@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dsjhc6hbfbanm"]
+
+[ext_resource type="Script" uid="uid://cr6sx4itfu1py" path="res://Mobs/MovableNpc.gd" id="1_xf5iw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xanw1"]
+radius = 0.4
+height = 2.6
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1s3lp"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:scale")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:state")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:mob_res")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:mob_pelt")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+
+[node name="default" type="CharacterBody3D" unique_id=1139549438 groups=["Players"]]
+script = ExtResource("1_xf5iw")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1787448852]
+path_desired_distance = 0.1
+avoidance_enabled = true
+max_speed = 15.0
+
+[node name="PlayerModel" type="Node3D" parent="." unique_id=1610931253]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=239643478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.30404, 0)
+shape = SubResource("CapsuleShape3D_xanw1")
+
+[node name="Optimizator" type="VisibleOnScreenNotifier3D" parent="." unique_id=1963712599]
+
+[node name="WalkSounds" type="AudioStreamPlayer3D" parent="." unique_id=2086278961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1150462, 0)
+max_distance = 128.0
+
+[node name="PlayerSync" type="MultiplayerSynchronizer" parent="." unique_id=839592560]
+replication_config = SubResource("SceneReplicationConfig_1s3lp")
+
+[connection signal="screen_entered" from="Optimizator" to="." method="_on_optimizator_screen_entered"]
+[connection signal="screen_exited" from="Optimizator" to="." method="_on_optimizator_screen_exited"]

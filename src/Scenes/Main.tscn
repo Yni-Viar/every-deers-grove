@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dxsf44qsq57c7"]
+
+[ext_resource type="Script" uid="uid://dbk8ucjn0hk41" path="res://Scripts/NetworkManager.gd" id="1_r150o"]
+
+[node name="Main" type="Node" unique_id=493000718]
+script = ExtResource("1_r150o")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2089447865]
+_spawnable_scenes = PackedStringArray("uid://b4wko43lk7l1q")
+spawn_path = NodePath("..")
+spawn_limit = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1095400674]
+visible = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1247240940]
+layout_mode = 2
+
+[node name="Name" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=509177730]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+placeholder_text = "Name"
+
+[node name="Password" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=930581432]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+placeholder_text = "Password"
+secret = true
+
+[node name="Join" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=653631947]
+layout_mode = 2
+text = "Join"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Join" to="." method="_on_join_pressed"]

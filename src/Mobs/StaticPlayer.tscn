@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://by5c7g15ljuta"]
+
+[ext_resource type="Script" uid="uid://bum6aqb17ug62" path="res://Mobs/StaticPlayer.gd" id="1_cfg1l"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j77eh"]
+radius = 32.0
+height = 96.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_roo0c"]
+size = Vector2(2, 2)
+
+[node name="StaticPlayer" type="Node3D" unique_id=1172382677]
+script = ExtResource("1_cfg1l")
+
+[node name="Head" type="Node3D" parent="." unique_id=1503279647]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0)
+
+[node name="UpperLook" type="Marker3D" parent="Head" unique_id=664127889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
+
+[node name="ThirdPerson" type="Marker3D" parent="Head" unique_id=26426894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.875)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=2011246397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
+cull_mask = 524287
+near = 0.031
+far = 512.0
+
+[node name="Optimizator" type="Area3D" parent="Head/Camera3D" unique_id=1610079605]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -16)
+collision_layer = 10
+collision_mask = 10
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Camera3D/Optimizator" unique_id=692297801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 0)
+shape = SubResource("CapsuleShape3D_j77eh")
+
+[node name="Overlays" type="Node3D" parent="Head/Camera3D" unique_id=1945423887]
+
+[node name="OverlayCompositor" type="MeshInstance3D" parent="Head/Camera3D/Overlays" unique_id=301700308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04)
+visible = false
+mesh = SubResource("QuadMesh_roo0c")
+skeleton = NodePath("../..")
+
+[node name="TintCompositor" type="MeshInstance3D" parent="Head/Camera3D/Overlays" unique_id=137808533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.035)
+visible = false
+mesh = SubResource("QuadMesh_roo0c")
+skeleton = NodePath("../..")
+
+[node name="Waypoint" type="Node3D" parent="." unique_id=1584282061]

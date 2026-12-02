@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dlmov5rebv5d"
+path="res://.godot/imported/detail.png-3ca7e8ad91420e8316641f2f6a3449cc.image"
+
+[deps]
+
+source_file="res://Assets/TerrainData/detail.png"
+dest_files=["res://.godot/imported/detail.png-3ca7e8ad91420e8316641f2f6a3449cc.image"]
+
+[params]
+

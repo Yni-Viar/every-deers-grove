@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ServerSettings" format=3 uid="uid://b2aaxgtpetwm8"]
+
+[ext_resource type="Script" uid="uid://c6nrklhmgef2j" path="res://Scripts/ResourceScripts/ServerSettingsRes.gd" id="1_nq0h1"]
+
+[resource]
+script = ExtResource("1_nq0h1")
+metadata/_custom_type_script = "uid://c6nrklhmgef2j"
