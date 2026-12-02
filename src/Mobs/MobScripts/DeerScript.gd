@@ -13,6 +13,7 @@ class_name CustomDeerScript
 
 @export var key: String = "":
 	set(val):
+		key = val
 		change_pelt()
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()

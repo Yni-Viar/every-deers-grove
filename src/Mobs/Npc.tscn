@@ -25,9 +25,13 @@ properties/4/replication_mode = 2
 properties/5/path = NodePath(".:mob_pelt")
 properties/5/spawn = true
 properties/5/replication_mode = 2
+properties/6/path = NodePath(".:abilities")
+properties/6/spawn = true
+properties/6/replication_mode = 2
 
 [node name="default" type="CharacterBody3D" unique_id=1139549438 groups=["Players"]]
 script = ExtResource("1_xf5iw")
+abilities = 1
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1787448852]
 path_desired_distance = 0.1

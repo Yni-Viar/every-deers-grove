@@ -20,8 +20,6 @@ signal fully_connected(id: int)
 			change_stream(val)
 		weather = val
 
-var current_look: Dictionary[String, Variant]
-
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 # Called when the node enters the scene tree for the first time.
@@ -106,22 +104,6 @@ func change_stream(state: Weather) -> void:
 
 func _on_close_pressed() -> void:
 	get_parent().exit()
-
-
-func _on_camera_toggle_pressed() -> void:
-	Input.action_press("toggle_mode")
-	await get_tree().process_frame
-	Input.action_release("toggle_mode")
-
-
-func _on_toggle_rain_pressed() -> void:
-	Input.action_press("rain")
-	await get_tree().process_frame
-	Input.action_release("rain")
-
-
-func _on_info_pressed() -> void:
-	$UI/Panel.visible = !$UI/Panel.visible
 
 ## Adds player to server.
 func add_player(id: int):

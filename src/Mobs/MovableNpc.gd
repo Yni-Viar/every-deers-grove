@@ -15,6 +15,12 @@ enum State {
 	WALKING,
 	RUNNING
 }
+
+enum Abilities {
+	NONE = 0,
+	MAGIC_BODY = 1
+}
+
 ## Mob to spawn
 @export var mob_res: String:
 	set(val):
@@ -33,6 +39,8 @@ enum State {
 			if get_node("PlayerModel").get_child_count() > 0:
 				if get_node("PlayerModel").get_child(0) is CustomDeerScript:
 					get_node("PlayerModel").get_child(0).key = mob_pelt
+					if get_tree().root.get_node("Main/Game").players_list.has(int(name)):
+						get_tree().root.get_node("Main/Game").players_list[int(name)]["pelt"] = mob_pelt
 ## Speed
 @export var character_speed: float = 4.0
 ## Path to the skeleton. Used for LookAt IK function.
@@ -60,6 +68,8 @@ enum State {
 			if get_node("PlayerModel").get_child_count() > 0:
 				if get_node("PlayerModel").get_child(0) is BaseMobScript:
 					get_node("PlayerModel").get_child(0).set_state(state)
+
+@export var abilities: Abilities = Abilities.NONE
 ## Applies height bugfix
 @export var apply_height_bugfix: bool = false
 ## How much the height of character will be decreased
@@ -176,3 +186,22 @@ func _on_optimizator_screen_exited() -> void:
 func on_map_updated(map: RID):
 	navigation_initialized = true
 	NavigationServer3D.map_changed.disconnect(on_map_updated)
+
+@rpc("any_peer", "call_local")
+func cast_ability(id: int, ability: Abilities) -> void:
+	match abilities:
+		Abilities.MAGIC_BODY:
+			if abilities == Abilities.MAGIC_BODY && get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModel") != null && get_node_or_null("PlayerModel"):
+				if get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModel").get_child_count() > 0 && get_node("PlayerModel").get_child_count() > 0:
+					if get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0) is CustomDeerScript && get_node("PlayerModel").get_child(0) is CustomDeerScript:
+						# First animation
+						get_node("PlayerModel").get_child(0).set_custom_state("MagicSpell")
+						await get_tree().create_timer(1.0).timeout
+						# Getting opponent's outfits
+						var available_outfits: Array[String] = get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).custom_body_materials.keys()
+						print(available_outfits)
+						#Cast it!
+						get_tree().root.get_node("Main/Game/Players/" + str(id)).mob_pelt = available_outfits[rng.randi_range(0, available_outfits.size() - 1)]
+						get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).set_custom_state("MagicSpell")
+						
+	
