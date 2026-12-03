@@ -98,6 +98,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 #@onready var anim = $AnimationTree as AnimationTree
 @onready var _nav_agent := $NavigationAgent3D as NavigationAgent3D
 
+## YNI VIAR!!! THIS IS MUST-HAVE TO MULTIPLAYER, or your player won't be authenticated...
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 
@@ -187,7 +188,8 @@ func on_map_updated(map: RID):
 	navigation_initialized = true
 	NavigationServer3D.map_changed.disconnect(on_map_updated)
 
-@rpc("any_peer", "call_local")
+## Cast magic
+@rpc("any_peer")
 func cast_ability(id: int, ability: Abilities) -> void:
 	match abilities:
 		Abilities.MAGIC_BODY:
@@ -199,7 +201,6 @@ func cast_ability(id: int, ability: Abilities) -> void:
 						await get_tree().create_timer(1.0).timeout
 						# Getting opponent's outfits
 						var available_outfits: Array[String] = get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).custom_body_materials.keys()
-						print(available_outfits)
 						#Cast it!
 						get_tree().root.get_node("Main/Game/Players/" + str(id)).mob_pelt = available_outfits[rng.randi_range(0, available_outfits.size() - 1)]
 						get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).set_custom_state("MagicSpell")

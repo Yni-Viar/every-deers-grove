@@ -2,9 +2,6 @@ extends Node3D
 class_name GameCore
 
 enum Weather {SUNNY, RAINING}
-
-signal fully_connected(id: int)
-
 ## Player scene, that will become a player afterwards
 @export var player_prefab: PackedScene
 ## List of the players
@@ -48,39 +45,18 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	pass
-	#if OS.get_name() != "Web" && OS.get_name() != "Android":
-		#if event.is_action_pressed("drag"):
-			#is_window_dragging = true
-			#mouse_offset = get_viewport().get_mouse_position()
-		#if event.is_action_released("drag"):
-			#is_window_dragging = false
-			#mouse_offset = Vector2.ZERO
-			#current_mouse_position = Vector2.ZERO
-		#if is_window_dragging:
-			#DisplayServer.window_set_position(current_mouse_position - mouse_offset)
-			#current_mouse_position = DisplayServer.mouse_get_position()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	pass
-	#if Input.is_action_just_pressed("regenerate") && OS.get_name() != "Web":
-		#$TerrainGenerator.clear()
-		#$TerrainGenerator.generate(true)
-	#if Input.is_action_just_pressed("rain") && OS.get_name() != "Web":
-		#if !is_raining:
-			#rain_weather()
-	#if DisplayServer.window_is_focused():
-		#if !$AudioStreamPlayer.playing:
-			#$AudioStreamPlayer.play()
-	#elif $AudioStreamPlayer.playing:
-		#$AudioStreamPlayer.stop()
 
-
+## Casts rain (unused)
 func rain_weather() -> void:
 	weather = Weather.RAINING
 	await get_tree().create_timer(90.0).timeout
 	weather = Weather.SUNNY
 
+## Weather controller (unused)
 func change_stream(state: Weather) -> void:
 	match state:
 		Weather.SUNNY:
@@ -112,32 +88,26 @@ func add_player(id: int):
 	player_scene = player_prefab.instantiate()
 	player_scene.name = str(id)
 	$Players.add_child(player_scene, true)
-	client_login(id, get_parent().player_name)
+	client_login(id)
 	print("Player " + str(id) + " has joined the server!")
 
 
 ## Removes the player from server
 func remove_player(id: int):
-	if get_node_or_null(str(id)) != null:
-		rpc_id(1, "_save_player", id, $Players.get_node(str(id)).mob_res, $Players.get_node(str(id)).mob_pelt, $Players.get_node(str(id)).global_position)
+	if $Players.get_node_or_null(str(id)) != null:
+		if multiplayer.is_server():
+			_save_player(id, $Players.get_node(str(id)).mob_pelt, $Players.get_node(str(id)).global_position)
 		$Players.get_node(str(id)).queue_free()
 		print("Player " + str(id) + " has left the server!")
 
+## Saves or loads player preferences on server.
 @rpc("any_peer")
-func client_login(id: int, incoming_name: String):
+func client_login(id: int):
 	if multiplayer.is_server():
 		if id != 1:
-			if get_parent()._server_settings_protected.has(incoming_name):
-				rpc_id(id, "spawn_player", id, get_parent()._server_settings_protected[incoming_name])
-			else:
-				var default_settings: Dictionary = {
-					"name": incoming_name,
-					"pelt": "default",
-					"deer_gender": false if rng.randi_range(0, 1) != 1 else true,
-					"position": [0.0, 23.0, 0.0]
-				}
-				get_parent()._server_settings_protected[incoming_name] = default_settings
-				rpc_id(id, "spawn_player", id, default_settings)
+			players_list[id] = get_parent()._server_settings_protected[get_parent()._auth_order[id]]
+			rpc_id(id, "spawn_player", id, get_parent()._server_settings_protected[get_parent()._auth_order[id]])
+			get_parent()._auth_order.erase(id)
 		else:
 			var default_settings: Dictionary = {
 				"name": "host",
@@ -147,6 +117,7 @@ func client_login(id: int, incoming_name: String):
 			}
 			spawn_player(id, default_settings)
 
+## Player spawn after auth.
 @rpc("any_peer", "call_local")
 func spawn_player(id: int, settings: Dictionary) -> void:
 	players_list[id] = settings
@@ -172,7 +143,7 @@ func set_player_class(player_name: String, deer_type: bool, deer_pelt: String, p
 	$Players.get_node(player_name).mob_pelt = deer_pelt
 
 
-
+## Join to the main server (not tested)
 func _on_join_pressed() -> void:
 	if !multiplayer.is_server():
 		get_parent().player_name = $UI/Panel/ScrollContainer/VBoxContainer/HBoxContainer/Name.text
@@ -182,9 +153,11 @@ func _on_join_pressed() -> void:
 		await get_tree().create_timer(0.375).timeout
 		get_tree().root.get_node("Main").join()
 
+## Saves player preferences on server
 @rpc("any_peer")
 func _save_player(id: int, deer_pelt: String, pos: Vector3):
 	players_list[id]["position"] = [pos.x, pos.y, pos.z]
 	players_list[id]["pelt"] = deer_pelt
 	get_parent()._server_settings_protected[players_list[id]["name"]] = players_list[id]
+	get_parent().save_player_data()
 	players_list.erase(str(id))

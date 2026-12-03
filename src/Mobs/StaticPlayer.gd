@@ -138,7 +138,7 @@ func interact(value: String) -> void:
 						if !player.is_multiplayer_authority():
 							if get_node(target_puppet_path).global_position.distance_to(player.global_position) < 8.0:
 								# Cast body magic
-								get_node(target_puppet_path).rpc("cast_ability", int(player.name), 1)
+								get_node(target_puppet_path).rpc_id(int(player.name), "cast_ability", int(player.name), 1)
 
 func rotate_player(event: InputEvent):
 	# Yni: Necessary to fix annoying bug on Android, when if you rotate screen, player began to move.

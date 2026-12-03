@@ -8,12 +8,10 @@ const main_server: ServerSettings = preload("res://Scripts/Resources/DefaultServ
 ## Server data
 static var server_settings: ServerSettings
 var _server_settings_internal: PackedByteArray = []
-var _server_settings_protected: Dictionary[String, Dictionary] = {}:
-	set(val):
-		_server_settings_protected = val
-		save_player_data()
+var _server_settings_protected: Dictionary = {}
 
-var _server_list: Dictionary[int, String] = {}
+var _auth_order: Dictionary[int, String] = {}
+
 ## Need for networking
 var peer: ENetMultiplayerPeer
 ## Scene file path
@@ -27,14 +25,22 @@ var password: String = ""
 
 var aes = AESContext.new()
 
+
+var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# alpha only
+	#load settings
 	if FileAccess.file_exists("user://server_settings.json"):
 		server_settings = ResourceStorage.load_resource("user://server_settings.json", "ServerSettings")
 	else:
 		server_settings = load("res://Scripts/Resources/DefaultServerSettings.tres")
 		ResourceStorage.save_resource("user://server_settings.json", server_settings)
+	if FileAccess.file_exists("user://server_settings_protected.json"):
+		var player_data: FileAccess = FileAccess.open("user://server_settings_protected.json", FileAccess.READ)
+		var data = JSON.parse_string(player_data.get_as_text())
+		if data is Dictionary:
+			_server_settings_protected = data
 	if FileAccess.file_exists("user://server_is_active.txt"):
 		var file: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.READ)
 		if file.get_as_text() == "Server":
@@ -86,20 +92,36 @@ func host():
 			var data = JSON.parse_string(decrypted.get_string_from_utf8())
 			if data != null:
 				if data is Dictionary:
+					# Login
 					if data.has(auth_data["username"]):
 						if int(data[auth_data["username"]]) == hash(auth_data["password"]):
+							# Use this to implement saving data on server
+							_auth_order[peer_id] = auth_data["username"]
 							authentication_successful = true
+					#Register
 					else:
 						data[auth_data["username"]] = hash(auth_data["password"])
 						save_data(JSON.stringify(data))
+						var default_settings: Dictionary = {
+							"name": auth_data["username"],
+							"pelt": "default",
+							"deer_gender": false if rng.randi_range(0, 1) != 1 else true,
+							"position": [0.0, 23.0, 0.0]
+						}
+						#Save preferences
+						_server_settings_protected[auth_data["username"]] = default_settings
+						save_player_data()
+						# Use this to implement saving data on server
+						_auth_order[peer_id] = auth_data["username"]
 						authentication_successful = true
+						
 		
 		# Tell the MultiplayerAPI that the authentication was successful
 		if authentication_successful:
 			multiplayer.complete_auth(peer_id)
 	load_game(scene_to_load)
-	var file: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
-	file.store_string("Server")
+	var file_signal: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
+	file_signal.store_string("Server")
 ## General join method.
 func join():
 	peer = ENetMultiplayerPeer.new()
@@ -110,6 +132,7 @@ func join():
 		# We have to set this on the client for the `peer_authenticating`
 		# signal to emit.
 		pass
+	# Auth sending
 	multiplayer.peer_authenticating.connect(func(peer_id: int):
 			var auth_data = {
 				"username": player_name,
@@ -166,6 +189,7 @@ func server_disconnected():
 		get_node("Game").queue_free()
 	loading = false
 	print("You are disconnected from the server.")
+	$VBoxContainer.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 ## Gets player's IP-address. PLEASE, CHECK CONSOLE FOR UNAUTHORIZED ACCESS
@@ -185,19 +209,21 @@ func get_version(compatible_version: PackedInt64Array):
 	for i in range(compatible_version.size()):
 		if compatible_version[i] != DATA_COMPATIBILITY[i]:
 			rpc_id(multiplayer.get_remote_sender_id(), "kick")
-## Sets server config.
-func set_data():
-	pass
 
-func _exit_tree() -> void:
-	exit()
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST, NOTIFICATION_CRASH:
+			exit()
 
+## Shutdown method
 func exit() -> void:
+	if !multiplayer.is_server():
+		server_disconnected()
 	var file: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
 	file.store_string("")
 	get_tree().quit()
 
-
+## Join to server via UI
 func _on_join_pressed() -> void:
 	$VBoxContainer.hide()
 	player_name = $VBoxContainer/HBoxContainer/Name.text
@@ -205,6 +231,7 @@ func _on_join_pressed() -> void:
 	server_settings = get_tree().root.get_node("Main").main_server
 	join()
 
+## Saves auth data
 func save_data(data: String):
 	var key: String = "123456789ABCDEF"
 	var result: PackedByteArray = data.to_utf8_buffer()
@@ -229,8 +256,8 @@ func save_data(data: String):
 	var db: FileAccess = FileAccess.open("user://server_settings_internal.bin", FileAccess.WRITE)
 	db.store_buffer(encrypted)
 
+## Save player preferences
 func save_player_data():
-	if multiplayer.is_server():
-		var data = JSON.stringify(_server_settings_protected)
-		var internal_data: FileAccess = FileAccess.open("user://server_settings_protected.json", FileAccess.WRITE)
-		internal_data.store_string(data)
+	var data = JSON.stringify(_server_settings_protected)
+	var internal_data: FileAccess = FileAccess.open("user://server_settings_protected.json", FileAccess.WRITE)
+	internal_data.store_string(data)

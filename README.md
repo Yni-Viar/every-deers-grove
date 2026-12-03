@@ -1,5 +1,13 @@
 # Project Everydeer
-Coming soon...
+This prototype is an online/multiplayer deer game, inspired by The Endless Forest by ToT.
+
+⚠️ This work **may be unstable**, since it is a prototype.
+
+## What's work
+
+- Multiplayer
+- Authentication and saving player data
+- Body magic
 
 [💳Support the author financially!](https://boosty.to/yniviar)
 
@@ -7,21 +15,14 @@ Coming soon...
 
 - 🐧Linux distributions from 2024 and newer
 
-   > x86-64 or arm64 binaries available
+   <!--> x86-64 or arm64 binaries available-->
 
 - 🪟Windows 10 (all updates (build 14393 and higher is recommended)) and 11 (all updates)
-   > x86-64 or arm64 binaries available
-
-   > You can still access Web version for Windows 7 - 8.1 by using Supermium.
+   <!--> x86-64 or arm64 binaries available-->
 
 - 🤖Android 7.0 and newer (mid-range device)
 
-   > arm64 and armv7 binaries available
-   
-
-- 🌐Modern browser (Chromium-based, Firefox and Edge)
-
-   > Some functionality is not available on Web, such as rain or re-generation, to not waste server resources.
+   <!--> arm64 and armv7 binaries available-->
 
 - 🖥️ Hardware requirements
    - OpenGL 3.3/ES 3.0 minimum, Vulkan support recommended
