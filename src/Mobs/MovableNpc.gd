@@ -13,7 +13,8 @@ class_name MovableNpc
 enum State {
 	IDLE,
 	WALKING,
-	RUNNING
+	RUNNING,
+	SPRINTING
 }
 
 enum Abilities {
@@ -29,18 +30,22 @@ enum Abilities {
 			if !mob_res.is_empty():
 				for child in get_node("PlayerModel").get_children():
 					child.queue_free()
-				var prefab: Node3D = load(mob_res).instantiate()
-				get_node("PlayerModel").add_child(prefab)
+				for i in range(-1, 2):
+					for j in range(-1, 2):
+						var prefab: Node3D = load(mob_res).instantiate()
+						get_node("PlayerModel").add_child(prefab)
+						prefab.global_position = Vector3(512.0 * i, 0.0, 512.0 * j)
 ## Outfit to apply
 @export var mob_pelt: String:
 	set(val):
 		mob_pelt = val
 		if get_node_or_null("PlayerModel") != null && mob_pelt != null:
 			if get_node("PlayerModel").get_child_count() > 0:
-				if get_node("PlayerModel").get_child(0) is CustomDeerScript:
-					get_node("PlayerModel").get_child(0).key = mob_pelt
-					if get_tree().root.get_node("Main/Game").players_list.has(int(name)):
-						get_tree().root.get_node("Main/Game").players_list[int(name)]["pelt"] = mob_pelt
+				for child in get_node("PlayerModel").get_children():
+					if child is CustomDeerScript:
+						child.key = mob_pelt
+				if get_tree().root.get_node("Main/Game").players_list.has(int(name)):
+					get_tree().root.get_node("Main/Game").players_list[int(name)]["pelt"] = mob_pelt
 ## Speed
 @export var character_speed: float = 4.0
 ## Path to the skeleton. Used for LookAt IK function.
@@ -66,8 +71,9 @@ enum Abilities {
 		state = val
 		if get_node_or_null("PlayerModel") != null:
 			if get_node("PlayerModel").get_child_count() > 0:
-				if get_node("PlayerModel").get_child(0) is BaseMobScript:
-					get_node("PlayerModel").get_child(0).set_state(state)
+				for child in get_node("PlayerModel").get_children():
+					if child is BaseMobScript:
+						child.set_state(state)
 
 @export var abilities: Abilities = Abilities.NONE
 ## Applies height bugfix
@@ -110,9 +116,9 @@ func _ready() -> void:
 	
 	if is_local_authority():
 		get_tree().root.get_node("Main/Game/StaticPlayer").target_puppet_path = get_path()
-	
+		NavigationServer3D.map_changed.connect(on_map_updated)
 	state = State.IDLE
-	NavigationServer3D.map_changed.connect(on_map_updated)
+	
 
 func is_local_authority() -> bool:
 	return $PlayerSync.get_multiplayer_authority() == multiplayer.get_unique_id()
@@ -149,9 +155,17 @@ func _physics_process(delta: float) -> void:
 
 func set_target_position(target_position: Vector3, hold: bool = false) -> void:
 	if is_local_authority():
+		if global_position.distance_to(target_position) > 12.0:
+			character_speed = 22.5
+		elif global_position.distance_to(target_position) > 6.0:
+			character_speed = 10.25
+		else:
+			character_speed = 4.0
 		_nav_agent.set_target_position(target_position)
 		# Change state
-		if character_speed > 10:
+		if character_speed > 20:
+			state = State.SPRINTING
+		elif character_speed > 10:
 			state = State.RUNNING
 		else:
 			state = State.WALKING
@@ -195,20 +209,23 @@ func cast_ability(id: int, ability: Abilities) -> void:
 		Abilities.MAGIC_BODY:
 			if abilities == Abilities.MAGIC_BODY && get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModel") != null && get_node_or_null("PlayerModel"):
 				if get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModel").get_child_count() > 0 && get_node("PlayerModel").get_child_count() > 0:
-					if get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0) is CustomDeerScript && get_node("PlayerModel").get_child(0) is CustomDeerScript:
-						# Wait for the first animation
-						rpc("cast_ability_effect", id, ability)
-						await get_tree().create_timer(1.0).timeout
-						# Getting opponent's outfits
-						var available_outfits: Array[String] = get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).custom_body_materials.keys()
-						#Cast it!
-						get_tree().root.get_node("Main/Game/Players/" + str(id)).mob_pelt = available_outfits[rng.randi_range(0, available_outfits.size() - 1)]
+					# Wait for the first animation
+					rpc("cast_ability_effect", id, ability)
+					await get_tree().create_timer(1.0).timeout
+					# Getting opponent's outfits
+					var available_outfits: Array[String] = get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).custom_body_materials.keys()
+					#Cast it!
+					get_tree().root.get_node("Main/Game/Players/" + str(id)).mob_pelt = available_outfits[rng.randi_range(0, available_outfits.size() - 1)]
 
 @rpc("any_peer", "call_local")
 func cast_ability_effect(id: int, ability: Abilities) -> void:
 	match abilities:
 		Abilities.MAGIC_BODY:
 			# First animation
-			get_node("PlayerModel").get_child(0).set_custom_state("MagicSpell")
+			for my_child in get_node("PlayerModel").get_children():
+				if my_child is CustomDeerScript:
+					my_child.set_custom_state("MagicSpell")
 			await get_tree().create_timer(1.0).timeout
-			get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).set_custom_state("MagicSpell")
+			for other_child in get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_children():
+				if other_child is CustomDeerScript:
+					other_child.set_custom_state("MagicSpell")

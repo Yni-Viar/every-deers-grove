@@ -8,8 +8,6 @@ enum Weather {SUNNY, RAINING}
 @export var players_list: Dictionary[int, Dictionary] = {}
 # Player tickets
 #@export var tickets: Array[int] = []
-## Prop registry
-@export var registry: GameRegistry
 
 @export var weather: Weather = Weather.SUNNY:
 	set(val):

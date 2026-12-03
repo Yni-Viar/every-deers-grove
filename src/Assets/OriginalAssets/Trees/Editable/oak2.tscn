@@ -80,11 +80,11 @@ radius = 1.4819336
 [node name="Tree" type="Node3D" parent="." unique_id=603861261]
 
 [node name="Mesh" type="MeshInstance3D" parent="Tree" unique_id=273584875]
-lod_bias = 2.0
+lod_bias = 0.75
 mesh = SubResource("ArrayMesh_opjwx")
 
 [node name="Mesh2" type="MeshInstance3D" parent="Tree" unique_id=477405580]
-lod_bias = 2.0
+lod_bias = 0.001
 mesh = SubResource("ArrayMesh_t0rp0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=773489380]

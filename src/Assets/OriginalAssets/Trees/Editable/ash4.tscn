@@ -81,11 +81,11 @@ radius = 1.4819336
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Tree" unique_id=1656590768]
-lod_bias = 2.0
+lod_bias = 0.75
 mesh = SubResource("ArrayMesh_u3exh")
 
 [node name="Mesh2" type="MeshInstance3D" parent="Tree" unique_id=1161972372]
-lod_bias = 2.0
+lod_bias = 0.001
 mesh = SubResource("ArrayMesh_ytsyv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=122562508]
