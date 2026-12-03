@@ -196,13 +196,19 @@ func cast_ability(id: int, ability: Abilities) -> void:
 			if abilities == Abilities.MAGIC_BODY && get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModel") != null && get_node_or_null("PlayerModel"):
 				if get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModel").get_child_count() > 0 && get_node("PlayerModel").get_child_count() > 0:
 					if get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0) is CustomDeerScript && get_node("PlayerModel").get_child(0) is CustomDeerScript:
-						# First animation
-						get_node("PlayerModel").get_child(0).set_custom_state("MagicSpell")
+						# Wait for the first animation
+						rpc("cast_ability_effect", id, ability)
 						await get_tree().create_timer(1.0).timeout
 						# Getting opponent's outfits
 						var available_outfits: Array[String] = get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).custom_body_materials.keys()
 						#Cast it!
 						get_tree().root.get_node("Main/Game/Players/" + str(id)).mob_pelt = available_outfits[rng.randi_range(0, available_outfits.size() - 1)]
-						get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).set_custom_state("MagicSpell")
-						
-	
+
+@rpc("any_peer", "call_local")
+func cast_ability_effect(id: int, ability: Abilities) -> void:
+	match abilities:
+		Abilities.MAGIC_BODY:
+			# First animation
+			get_node("PlayerModel").get_child(0).set_custom_state("MagicSpell")
+			await get_tree().create_timer(1.0).timeout
+			get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).set_custom_state("MagicSpell")

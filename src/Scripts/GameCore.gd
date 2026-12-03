@@ -29,19 +29,6 @@ func _ready() -> void:
 		for id in multiplayer.get_peers():
 			add_player(id)
 		add_player(1)
-	#if (OS.get_name() == "Android" || OS.get_name() == "Web") && InputMap.action_get_events("look").size() > 0:
-		#if OS.get_name() == "Android":
-			#InputMap.action_erase_event("look", InputMap.action_get_events("look")[0])
-		#else:
-			#$UI/HBoxContainer/Close.hide()
-			#$UI/HBoxContainer/Regenerate.hide()
-			#$UI/HBoxContainer/ToggleRain.hide()
-		#var event: InputEventMouseButton = InputEventMouseButton.new()
-		#event.button_index = MOUSE_BUTTON_LEFT
-		#InputMap.action_add_event("look", event)
-		#
-	#await get_tree().process_frame
-	#$TerrainGenerator.generate(true)
 
 func _input(event: InputEvent) -> void:
 	pass

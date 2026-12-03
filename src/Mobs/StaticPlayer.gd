@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_mode"):
 		toggle_switcher()
 		target_keyboard_position = Input.get_axis("move_forward", "move_backward")
-	if Input.is_action_just_pressed("look"):
+	if Input.is_action_just_pressed("click"):
 		interact("Point")
 	rotate_player_by_key(Vector2i(int(Input.is_action_just_pressed("camera_rotate_right")) - int(Input.is_action_just_pressed("camera_rotate_left")), 0))
 	if !target_puppet_path.is_empty():
