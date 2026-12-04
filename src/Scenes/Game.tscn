@@ -68,15 +68,6 @@ properties/0/path = NodePath(".:players_list")
 properties/0/spawn = true
 properties/0/replication_mode = 2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lkuj1"]
-size = Vector3(8, 64, 1024)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lklsk"]
-size = Vector3(0, 64, 1024)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ntbkr"]
-size = Vector3(1024, 64, 1)
-
 [sub_resource type="Resource" id="Resource_khs3t"]
 script = ExtResource("18_i0vto")
 mode = 0
@@ -1008,40 +999,6 @@ replication_config = SubResource("SceneReplicationConfig_acvyw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -383.384, 1.1990007, -117.64264)
 
 [node name="PartitionWorld" type="Node3D" parent="." unique_id=447636259]
-
-[node name="Edges" type="Node3D" parent="PartitionWorld" unique_id=1753247139]
-
-[node name="WrapTriggerEast" type="Area3D" parent="PartitionWorld/Edges" unique_id=1325570344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 513, 0, 0)
-collision_layer = 3
-collision_mask = 3
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PartitionWorld/Edges/WrapTriggerEast" unique_id=483138380]
-shape = SubResource("BoxShape3D_lkuj1")
-
-[node name="WrapTriggerWest" type="Area3D" parent="PartitionWorld/Edges" unique_id=661719944]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -513, 0, 0)
-collision_layer = 3
-collision_mask = 3
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PartitionWorld/Edges/WrapTriggerWest" unique_id=1360671563]
-shape = SubResource("BoxShape3D_lklsk")
-
-[node name="WrapTriggerNorth" type="Area3D" parent="PartitionWorld/Edges" unique_id=1536214473]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -513)
-collision_layer = 3
-collision_mask = 3
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PartitionWorld/Edges/WrapTriggerNorth" unique_id=1543869616]
-shape = SubResource("BoxShape3D_ntbkr")
-
-[node name="WrapTriggerSouth" type="Area3D" parent="PartitionWorld/Edges" unique_id=1284146417]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 513)
-collision_layer = 3
-collision_mask = 3
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PartitionWorld/Edges/WrapTriggerSouth" unique_id=1721955107]
-shape = SubResource("BoxShape3D_ntbkr")
 
 [node name="HTerrain_FullMesh" type="MeshInstance3D" parent="PartitionWorld" unique_id=211839296]
 visible = false
@@ -10659,7 +10616,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
 [connection signal="pressed" from="UI/HBoxContainer/Magic" to="UI" method="_on_magic_pressed"]
 [connection signal="pressed" from="UI/HBoxContainer/Info" to="UI" method="_on_info_pressed"]
 [connection signal="pressed" from="UI/Panel/ScrollContainer/VBoxContainer/HBoxContainer/Join" to="." method="_on_join_pressed"]
-[connection signal="body_entered" from="PartitionWorld/Edges/WrapTriggerEast" to="Controller" method="_on_wrap_trigger_east_body_entered"]
-[connection signal="body_entered" from="PartitionWorld/Edges/WrapTriggerWest" to="Controller" method="_on_wrap_trigger_west_body_entered"]
-[connection signal="body_entered" from="PartitionWorld/Edges/WrapTriggerNorth" to="Controller" method="_on_wrap_trigger_north_body_entered"]
-[connection signal="body_entered" from="PartitionWorld/Edges/WrapTriggerSouth" to="Controller" method="_on_wrap_trigger_south_body_entered"]

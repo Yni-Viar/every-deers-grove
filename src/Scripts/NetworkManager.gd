@@ -1,6 +1,8 @@
 extends Node
 class_name NetworkManager
 
+enum State {NONE, HOST, JOINING, JOINED}
+
 const DATA_COMPATIBILITY: PackedInt64Array = [0, 1, 0]
 
 const main_server: ServerSettings = preload("res://Scripts/Resources/DefaultServer.tres")
@@ -23,8 +25,9 @@ var player_name: String = ""
 ## Password
 var password: String = ""
 
-var aes = AESContext.new()
+var state: State = State.NONE
 
+var aes = AESContext.new()
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -68,6 +71,10 @@ func _process(delta: float) -> void:
 
 ## General host method.
 func host():
+	#prevent crashes
+	if state != State.NONE:
+		$VBoxContainer.show()
+		return
 	peer = ENetMultiplayerPeer.new()
 	peer.create_server(server_settings.port, server_settings.max_players)
 	if FileAccess.file_exists("user://server_settings_internal.bin"):
@@ -92,6 +99,13 @@ func host():
 			var data = JSON.parse_string(decrypted.get_string_from_utf8())
 			if data != null:
 				if data is Dictionary:
+					# Checks, if the version of client and server is equal.
+					if auth_data["version"] is Array:
+						for i in range(auth_data["version"].size()):
+							if auth_data["version"][i] != DATA_COMPATIBILITY[i]:
+								return
+					else:
+						return
 					# Login
 					if data.has(auth_data["username"]):
 						if int(data[auth_data["username"]]) == hash(auth_data["password"]):
@@ -122,8 +136,13 @@ func host():
 	load_game(scene_to_load)
 	var file_signal: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
 	file_signal.store_string("Server")
+	state = State.HOST
 ## General join method.
 func join():
+	#prevent crashes
+	if state != State.JOINING:
+		$VBoxContainer.show()
+		return
 	peer = ENetMultiplayerPeer.new()
 	peer.create_client(server_settings.ip_address, server_settings.port)
 	multiplayer.multiplayer_peer = peer
@@ -137,6 +156,7 @@ func join():
 			var auth_data = {
 				"username": player_name,
 				"password": password,
+				"version": DATA_COMPATIBILITY
 			}
 			multiplayer.send_auth(1, JSON.stringify(auth_data).to_utf8_buffer())
 
@@ -171,15 +191,16 @@ func prepare_level(scene: PackedScene):
 
 ## Emitted when successfully connected to server.
 func connected_to_server():
-	rpc_id(1, "get_version", DATA_COMPATIBILITY)
 	print("Connected to the server!")
+	state = State.JOINED
 
 ## Emitted when connection is failed.
 func connection_failed():
 	multiplayer.multiplayer_peer = null
 	peer.close()
-	print("Connection Failed!")
+	print("Connection failed!")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	state = State.NONE
 
 ## Emitted when server is disconnected.
 func server_disconnected():
@@ -191,6 +212,7 @@ func server_disconnected():
 	print("You are disconnected from the server.")
 	$VBoxContainer.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	state = State.NONE
 
 ## Gets player's IP-address. PLEASE, CHECK CONSOLE FOR UNAUTHORIZED ACCESS
 func get_peer(id: int):
@@ -203,12 +225,7 @@ func kick():
 	print("SECURITY WARNING!!! SOMEONE TRIED TO KICK A PLAYER")
 	server_disconnected()
 
-## Checks, if the version of client and server is equal.
-@rpc("any_peer")
-func get_version(compatible_version: PackedInt64Array):
-	for i in range(compatible_version.size()):
-		if compatible_version[i] != DATA_COMPATIBILITY[i]:
-			rpc_id(multiplayer.get_remote_sender_id(), "kick")
+
 
 func _notification(what: int) -> void:
 	match what:
@@ -225,11 +242,14 @@ func exit() -> void:
 
 ## Join to server via UI
 func _on_join_pressed() -> void:
-	$VBoxContainer.hide()
-	player_name = $VBoxContainer/HBoxContainer/Name.text
-	password = $VBoxContainer/HBoxContainer/Password.text
-	server_settings = get_tree().root.get_node("Main").main_server
-	join()
+	if state == State.NONE:
+		# prevent crashes
+		state = State.JOINING
+		$VBoxContainer.hide()
+		player_name = $VBoxContainer/HBoxContainer/Name.text
+		password = $VBoxContainer/HBoxContainer/Password.text
+		server_settings = get_tree().root.get_node("Main").main_server
+		join()
 
 ## Saves auth data
 func save_data(data: String):

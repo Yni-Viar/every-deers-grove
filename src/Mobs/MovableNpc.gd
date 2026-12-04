@@ -26,22 +26,22 @@ enum Abilities {
 @export var mob_res: String:
 	set(val):
 		mob_res = val
-		if get_node_or_null("PlayerModel") != null && mob_res != null:
+		if get_node_or_null("PlayerModels/PlayerModel") != null && mob_res != null:
 			if !mob_res.is_empty():
-				for child in get_node("PlayerModel").get_children():
+				for child in get_node("PlayerModels/PlayerModel").get_children():
 					child.queue_free()
 				for i in range(-1, 2):
 					for j in range(-1, 2):
 						var prefab: Node3D = load(mob_res).instantiate()
-						get_node("PlayerModel").add_child(prefab)
-						prefab.global_position = Vector3(512.0 * i, 0.0, 512.0 * j)
+						get_node("PlayerModels/PlayerModel").add_child(prefab)
+						prefab.position = Vector3(1024.0 * i, 0.0, 1024.0 * j)
 ## Outfit to apply
 @export var mob_pelt: String:
 	set(val):
 		mob_pelt = val
-		if get_node_or_null("PlayerModel") != null && mob_pelt != null:
-			if get_node("PlayerModel").get_child_count() > 0:
-				for child in get_node("PlayerModel").get_children():
+		if get_node_or_null("PlayerModels/PlayerModel") != null && mob_pelt != null:
+			if get_node("PlayerModels/PlayerModel").get_child_count() > 0:
+				for child in get_node("PlayerModels/PlayerModel").get_children():
 					if child is CustomDeerScript:
 						child.key = mob_pelt
 				if get_tree().root.get_node("Main/Game").players_list.has(int(name)):
@@ -69,9 +69,9 @@ enum Abilities {
 @export var state: State = State.IDLE:
 	set(val):
 		state = val
-		if get_node_or_null("PlayerModel") != null:
-			if get_node("PlayerModel").get_child_count() > 0:
-				for child in get_node("PlayerModel").get_children():
+		if get_node_or_null("PlayerModels/PlayerModel") != null:
+			if get_node("PlayerModels/PlayerModel").get_child_count() > 0:
+				for child in get_node("PlayerModels/PlayerModel").get_children():
 					if child is BaseMobScript:
 						child.set_state(state)
 
@@ -125,6 +125,7 @@ func is_local_authority() -> bool:
 
 func _physics_process(delta: float) -> void:
 	if is_local_authority():
+		wrap_player_around()
 		# Stop when platform is moving
 		if platform_moving:
 			state = State.IDLE
@@ -207,13 +208,13 @@ func on_map_updated(map: RID):
 func cast_ability(id: int, ability: Abilities) -> void:
 	match abilities:
 		Abilities.MAGIC_BODY:
-			if abilities == Abilities.MAGIC_BODY && get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModel") != null && get_node_or_null("PlayerModel"):
-				if get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModel").get_child_count() > 0 && get_node("PlayerModel").get_child_count() > 0:
+			if abilities == Abilities.MAGIC_BODY && get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModels/PlayerModel") != null && get_node_or_null("PlayerModels/PlayerModel") != null:
+				if get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModels/PlayerModel").get_child_count() > 0 && get_node("PlayerModels/PlayerModel").get_child_count() > 0:
 					# Wait for the first animation
 					rpc("cast_ability_effect", id, ability)
 					await get_tree().create_timer(1.0).timeout
 					# Getting opponent's outfits
-					var available_outfits: Array[String] = get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_child(0).custom_body_materials.keys()
+					var available_outfits: Array[String] = get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModels/PlayerModel").get_child(0).custom_body_materials.keys()
 					#Cast it!
 					get_tree().root.get_node("Main/Game/Players/" + str(id)).mob_pelt = available_outfits[rng.randi_range(0, available_outfits.size() - 1)]
 
@@ -222,10 +223,20 @@ func cast_ability_effect(id: int, ability: Abilities) -> void:
 	match abilities:
 		Abilities.MAGIC_BODY:
 			# First animation
-			for my_child in get_node("PlayerModel").get_children():
+			for my_child in get_node("PlayerModels/PlayerModel").get_children():
 				if my_child is CustomDeerScript:
 					my_child.set_custom_state("MagicSpell")
 			await get_tree().create_timer(1.0).timeout
-			for other_child in get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModel").get_children():
+			for other_child in get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModels/PlayerModel").get_children():
 				if other_child is CustomDeerScript:
 					other_child.set_custom_state("MagicSpell")
+
+func wrap_player_around() -> void:
+	if global_position.x > 512.0:
+		global_position.x -= 1024.0
+	elif global_position.x < -512.0:
+		global_position.x += 1024.0
+	if global_position.z > 512.0:
+		global_position.z -= 1024.0
+	elif global_position.z < -512.0:
+		global_position.z += 1024.0

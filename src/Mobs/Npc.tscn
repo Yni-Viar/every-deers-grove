@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dsjhc6hbfbanm"]
 
 [ext_resource type="Script" uid="uid://cr6sx4itfu1py" path="res://Mobs/MovableNpc.gd" id="1_xf5iw"]
+[ext_resource type="Script" uid="uid://cm2s5ws7sktpq" path="res://Mobs/PlayerModel.gd" id="2_uxrk1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xanw1"]
 radius = 0.4
@@ -39,7 +40,10 @@ abilities = 1
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1787448852]
 path_desired_distance = 0.1
 
-[node name="PlayerModel" type="Node3D" parent="." unique_id=1610931253]
+[node name="PlayerModels" type="Node" parent="." unique_id=1015923018]
+script = ExtResource("2_uxrk1")
+
+[node name="PlayerModel" type="Node3D" parent="PlayerModels" unique_id=1340617874]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=239643478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.30404, 0)

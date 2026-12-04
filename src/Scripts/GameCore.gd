@@ -111,7 +111,12 @@ func spawn_player(id: int, settings: Dictionary) -> void:
 	if spawn_point_array.size() != 3:
 		spawn_point = Vector3(0, 23, 0)
 	else:
-		spawn_point = Vector3(spawn_point_array[0], spawn_point_array[1], spawn_point_array[2])
+		var result: Vector3 = Vector3(spawn_point_array[0], spawn_point_array[1], spawn_point_array[2])
+		# Handle client crashes
+		if result.is_zero_approx():
+			spawn_point = Vector3(0, 23, 0)
+		else:
+			spawn_point = Vector3(spawn_point_array[0], spawn_point_array[1], spawn_point_array[2])
 	set_player_class(str(id), players_list[id]["deer_gender"], players_list[id]["pelt"], spawn_point)
 	for player in players_list:
 		if str(player) != str(multiplayer.get_unique_id()):
@@ -145,4 +150,4 @@ func _save_player(id: int, deer_pelt: String, pos: Vector3):
 	players_list[id]["pelt"] = deer_pelt
 	get_parent()._server_settings_protected[players_list[id]["name"]] = players_list[id]
 	get_parent().save_player_data()
-	players_list.erase(str(id))
+	players_list.erase(id)

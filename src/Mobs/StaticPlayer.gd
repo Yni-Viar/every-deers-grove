@@ -70,11 +70,14 @@ func _physics_process(delta: float) -> void:
 		interact("Point")
 	rotate_player_by_key(Vector2i(int(Input.is_action_just_pressed("camera_rotate_right")) - int(Input.is_action_just_pressed("camera_rotate_left")), 0))
 	if !target_puppet_path.is_empty():
-		# Apply bonus to Y coordinate if current_camera_mode is third person
-		if current_camera_mode == CameraMode.THIRD_PERSON:
-			global_position = get_node(target_puppet_path).global_position + Vector3(0, 2.5, 0)
+		if get_node_or_null(target_puppet_path) == null:
+			Settings.error_handler("Cannot attach camera to the deer!")
 		else:
-			global_position = get_node(target_puppet_path).global_position + Vector3(0, 3, 0)
+			# Apply bonus to Y coordinate if current_camera_mode is third person
+			if current_camera_mode == CameraMode.THIRD_PERSON:
+				global_position = get_node(target_puppet_path).global_position + Vector3(0, 2.5, 0)
+			else:
+				global_position = get_node(target_puppet_path).global_position + Vector3(0, 3, 0)
 	if !is_zero_approx(target_keyboard_position):
 		interact("InputMove")
 
