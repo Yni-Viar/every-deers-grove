@@ -8,6 +8,7 @@ This prototype is an online/multiplayer deer game, inspired by The Endless Fores
 - Multiplayer
 - Authentication and saving player data
 - Body magic
+- Map seamless looping.
 
 [💳Support the author financially!](https://boosty.to/yniviar)
 
