@@ -5,10 +5,12 @@ enum State {NONE, HOST, JOINING, JOINED}
 
 const DATA_COMPATIBILITY: PackedInt64Array = [0, 1, 0]
 
+const LOAD_SINGLE_THREADED_FALLBACK: bool = true
+
 const main_server: ServerSettings = preload("res://Scripts/Resources/DefaultServer.tres")
 
 ## Server data
-static var server_settings: ServerSettings
+var server_settings: ServerSettings
 var _server_settings_internal: PackedByteArray = []
 var _server_settings_protected: Dictionary = {}
 
@@ -17,7 +19,7 @@ var _auth_order: Dictionary[int, String] = {}
 ## Need for networking
 var peer: ENetMultiplayerPeer
 ## Scene file path
-var scene_to_load: String = "res://Scenes/Game.tscn"
+const scene_to_load: String = "res://Scenes/Game.tscn"
 ## need for loading screen
 var loading: bool = false
 ## Player name
@@ -44,10 +46,10 @@ func _ready() -> void:
 		var data = JSON.parse_string(player_data.get_as_text())
 		if data is Dictionary:
 			_server_settings_protected = data
-	if FileAccess.file_exists("user://server_is_active.txt"):
+	if FileAccess.file_exists("user://server_is_active.txt") && OS.get_name() != "Android":
 		var file: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.READ)
 		if file.get_as_text() == "Server":
-			$VBoxContainer.show()
+			$Control.show()
 		else:
 			host()
 	else:
@@ -67,13 +69,13 @@ func _process(delta: float) -> void:
 				#get_tree().root.get_node("Main/LoadingScreen/MainPanel/ProgressBar").value = 100
 				prepare_level(ResourceLoader.load_threaded_get(scene_to_load))
 			ResourceLoader.THREAD_LOAD_FAILED:
-				printerr("Could not load...")
+				Console.print_error("Could not load...", true)
 
 ## General host method.
 func host():
 	#prevent crashes
 	if state != State.NONE:
-		$VBoxContainer.show()
+		$Control.show()
 		return
 	peer = ENetMultiplayerPeer.new()
 	peer.create_server(server_settings.port, server_settings.max_players)
@@ -84,7 +86,7 @@ func host():
 		save_data(JSON.stringify({}))
 	multiplayer.multiplayer_peer = peer
 	# This goes after `multiplayer.multiplayer_peer = peer`.
-	multiplayer.auth_timeout = 7.0
+	multiplayer.auth_timeout = 16.0
 	multiplayer.auth_callback = func(peer_id: int, payload: PackedByteArray):
 		var authentication_successful: bool = false
 		var auth_data: Dictionary = JSON.parse_string(payload.get_string_from_utf8())
@@ -133,15 +135,18 @@ func host():
 		# Tell the MultiplayerAPI that the authentication was successful
 		if authentication_successful:
 			multiplayer.complete_auth(peer_id)
+	multiplayer.peer_connected.connect(add_player_server)
+	#multiplayer.peer_disconnected.connect(remove_player)
 	load_game(scene_to_load)
-	var file_signal: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
-	file_signal.store_string("Server")
+	if OS.get_name() != "Android":
+		var file_signal: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
+		file_signal.store_string("Server")
 	state = State.HOST
 ## General join method.
 func join():
 	#prevent crashes
 	if state != State.JOINING:
-		$VBoxContainer.show()
+		$Control.show()
 		return
 	peer = ENetMultiplayerPeer.new()
 	peer.create_client(server_settings.ip_address, server_settings.port)
@@ -176,8 +181,12 @@ func load_game(path: String):
 
 ## First part of client-side loading
 func load_level(path: String):
-	ResourceLoader.load_threaded_request(path)
-	loading = true
+	# Used in case of encountering Godot bug
+	if !LOAD_SINGLE_THREADED_FALLBACK:
+		ResourceLoader.load_threaded_request(path)
+		loading = true
+	else:
+		prepare_level(load(path))
 
 ## First part of client-side loading
 func prepare_level(scene: PackedScene):
@@ -191,14 +200,15 @@ func prepare_level(scene: PackedScene):
 
 ## Emitted when successfully connected to server.
 func connected_to_server():
-	print("Connected to the server!")
+	Console.print_info("Connected to the server!", true)
 	state = State.JOINED
 
 ## Emitted when connection is failed.
 func connection_failed():
 	multiplayer.multiplayer_peer = null
 	peer.close()
-	print("Connection failed!")
+	Console.print_info("Connection failed!", true)
+	$Control.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	state = State.NONE
 
@@ -209,8 +219,8 @@ func server_disconnected():
 	if get_node_or_null("Game") != null:
 		get_node("Game").queue_free()
 	loading = false
-	print("You are disconnected from the server.")
-	$VBoxContainer.show()
+	Console.print_info("You are disconnected from the server.", true)
+	$Control.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	state = State.NONE
 
@@ -240,16 +250,9 @@ func exit() -> void:
 	file.store_string("")
 	get_tree().quit()
 
-## Join to server via UI
-func _on_join_pressed() -> void:
-	if state == State.NONE:
-		# prevent crashes
-		state = State.JOINING
-		$VBoxContainer.hide()
-		player_name = $VBoxContainer/HBoxContainer/Name.text
-		password = $VBoxContainer/HBoxContainer/Password.text
-		server_settings = get_tree().root.get_node("Main").main_server
-		join()
+func add_player_server(id: int):
+	if peer != null && state == State.HOST:
+		peer.get_peer(id).set_timeout(16384.0, 24576.0, 32768.0)
 
 ## Saves auth data
 func save_data(data: String):
@@ -281,3 +284,26 @@ func save_player_data():
 	var data = JSON.stringify(_server_settings_protected)
 	var internal_data: FileAccess = FileAccess.open("user://server_settings_protected.json", FileAccess.WRITE)
 	internal_data.store_string(data)
+
+## Join to server via UI
+func _on_advanced_join_pressed() -> void:
+	if state == State.NONE:
+		# prevent crashes
+		state = State.JOINING
+		$Control.hide()
+		player_name = $Control/VBoxContainer/AdvancedLogin/HBoxContainer/Name.text
+		password = $Control/VBoxContainer/AdvancedLogin/HBoxContainer/Password.text
+		if $Control/VBoxContainer/AdvancedLogin/HBoxContainer/IPAddress != null && \
+		   $Control/VBoxContainer/AdvancedLogin/HBoxContainer/Port != null:
+			if $Control/VBoxContainer/AdvancedLogin/HBoxContainer/IPAddress.text != null && \
+			   $Control/VBoxContainer/AdvancedLogin/HBoxContainer/Port.text != null:
+				if !$Control/VBoxContainer/AdvancedLogin/HBoxContainer/IPAddress.text.is_empty() && \
+				   $Control/VBoxContainer/AdvancedLogin/HBoxContainer/Port.text.is_valid_int():
+					server_settings = ServerSettings.new()
+					server_settings.ip_address = $Control/VBoxContainer/AdvancedLogin/HBoxContainer/IPAddress.text
+					server_settings.port = int($Control/VBoxContainer/AdvancedLogin/HBoxContainer/Port.text)
+					ResourceStorage.save_resource("user://server_settings.json", server_settings)
+					join()
+					return
+		server_settings = get_tree().root.get_node("Main").main_server
+		join()

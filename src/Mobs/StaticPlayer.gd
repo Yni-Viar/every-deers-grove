@@ -26,6 +26,14 @@ var prev_x_coordinate: float = 0
 var scroll_factor: float = 1.0
 var transition: NodePath
 
+var photo_mode: bool = false:
+	set(val):
+		photo_mode = val
+		if get_node_or_null("Head/Camera3D") != null && get_node("Freecam/FreeCamera3D") != null:
+			$Head/Camera3D.current = !photo_mode
+			$Freecam/FreeCamera3D.current = photo_mode
+			$Freecam/FreeCamera3D.global_position = global_position
+
 # Used for keyboard navigation
 var target_keyboard_position: float = 0.0
 #Fixes keyboard animation glitch
@@ -66,8 +74,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_mode"):
 		toggle_switcher()
 		target_keyboard_position = Input.get_axis("move_forward", "move_backward")
-	if Input.is_action_just_pressed("click"):
-		interact("Point")
 	rotate_player_by_key(Vector2i(int(Input.is_action_just_pressed("camera_rotate_right")) - int(Input.is_action_just_pressed("camera_rotate_left")), 0))
 	if !target_puppet_path.is_empty():
 		if get_node_or_null(target_puppet_path) == null:
@@ -187,7 +193,7 @@ func preset_toggle_onstart(val: CameraMode):
 ## Toggle camera mode backend.
 func toggle_mode(mode: int):
 	if mode == 0 || mode >= CameraMode.SIZE:
-		printerr("Cannot specify incompatible mode")
+		Console.print_error("Cannot specify incompatible mode", true)
 	else:
 		match mode:
 			1:
@@ -197,7 +203,7 @@ func toggle_mode(mode: int):
 					transition = $Head/UpperLook.get_path()
 					current_camera_mode = CameraMode.UPPERLOOK
 				else:
-					printerr("camera_mode does not allow this mode")
+					Console.print_error("camera_mode does not allow this mode", true)
 			2:
 				if camera_mode == CameraMode.THIRD_PERSON || camera_mode == CameraMode.ALL:
 					#$Head/SpringArm3D.collision_mask = 1
@@ -205,7 +211,7 @@ func toggle_mode(mode: int):
 					transition = $Head/ThirdPerson.get_path()
 					current_camera_mode = CameraMode.THIRD_PERSON
 				else:
-					printerr("camera_mode does not allow this mode")
+					Console.print_error("camera_mode does not allow this mode", true)
 
 #func _on_optimizator_body_entered(body: Node3D) -> void:
 	#if body is MovableNpc:
@@ -215,3 +221,7 @@ func toggle_mode(mode: int):
 #func _on_optimizator_body_exited(body: Node3D) -> void:
 	#if body is MovableNpc:
 		#body.optimizator_paused = true
+
+func vocalize():
+	if get_node_or_null(target_puppet_path) != null:
+		get_node(target_puppet_path).rpc("vocalize")

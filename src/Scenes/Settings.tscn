@@ -1,0 +1,259 @@
+[gd_scene format=3 uid="uid://dyo4u3ig5wr1p"]
+
+[ext_resource type="Script" uid="uid://d25mymr53xn4q" path="res://Scripts/SettingsWindow.gd" id="1_yrknh"]
+[ext_resource type="Script" uid="uid://cuqie2ofws5qv" path="res://Scripts/SettingsUI.gd" id="3_mjqtt"]
+[ext_resource type="Script" uid="uid://burwwqf7eqpi5" path="res://Scripts/KeybindSetter.gd" id="5_mjqtt"]
+
+[node name="Settings" type="Window" unique_id=1544047678]
+auto_translate_mode = 1
+oversampling_override = 1.0
+title = "Settings"
+initial_position = 2
+size = Vector2i(800, 480)
+min_size = Vector2i(32, 32)
+script = ExtResource("1_yrknh")
+
+[node name="TextureRect" type="ColorRect" parent="." unique_id=499475517]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=749954069]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsUI" type="VBoxContainer" parent="ScrollContainer" unique_id=920894747]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
+script = ExtResource("3_mjqtt")
+
+[node name="Warning" type="Label" parent="ScrollContainer/SettingsUI" unique_id=1872208731]
+layout_mode = 2
+text = "SETTINGS_RESTART_NOTICE"
+
+[node name="GraphicsLabel" type="Label" parent="ScrollContainer/SettingsUI" unique_id=1384164794]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "GRAPHICS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="ScrollContainer/SettingsUI" unique_id=1371582274]
+layout_mode = 2
+text = "RENDERER_SELECT"
+
+[node name="Renderer" type="OptionButton" parent="ScrollContainer/SettingsUI" unique_id=74644345]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "OpenGL"
+popup/item_0/id = 0
+popup/item_1/text = "Forward Mobile"
+popup/item_1/id = 1
+popup/item_2/text = "Forward+"
+popup/item_2/id = 2
+
+[node name="QualityLabel" type="Label" parent="ScrollContainer/SettingsUI" unique_id=350212661]
+layout_mode = 2
+text = "QUALITY"
+
+[node name="GraphicQuality" type="OptionButton" parent="ScrollContainer/SettingsUI" unique_id=278311461]
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "Q_BEST_PERFORMANCE"
+popup/item_0/id = 0
+popup/item_1/text = "Q_PERFORMANT"
+popup/item_1/id = 1
+popup/item_2/text = "Q_QUALITY"
+popup/item_2/id = 3
+popup/item_3/text = "Q_BEST_QUALITY"
+popup/item_3/id = 4
+
+[node name="Glow" type="CheckButton" parent="ScrollContainer/SettingsUI" unique_id=1524139408]
+layout_mode = 2
+button_pressed = true
+text = "GLOW"
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/SettingsUI" unique_id=537686311]
+layout_mode = 2
+
+[node name="BasicReflection" type="CheckButton" parent="ScrollContainer/SettingsUI" unique_id=1574919891]
+layout_mode = 2
+button_pressed = true
+text = "REFLECTION_PROBE"
+
+[node name="FoldableContainer" type="FoldableContainer" parent="ScrollContainer/SettingsUI" unique_id=592907989]
+layout_mode = 2
+folded = true
+title = "INFO"
+
+[node name="Label" type="Label" parent="ScrollContainer/SettingsUI/FoldableContainer" unique_id=1936172491]
+visible = false
+layout_mode = 2
+text = "REFLECTION_PROBE_WARNING"
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer/SettingsUI" unique_id=1851949916]
+layout_mode = 2
+
+[node name="SSAO" type="CheckButton" parent="ScrollContainer/SettingsUI" unique_id=481917686]
+layout_mode = 2
+text = "SSAO"
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/SettingsUI" unique_id=147310933]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/SettingsUI" unique_id=1161960758]
+layout_mode = 2
+text = "TONEMAPPER_SELECT"
+
+[node name="Tonemapper" type="OptionButton" parent="ScrollContainer/SettingsUI" unique_id=1626548551]
+layout_mode = 2
+selected = 0
+item_count = 5
+popup/item_0/text = "TONEMAPPER_LINEAR"
+popup/item_0/id = 0
+popup/item_1/text = "TONEMAPPER_REINHARDT"
+popup/item_1/id = 1
+popup/item_2/text = "TONEMAPPER_FILMIC"
+popup/item_2/id = 2
+popup/item_3/text = "TONEMAPPER_ACES"
+popup/item_3/id = 3
+popup/item_4/text = "TONEMAPPER_AGX"
+popup/item_4/id = 4
+
+[node name="FoldableContainer2" type="FoldableContainer" parent="ScrollContainer/SettingsUI" unique_id=1499158503]
+layout_mode = 2
+folded = true
+title = "INFO"
+
+[node name="Label2" type="Label" parent="ScrollContainer/SettingsUI/FoldableContainer2" unique_id=1355671154]
+visible = false
+layout_mode = 2
+text = "TONEMAPPER_INFO"
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer/SettingsUI" unique_id=474138435]
+layout_mode = 2
+
+[node name="HalfResolution" type="CheckButton" parent="ScrollContainer/SettingsUI" unique_id=194556336]
+layout_mode = 2
+text = "HALF_RESOLUTION"
+
+[node name="FoldableContainer5" type="FoldableContainer" parent="ScrollContainer/SettingsUI" unique_id=2145343648]
+layout_mode = 2
+folded = true
+title = "INFO"
+
+[node name="Label2" type="Label" parent="ScrollContainer/SettingsUI/FoldableContainer5" unique_id=871741349]
+visible = false
+layout_mode = 2
+text = "HALF_RESOLUTION_INFO"
+
+[node name="HSeparator5" type="HSeparator" parent="ScrollContainer/SettingsUI" unique_id=405439181]
+layout_mode = 2
+
+[node name="SoundsLabel" type="Label" parent="ScrollContainer/SettingsUI" unique_id=1565733239]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SOUNDS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music" type="HBoxContainer" parent="ScrollContainer/SettingsUI" unique_id=1204235705]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/SettingsUI/Music" unique_id=1972509575]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+text = "MUSIC_VOLUME"
+
+[node name="MusicVolume" type="HSlider" parent="ScrollContainer/SettingsUI/Music" unique_id=1919382625]
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="KeybindingLabel" type="Label" parent="ScrollContainer/SettingsUI" unique_id=150226326]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "KEYBINDING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer/SettingsUI" unique_id=2071657998]
+custom_minimum_size = Vector2(768, 0)
+layout_mode = 2
+columns = 2
+script = ExtResource("5_mjqtt")
+
+[node name="CLabel" type="Label" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=1089198565]
+layout_mode = 2
+text = "CLICK"
+
+[node name="CButton" type="Button" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=365686545]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+
+[node name="CRLLabel" type="Label" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=1239308036]
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+text = "CAMERA_ROTATE_LEFT"
+
+[node name="CRLButton" type="Button" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=966789356]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+
+[node name="CRRLabel" type="Label" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=1463491591]
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+text = "CAMERA_ROTATE_RIGHT"
+
+[node name="CRRButton" type="Button" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=1540728860]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+
+[node name="TVMLabel" type="Label" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=697790106]
+layout_mode = 2
+text = "TOGGLE_VIEW_MODE"
+
+[node name="TVMButton" type="Button" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=1329364967]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+
+[node name="PMLabel" type="Label" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=441324864]
+layout_mode = 2
+text = "PHOTOMODE"
+
+[node name="PMButton" type="Button" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=2014240853]
+layout_mode = 2
+
+[node name="PLabel" type="Label" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=1527591095]
+layout_mode = 2
+text = "SCREENSHOT"
+
+[node name="PButton" type="Button" parent="ScrollContainer/SettingsUI/GridContainer" unique_id=1274402297]
+layout_mode = 2
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]
+[connection signal="item_selected" from="ScrollContainer/SettingsUI/Renderer" to="ScrollContainer/SettingsUI" method="_on_renderer_item_selected"]
+[connection signal="item_selected" from="ScrollContainer/SettingsUI/GraphicQuality" to="ScrollContainer/SettingsUI" method="_on_graphic_quality_item_selected"]
+[connection signal="toggled" from="ScrollContainer/SettingsUI/Glow" to="ScrollContainer/SettingsUI" method="_on_glow_toggled"]
+[connection signal="toggled" from="ScrollContainer/SettingsUI/BasicReflection" to="ScrollContainer/SettingsUI" method="_on_basic_reflection_toggled"]
+[connection signal="toggled" from="ScrollContainer/SettingsUI/SSAO" to="ScrollContainer/SettingsUI" method="_on_ssao_toggled"]
+[connection signal="item_selected" from="ScrollContainer/SettingsUI/Tonemapper" to="ScrollContainer/SettingsUI" method="_on_tonemapper_item_selected"]
+[connection signal="toggled" from="ScrollContainer/SettingsUI/HalfResolution" to="ScrollContainer/SettingsUI" method="_on_half_resolution_toggled"]
+[connection signal="drag_ended" from="ScrollContainer/SettingsUI/Music/MusicVolume" to="ScrollContainer/SettingsUI" method="_on_music_volume_drag_ended"]
+[connection signal="pressed" from="ScrollContainer/SettingsUI/GridContainer/CButton" to="ScrollContainer/SettingsUI/GridContainer" method="_on_c_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/SettingsUI/GridContainer/CRLButton" to="ScrollContainer/SettingsUI/GridContainer" method="_on_crl_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/SettingsUI/GridContainer/CRRButton" to="ScrollContainer/SettingsUI/GridContainer" method="_on_crr_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/SettingsUI/GridContainer/TVMButton" to="ScrollContainer/SettingsUI/GridContainer" method="_on_tvm_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/SettingsUI/GridContainer/PMButton" to="ScrollContainer/SettingsUI/GridContainer" method="_on_pm_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/SettingsUI/GridContainer/PButton" to="ScrollContainer/SettingsUI/GridContainer" method="_on_p_button_pressed"]

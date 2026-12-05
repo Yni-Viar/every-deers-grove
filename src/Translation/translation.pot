@@ -1,0 +1,163 @@
+# LANGUAGE translation for Project Everydeer for the following files:
+# res://Scenes/Game.tscn
+# res://Scenes/Main.tscn
+# res://Scenes/Settings.tscn
+#
+# Yni Viar <yniviar@outlook.com>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Project Everydeer\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+
+#: Scenes/Game.tscn
+msgid "LOGOUT"
+msgstr ""
+
+#: Scenes/Game.tscn
+msgid "SETTINGS"
+msgstr ""
+
+#: Scenes/Game.tscn
+msgid "OPEN_SETTINGS"
+msgstr ""
+
+#: Scenes/Main.tscn
+msgid "LOGIN_OR_REGISTER"
+msgstr ""
+
+#: Scenes/Main.tscn
+msgid "NAME"
+msgstr ""
+
+#: Scenes/Main.tscn
+msgid "PASSWORD"
+msgstr ""
+
+#: Scenes/Main.tscn
+msgid "IP_ADDRESS"
+msgstr ""
+
+#: Scenes/Main.tscn
+msgid "PORT"
+msgstr ""
+
+#: Scenes/Main.tscn
+msgid "JOIN"
+msgstr ""
+
+#: Scenes/Main.tscn
+msgid "CREDITS"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "GRAPHICS"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "RENDERER_SELECT"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "GLOW"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "REFLECTION_PROBE"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "INFO"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_SELECT"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_LINEAR"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_REINHARDT"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_FILMIC"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_ACES"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_AGX"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_INFO"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "HALF_RESOLUTION"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "HALF_RESOLUTION_INFO"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "SOUNDS"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "MUSIC_VOLUME"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "KEYBINDING"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "CLICK"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "CAMERA_ROTATE_LEFT"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "CAMERA_ROTATE_RIGHT"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "TOGGLE_VIEW_MODE"
+msgstr ""
+
+#: Scenes/Settings.tscn
+msgid "PHOTOMODE"
+msgstr ""
+
+msgid "SCREENSHOT"
+msgstr ""
+
+msgid "SETTINGS_RESTART_NOTICE"
+msgstr ""
+
+msgid "QUALITY"
+msgstr ""
+
+msgid "Q_BEST_PERFORMANCE"
+msgstr ""
+
+msgid "Q_PERFORMANT"
+msgstr ""
+
+msgid "Q_QUALITY"
+msgstr ""
+
+msgid "Q_BEST_QUALITY"
+msgstr ""

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dxsf44qsq57c7"]
 
 [ext_resource type="Script" uid="uid://dbk8ucjn0hk41" path="res://Scripts/NetworkManager.gd" id="1_r150o"]
+[ext_resource type="Texture2D" uid="uid://n2qkjurdgwov" path="res://UI/backgrounds/default_background.png" id="2_idj7w"]
+[ext_resource type="Script" uid="uid://d22s5k143atod" path="res://Scripts/Credits.gd" id="3_kln2b"]
 
 [node name="Main" type="Node" unique_id=493000718]
 script = ExtResource("1_r150o")
@@ -10,25 +12,80 @@ _spawnable_scenes = PackedStringArray("uid://b4wko43lk7l1q")
 spawn_path = NodePath("..")
 spawn_limit = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1095400674]
+[node name="Control" type="Control" parent="." unique_id=1821849466]
 visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1247240940]
+[node name="Background" type="TextureRect" parent="Control" unique_id=1554671947]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_idj7w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1095400674]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22200002
+anchor_right = 0.77800006
+anchor_bottom = 1.0
+offset_left = 0.25598145
+offset_right = -0.25604248
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AdvancedLogin" type="FoldableContainer" parent="Control/VBoxContainer" unique_id=1337461759]
+layout_mode = 2
+folded = true
+title = "LOGIN_OR_REGISTER"
+
+[node name="HBoxContainer" type="HFlowContainer" parent="Control/VBoxContainer/AdvancedLogin" unique_id=377565489]
+visible = false
 layout_mode = 2
 
-[node name="Name" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=509177730]
+[node name="Name" type="LineEdit" parent="Control/VBoxContainer/AdvancedLogin/HBoxContainer" unique_id=1835605679]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
-placeholder_text = "Name"
+placeholder_text = "NAME"
 
-[node name="Password" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=930581432]
+[node name="Password" type="LineEdit" parent="Control/VBoxContainer/AdvancedLogin/HBoxContainer" unique_id=1186362824]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
-placeholder_text = "Password"
+placeholder_text = "PASSWORD"
 secret = true
 
-[node name="Join" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=653631947]
+[node name="IPAddress" type="LineEdit" parent="Control/VBoxContainer/AdvancedLogin/HBoxContainer" unique_id=1075273418]
+custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-text = "Join"
+placeholder_text = "IP_ADDRESS"
 
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Join" to="." method="_on_join_pressed"]
+[node name="Port" type="LineEdit" parent="Control/VBoxContainer/AdvancedLogin/HBoxContainer" unique_id=1168299545]
+layout_mode = 2
+text = "7977"
+placeholder_text = "PORT"
+
+[node name="AdvancedJoin" type="Button" parent="Control/VBoxContainer/AdvancedLogin/HBoxContainer" unique_id=705597145]
+layout_mode = 2
+text = "JOIN"
+
+[node name="Credits" type="FoldableContainer" parent="Control/VBoxContainer" unique_id=1114741660]
+layout_mode = 2
+folded = true
+title = "CREDITS"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/VBoxContainer/Credits" unique_id=704667294]
+visible = false
+custom_minimum_size = Vector2(0, 384)
+layout_mode = 2
+bbcode_enabled = true
+horizontal_alignment = 1
+script = ExtResource("3_kln2b")
+
+[connection signal="pressed" from="Control/VBoxContainer/AdvancedLogin/HBoxContainer/AdvancedJoin" to="." method="_on_advanced_join_pressed"]

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SettingsResource" format=3 uid="uid://cnphnf33dulky"]
+
+[ext_resource type="Script" uid="uid://dmhkb8xf7ugt1" path="res://Scripts/SettingsResource/SettingsResource.gd" id="1_sdrh5"]
+
+[resource]
+script = ExtResource("1_sdrh5")
+glow = false
+graphic_quality = 1

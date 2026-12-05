@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SettingsResource" format=3 uid="uid://5vmsq8ced1dx"]
+
+[ext_resource type="Script" uid="uid://dmhkb8xf7ugt1" path="res://Scripts/SettingsResource/SettingsResource.gd" id="1_3rwax"]
+
+[resource]
+script = ExtResource("1_3rwax")
+ssao = true
+tonemapper = 4

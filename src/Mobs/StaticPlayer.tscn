@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://by5c7g15ljuta"]
 
 [ext_resource type="Script" uid="uid://bum6aqb17ug62" path="res://Mobs/StaticPlayer.gd" id="1_cfg1l"]
+[ext_resource type="Script" uid="uid://dxgnqbgfkcfxh" path="res://addons/SimpleFreeLookCamera/camera.gd" id="2_dweg8"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j77eh"]
 radius = 32.0
@@ -51,3 +52,9 @@ mesh = SubResource("QuadMesh_roo0c")
 skeleton = NodePath("../..")
 
 [node name="Waypoint" type="Node3D" parent="." unique_id=1584282061]
+
+[node name="Freecam" type="Node" parent="." unique_id=100802502]
+
+[node name="FreeCamera3D" type="Camera3D" parent="Freecam" unique_id=196832846]
+far = 480.0
+script = ExtResource("2_dweg8")

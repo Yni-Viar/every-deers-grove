@@ -1,10 +1,19 @@
 extends Control
 
+var input_amount: Dictionary[int, Vector2] = {}
+var dragged: bool = false
+var touchscreen_photomode_toggle_key: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("photomode"):
+		$HBoxContainer.visible = !$HBoxContainer.visible
+		$Panel.hide()
+		$FPSCounter.visible = !$FPSCounter.visible
+		get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode = !get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -23,3 +32,63 @@ func _on_info_pressed() -> void:
 
 func _on_magic_pressed() -> void:
 	get_parent().get_node("StaticPlayer").interact("BodyMagic")
+
+
+func _on_vocalize_pressed() -> void:
+	get_parent().get_node("StaticPlayer").vocalize()
+
+
+func _on_playable_area_gui_input(event: InputEvent) -> void:
+	if Settings.touchscreen:
+# BEGIN https://github.com/godotengine/godot-demo-projects/blob/master/mobile/multitouch_cubes/GestureArea.gd
+# Copyright (c) 2014-present Godot Engine contributors.
+# Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+# Licensed under MIT license
+		var finger_count := input_amount.size()
+
+		if finger_count == 0:
+			# No fingers => Accept press.
+			if event is InputEventScreenTouch:
+				if event.pressed:
+					# A finger started touching.
+
+					input_amount[event.index] = event.position
+
+		elif finger_count == 1:
+			# One finger => For rotating around X and Y.
+			# Accept one more press, unpress or drag.
+			if event is InputEventScreenTouch:
+				if input_amount.has(event.index):
+					# Only touching finger released.
+# END https://github.com/godotengine/godot-demo-projects/blob/master/mobile/multitouch_cubes/GestureArea.gd
+					if dragged:
+						dragged = false
+					else:
+						if get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode:
+							touchscreen_photomode_toggle_key = !touchscreen_photomode_toggle_key
+							get_tree().root.get_node("Main/Game/StaticPlayer/Freecam/FreeCamera3D")._w = touchscreen_photomode_toggle_key
+						else:
+							get_tree().root.get_node("Main/Game/StaticPlayer").interact("Point")
+# BEGIN https://github.com/godotengine/godot-demo-projects/blob/master/mobile/multitouch_cubes/GestureArea.gd
+# Copyright (c) 2014-present Godot Engine contributors.
+# Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+# Licensed under MIT license
+					input_amount.clear()
+
+			elif event is InputEventScreenDrag:
+				if input_amount.has(event.index):
+					# Touching finger dragged.
+# END https://github.com/godotengine/godot-demo-projects/blob/master/mobile/multitouch_cubes/GestureArea.gd
+					dragged = true
+					get_tree().root.get_node("Main/Game/StaticPlayer").rotate_player(event)
+	elif Input.is_action_pressed("click"):
+		get_tree().root.get_node("Main/Game/StaticPlayer").interact("Point")
+		Input.action_release("click")
+
+
+func _on_open_settings_pressed() -> void:
+	$Settings.show()
+
+
+func _on_photomode_pressed() -> void:
+	get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode = !get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode

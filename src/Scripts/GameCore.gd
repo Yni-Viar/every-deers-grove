@@ -1,7 +1,7 @@
 extends Node3D
 class_name GameCore
 
-enum Weather {SUNNY, RAINING}
+
 ## Player scene, that will become a player afterwards
 @export var player_prefab: PackedScene
 ## List of the players
@@ -9,16 +9,13 @@ enum Weather {SUNNY, RAINING}
 # Player tickets
 #@export var tickets: Array[int] = []
 
-@export var weather: Weather = Weather.SUNNY:
-	set(val):
-		if weather != val && weather != null:
-			change_stream(val)
-		weather = val
+
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	RenderingServer.viewport_set_measure_render_time(get_tree().root.get_viewport_rid(), true)
 	if multiplayer.is_server():
 		## Server methods
 		multiplayer.peer_connected.connect(add_player)
@@ -27,6 +24,7 @@ func _ready() -> void:
 		for id in multiplayer.get_peers():
 			add_player(id)
 		add_player(1)
+	initialize_graphics()
 
 func _input(event: InputEvent) -> void:
 	pass
@@ -34,34 +32,6 @@ func _input(event: InputEvent) -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	pass
-
-## Casts rain (unused)
-func rain_weather() -> void:
-	weather = Weather.RAINING
-	await get_tree().create_timer(90.0).timeout
-	weather = Weather.SUNNY
-
-## Weather controller (unused)
-func change_stream(state: Weather) -> void:
-	match state:
-		Weather.SUNNY:
-			$Rain.hide()
-			var tween: Tween = create_tween()
-			tween.tween_property($DirectionalLight3D, "light_color", Color(0.625, 0.625, 0.625, 1.0), 1.0)
-			tween.tween_property($AudioStreamPlayer, "volume_db", -64.0, 2.0)
-			await tween.finished
-			$AudioStreamPlayer.stream = load("res://Sounds/Ambient/159583__jonasrocha__amazon-forest.ogg")
-			tween = create_tween()
-			tween.tween_property($AudioStreamPlayer, "volume_db", -20.0, 2.0)
-		Weather.RAINING:
-			var tween: Tween = create_tween()
-			tween.tween_property($AudioStreamPlayer, "volume_db", -48.0, 1.0)
-			await tween.finished
-			$Rain.show()
-			$AudioStreamPlayer.stream = load("res://Sounds/Ambient/430765__joedeshon__long_easy_rain_08_cc0.ogg")
-			tween = create_tween()
-			tween.tween_property($DirectionalLight3D, "light_color", Color(0.973, 0.973, 0.918, 1.0), 1.0)
-			tween.tween_property($AudioStreamPlayer, "volume_db", 0.0, 2.0)
 
 func _on_close_pressed() -> void:
 	get_parent().exit()
@@ -74,7 +44,7 @@ func add_player(id: int):
 	player_scene.name = str(id)
 	$Players.add_child(player_scene, true)
 	client_login(id)
-	print("Player " + str(id) + " has joined the server!")
+	Console.print_info("Player " + str(id) + " has joined the server!", true)
 
 
 ## Removes the player from server
@@ -83,7 +53,7 @@ func remove_player(id: int):
 		if multiplayer.is_server():
 			_save_player(id, $Players.get_node(str(id)).mob_pelt, $Players.get_node(str(id)).global_position)
 		$Players.get_node(str(id)).queue_free()
-		print("Player " + str(id) + " has left the server!")
+		Console.print_info("Player " + str(id) + " has left the server!", true)
 
 ## Saves or loads player preferences on server.
 @rpc("any_peer")
@@ -131,17 +101,13 @@ func set_player_class(player_name: String, deer_type: bool, deer_pelt: String, p
 		$Players.get_node(player_name).mob_res = "res://Mobs/MobPrefabs/doe.tscn"
 	$Players.get_node(player_name).global_position = pos
 	$Players.get_node(player_name).mob_pelt = deer_pelt
+	if $Players.get_node(player_name).get_node_or_null("PlayerName") != null:
+		$Players.get_node(player_name).get_node("PlayerName").text = players_list[int(player_name)]["name"]
 
 
-## Join to the main server (not tested)
+## Despite the name, it actually logs out - to join another server
 func _on_join_pressed() -> void:
-	if !multiplayer.is_server():
-		get_parent().player_name = $UI/Panel/ScrollContainer/VBoxContainer/HBoxContainer/Name.text
-		get_parent().password = $UI/Panel/ScrollContainer/VBoxContainer/HBoxContainer/Password.text
-		get_tree().root.get_node("Main").server_settings = get_tree().root.get_node("Main").main_server
-		get_tree().root.get_node("Main").server_disconnected()
-		await get_tree().create_timer(0.375).timeout
-		get_tree().root.get_node("Main").join()
+	get_tree().root.get_node("Main").server_disconnected()
 
 ## Saves player preferences on server
 @rpc("any_peer")
@@ -151,3 +117,40 @@ func _save_player(id: int, deer_pelt: String, pos: Vector3):
 	get_parent()._server_settings_protected[players_list[id]["name"]] = players_list[id]
 	get_parent().save_player_data()
 	players_list.erase(id)
+
+func initialize_graphics() -> void:
+	# Enable or disable glow
+	$WeatherController/WorldEnvironment.environment.glow_enabled = Settings.setting_res.glow
+	# Enable SSAO
+	if RenderingServer.get_current_rendering_method() == "forward_plus" || \
+	 RenderingServer.get_current_rendering_method() == "gl_compatibility":
+		$WeatherController/WorldEnvironment.environment.ssao_enabled = Settings.setting_res.ssao
+	
+	$WeatherController/WorldEnvironment.environment.tonemap_mode = Settings.setting_res.tonemapper
+	if Settings.setting_res.tonemapper != Environment.TONE_MAPPER_LINEAR || \
+	 Settings.setting_res.tonemapper != Environment.TONE_MAPPER_AGX:
+		$WeatherController/WorldEnvironment.environment.tonemap_white = 2.0
+	else:
+		$WeatherController/WorldEnvironment.environment.tonemap_white = 1.0
+	
+	$WeatherController/WorldEnvironment.environment.ambient_light_color = Color(0.5, 0.5, 0.5)
+	
+	## Enable/disable reflection probes (cubemap)
+	for node in get_tree().get_nodes_in_group("ReflectionProbe"):
+		if node is ReflectionProbe:
+			if !Settings.setting_res.reflection_probe: # || Settings.setting_res.ssr:
+				node.hide()
+			else:
+				if node.visible:
+					Console.print_info("ReflectionProbe is shown on start! This make performance worse!", true)
+				node.max_distance = 56.0
+				
+				node.show()
+				
+				## Reflection probe generation workaround
+				const WAIT_PER_PROBE: int = 18
+				for i in WAIT_PER_PROBE:
+					await get_tree().process_frame
+
+func _on_settings_settings_changed() -> void:
+	initialize_graphics()

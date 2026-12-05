@@ -1,0 +1,184 @@
+# LANGUAGE translation for Project Everydeer for the following files:
+# res://Scenes/Game.tscn
+# res://Scenes/Main.tscn
+# res://Scenes/Settings.tscn
+#
+# Yni Viar <yniviar@outlook.com>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Project Everydeer\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.7\n"
+
+#: Scenes/Game.tscn
+msgid "LOGOUT"
+msgstr "Выйти из сервера"
+
+#: Scenes/Game.tscn
+msgid "SETTINGS"
+msgstr "Настройки"
+
+#: Scenes/Game.tscn
+msgid "OPEN_SETTINGS"
+msgstr "Открыть настройки"
+
+#: Scenes/Main.tscn
+msgid "LOGIN_OR_REGISTER"
+msgstr "Войти на сервер"
+
+#: Scenes/Main.tscn
+msgid "NAME"
+msgstr "Имя"
+
+#: Scenes/Main.tscn
+msgid "PASSWORD"
+msgstr "Пароль"
+
+#: Scenes/Main.tscn
+msgid "IP_ADDRESS"
+msgstr "IP адрес"
+
+#: Scenes/Main.tscn
+msgid "PORT"
+msgstr "Порт"
+
+#: Scenes/Main.tscn
+msgid "JOIN"
+msgstr "Войти"
+
+#: Scenes/Main.tscn
+msgid "CREDITS"
+msgstr "Титры"
+
+#: Scenes/Settings.tscn
+msgid "GRAPHICS"
+msgstr "Графика"
+
+#: Scenes/Settings.tscn
+msgid "RENDERER_SELECT"
+msgstr "Выбор отрисовщика"
+
+#: Scenes/Settings.tscn
+msgid "GLOW"
+msgstr "Свечение"
+
+#: Scenes/Settings.tscn
+msgid "REFLECTION_PROBE"
+msgstr "Базовые отражения"
+
+#: Scenes/Settings.tscn
+msgid "INFO"
+msgstr "[i] Заметка"
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_SELECT"
+msgstr "Выбор тонирования"
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_LINEAR"
+msgstr "Линейное тонирование"
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_REINHARDT"
+msgstr "Тонирование по Рейнхардту"
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_FILMIC"
+msgstr "Фильмовое тонирование"
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_ACES"
+msgstr "Тонирование ACES"
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_AGX"
+msgstr "Тонирование AGX"
+
+#: Scenes/Settings.tscn
+msgid "TONEMAPPER_INFO"
+msgstr ""
+"Тонирование меняет визуал игры.\n"
+"Линейное тонирование не делает никакого\n"
+"пост-процессинга и является самым быстрым\n"
+"при использовании.\n"
+"Тонирование по Рейнхардту медленнее, чем\n"
+"линейное тонирование\n"
+"Фильмовое тонирование медленнее, чем\n"
+"тонирование по Рейнхардту.\n"
+"Тонирование ACES медленнее, чем\n"
+"фильмовое тонирование.\n"
+"Тонирование AGX является самым новым и \n"
+"самым медленным."
+
+#: Scenes/Settings.tscn
+msgid "HALF_RESOLUTION"
+msgstr "Половинное разрешение"
+
+#: Scenes/Settings.tscn
+msgid "HALF_RESOLUTION_INFO"
+msgstr ""
+"Половинное разрешение может улучшить\n"
+"производительность с помощью уменьшения\n"
+"разрешения рендера, за счет качества игры."
+
+#: Scenes/Settings.tscn
+msgid "SOUNDS"
+msgstr "Звуки"
+
+#: Scenes/Settings.tscn
+msgid "MUSIC_VOLUME"
+msgstr "Громкость музыки"
+
+#: Scenes/Settings.tscn
+msgid "KEYBINDING"
+msgstr "Переназначение клавиш"
+
+#: Scenes/Settings.tscn
+msgid "CLICK"
+msgstr "Нажатие (не рекомендуется изменять)"
+
+#: Scenes/Settings.tscn
+msgid "CAMERA_ROTATE_LEFT"
+msgstr "Поворт камеры налево"
+
+#: Scenes/Settings.tscn
+msgid "CAMERA_ROTATE_RIGHT"
+msgstr "Поворот камеры направо"
+
+#: Scenes/Settings.tscn
+msgid "TOGGLE_VIEW_MODE"
+msgstr "Переключить вид камеры"
+
+#: Scenes/Settings.tscn
+msgid "PHOTOMODE"
+msgstr "Фоторежим"
+
+msgid "SCREENSHOT"
+msgstr "Снимок экрана"
+
+msgid "SETTINGS_RESTART_NOTICE"
+msgstr "Некоторые настройки требуют перезапуска игры!"
+
+msgid "QUALITY"
+msgstr "Качество графики"
+
+msgid "Q_BEST_PERFORMANCE"
+msgstr "Лучшая производительность"
+
+msgid "Q_PERFORMANT"
+msgstr "Производительный"
+
+msgid "Q_QUALITY"
+msgstr "Качество"
+
+msgid "Q_BEST_QUALITY"
+msgstr "Лучшее качество"

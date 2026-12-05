@@ -32,6 +32,9 @@ properties/6/replication_mode = 2
 properties/7/path = NodePath(".:character_speed")
 properties/7/spawn = true
 properties/7/replication_mode = 1
+properties/8/path = NodePath("PlayerName:text")
+properties/8/spawn = true
+properties/8/replication_mode = 2
 
 [node name="default" type="CharacterBody3D" unique_id=1139549438 groups=["Players"]]
 script = ExtResource("1_xf5iw")
@@ -54,8 +57,23 @@ shape = SubResource("CapsuleShape3D_xanw1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1150462, 0)
 max_distance = 128.0
 
+[node name="InteractSound" type="AudioStreamPlayer3D" parent="." unique_id=1657764983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0434375, 0)
+max_distance = 128.0
+
 [node name="PlayerSync" type="MultiplayerSynchronizer" parent="." unique_id=839592560]
 replication_config = SubResource("SceneReplicationConfig_1s3lp")
+
+[node name="PlayerName" type="Label3D" parent="." unique_id=1099317806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7843835, 0)
+visibility_range_end = 64.0
+pixel_size = 0.001
+billboard = 1
+double_sided = false
+fixed_size = true
+modulate = Color(0.56066513, 0.6456664, 1, 1)
+font_size = 64
+outline_size = 2
 
 [connection signal="screen_entered" from="Optimizator" to="." method="_on_optimizator_screen_entered"]
 [connection signal="screen_exited" from="Optimizator" to="." method="_on_optimizator_screen_exited"]
