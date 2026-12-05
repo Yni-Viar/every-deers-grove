@@ -38,7 +38,6 @@ script = ExtResource("1_xf5iw")
 abilities = 1
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1787448852]
-path_desired_distance = 0.1
 
 [node name="PlayerModels" type="Node" parent="." unique_id=1015923018]
 script = ExtResource("2_uxrk1")
