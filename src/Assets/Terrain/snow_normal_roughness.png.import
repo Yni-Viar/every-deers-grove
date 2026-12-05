@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://x5axkr5ebbrj"
-path.s3tc="res://.godot/imported/slot0_albedo_bump.png-51245355838c1193487b0548b47d0567.s3tc.ctex"
-path.etc2="res://.godot/imported/slot0_albedo_bump.png-51245355838c1193487b0548b47d0567.etc2.ctex"
+uid="uid://cmd7f2uff2bqa"
+path.s3tc="res://.godot/imported/snow_normal_roughness.png-e7c30a0cd4083a57b577757859b816f1.s3tc.ctex"
+path.etc2="res://.godot/imported/snow_normal_roughness.png-e7c30a0cd4083a57b577757859b816f1.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Terrain/slot0_albedo_bump.png"
-dest_files=["res://.godot/imported/slot0_albedo_bump.png-51245355838c1193487b0548b47d0567.s3tc.ctex", "res://.godot/imported/slot0_albedo_bump.png-51245355838c1193487b0548b47d0567.etc2.ctex"]
+source_file="res://Assets/Terrain/snow_normal_roughness.png"
+dest_files=["res://.godot/imported/snow_normal_roughness.png-e7c30a0cd4083a57b577757859b816f1.s3tc.ctex", "res://.godot/imported/snow_normal_roughness.png-e7c30a0cd4083a57b577757859b816f1.etc2.ctex"]
 
 [params]
 
@@ -39,4 +39,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

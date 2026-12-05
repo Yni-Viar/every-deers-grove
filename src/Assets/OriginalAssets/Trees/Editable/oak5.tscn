@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dntf54liybtu6"]
 
+[ext_resource type="Script" uid="uid://ix1mj07al45u" path="res://Scripts/Tree.gd" id="1_3304u"]
 [ext_resource type="Material" uid="uid://dscnoc1wefdvd" path="res://Assets/ThirdPartyAssets/Trees/oak_bark.tres" id="1_uw6rf"]
 [ext_resource type="Material" uid="uid://cam7pc17ymv8i" path="res://Assets/ThirdPartyAssets/Trees/oak_leaves.tres" id="2_pb0p0"]
 
@@ -76,6 +77,8 @@ height = 24.472656
 radius = 0.8417969
 
 [node name="AuxScene" type="StaticBody3D" unique_id=886125912]
+script = ExtResource("1_3304u")
+leaves = NodePath("Tree/Mesh2")
 
 [node name="Tree" type="Node3D" parent="." unique_id=141823795]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)

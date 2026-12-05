@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1d53loinslis"
-path.s3tc="res://.godot/imported/slot0_normal_roughness.png-bc6bd543099c4d360ca51d3d81952a54.s3tc.ctex"
-path.etc2="res://.godot/imported/slot0_normal_roughness.png-bc6bd543099c4d360ca51d3d81952a54.etc2.ctex"
+uid="uid://kj57yuutxcuo"
+path.s3tc="res://.godot/imported/ground_normal_roughness.png-e7ec4cd6abf32f57e02d6a59e2fbb069.s3tc.ctex"
+path.etc2="res://.godot/imported/ground_normal_roughness.png-e7ec4cd6abf32f57e02d6a59e2fbb069.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Terrain/slot0_normal_roughness.png"
-dest_files=["res://.godot/imported/slot0_normal_roughness.png-bc6bd543099c4d360ca51d3d81952a54.s3tc.ctex", "res://.godot/imported/slot0_normal_roughness.png-bc6bd543099c4d360ca51d3d81952a54.etc2.ctex"]
+source_file="res://Assets/Terrain/ground_normal_roughness.png"
+dest_files=["res://.godot/imported/ground_normal_roughness.png-e7ec4cd6abf32f57e02d6a59e2fbb069.s3tc.ctex", "res://.godot/imported/ground_normal_roughness.png-e7ec4cd6abf32f57e02d6a59e2fbb069.etc2.ctex"]
 
 [params]
 

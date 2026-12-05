@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sx6y4r8f45ql"
-path.s3tc="res://.godot/imported/slot1_albedo_bump.png-875ddb17a894c3edb39f4213b41d5645.s3tc.ctex"
-path.etc2="res://.godot/imported/slot1_albedo_bump.png-875ddb17a894c3edb39f4213b41d5645.etc2.ctex"
+uid="uid://ck6fu7yrw08jl"
+path.s3tc="res://.godot/imported/Game_slot0_albedo_bump.png-be69a883cae0b5c9dbd2e1d700bf6fcb.s3tc.ctex"
+path.etc2="res://.godot/imported/Game_slot0_albedo_bump.png-be69a883cae0b5c9dbd2e1d700bf6fcb.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Terrain/slot1_albedo_bump.png"
-dest_files=["res://.godot/imported/slot1_albedo_bump.png-875ddb17a894c3edb39f4213b41d5645.s3tc.ctex", "res://.godot/imported/slot1_albedo_bump.png-875ddb17a894c3edb39f4213b41d5645.etc2.ctex"]
+source_file="res://Assets/Terrain/Game_slot0_albedo_bump.png"
+dest_files=["res://.godot/imported/Game_slot0_albedo_bump.png-be69a883cae0b5c9dbd2e1d700bf6fcb.s3tc.ctex", "res://.godot/imported/Game_slot0_albedo_bump.png-be69a883cae0b5c9dbd2e1d700bf6fcb.etc2.ctex"]
 
 [params]
 

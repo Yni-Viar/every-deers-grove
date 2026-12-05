@@ -1,7 +1,7 @@
 extends Node3D
 class_name GameCore
 
-enum Weather {SUNNY, RAINING}
+
 ## Player scene, that will become a player afterwards
 @export var player_prefab: PackedScene
 ## List of the players
@@ -9,11 +9,7 @@ enum Weather {SUNNY, RAINING}
 # Player tickets
 #@export var tickets: Array[int] = []
 
-@export var weather: Weather = Weather.SUNNY:
-	set(val):
-		if weather != val && weather != null:
-			change_stream(val)
-		weather = val
+
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -34,34 +30,6 @@ func _input(event: InputEvent) -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	pass
-
-## Casts rain (unused)
-func rain_weather() -> void:
-	weather = Weather.RAINING
-	await get_tree().create_timer(90.0).timeout
-	weather = Weather.SUNNY
-
-## Weather controller (unused)
-func change_stream(state: Weather) -> void:
-	match state:
-		Weather.SUNNY:
-			$Rain.hide()
-			var tween: Tween = create_tween()
-			tween.tween_property($DirectionalLight3D, "light_color", Color(0.625, 0.625, 0.625, 1.0), 1.0)
-			tween.tween_property($AudioStreamPlayer, "volume_db", -64.0, 2.0)
-			await tween.finished
-			$AudioStreamPlayer.stream = load("res://Sounds/Ambient/159583__jonasrocha__amazon-forest.ogg")
-			tween = create_tween()
-			tween.tween_property($AudioStreamPlayer, "volume_db", -20.0, 2.0)
-		Weather.RAINING:
-			var tween: Tween = create_tween()
-			tween.tween_property($AudioStreamPlayer, "volume_db", -48.0, 1.0)
-			await tween.finished
-			$Rain.show()
-			$AudioStreamPlayer.stream = load("res://Sounds/Ambient/430765__joedeshon__long_easy_rain_08_cc0.ogg")
-			tween = create_tween()
-			tween.tween_property($DirectionalLight3D, "light_color", Color(0.973, 0.973, 0.918, 1.0), 1.0)
-			tween.tween_property($AudioStreamPlayer, "volume_db", 0.0, 2.0)
 
 func _on_close_pressed() -> void:
 	get_parent().exit()
