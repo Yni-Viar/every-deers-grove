@@ -84,7 +84,7 @@ func host():
 		save_data(JSON.stringify({}))
 	multiplayer.multiplayer_peer = peer
 	# This goes after `multiplayer.multiplayer_peer = peer`.
-	multiplayer.auth_timeout = 7.0
+	multiplayer.auth_timeout = 16.0
 	multiplayer.auth_callback = func(peer_id: int, payload: PackedByteArray):
 		var authentication_successful: bool = false
 		var auth_data: Dictionary = JSON.parse_string(payload.get_string_from_utf8())
@@ -133,6 +133,8 @@ func host():
 		# Tell the MultiplayerAPI that the authentication was successful
 		if authentication_successful:
 			multiplayer.complete_auth(peer_id)
+	multiplayer.peer_connected.connect(add_player_server)
+	#multiplayer.peer_disconnected.connect(remove_player)
 	load_game(scene_to_load)
 	var file_signal: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
 	file_signal.store_string("Server")
@@ -250,6 +252,10 @@ func _on_join_pressed() -> void:
 		password = $VBoxContainer/HBoxContainer/Password.text
 		server_settings = get_tree().root.get_node("Main").main_server
 		join()
+
+func add_player_server(id: int):
+	if peer != null && state == State.HOST:
+		peer.get_peer(id).set_timeout(16.0, 8.0, 32.0)
 
 ## Saves auth data
 func save_data(data: String):

@@ -7,8 +7,7 @@ enum Season {NONE, WINTER, SPRING, SUMMER, AUTUMN, CHRISTMAS, HALLOWEEN}
 
 @export var current_weather: Weather = Weather.SUNNY:
 	set(val):
-		if current_weather != val && current_weather != null:
-			change_stream(val)
+		change_stream(val)
 		current_weather = val
 
 @export var current_season: Season = Season.NONE
