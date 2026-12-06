@@ -113,12 +113,22 @@ func season_checker():
 				if node is HTerrain:
 					node.get_texture_set().set_texture(0, HTerrainTextureSet.TYPE_ALBEDO_BUMP, load("res://Assets/Terrain/snow_albedo_bump.png"))
 					node.get_texture_set().set_texture(0, HTerrainTextureSet.TYPE_NORMAL_ROUGHNESS, load("res://Assets/Terrain/snow_normal_roughness.png"))
+					node.get_texture_set().set_texture(1, HTerrainTextureSet.TYPE_ALBEDO_BUMP, load("res://Assets/Terrain/snow_albedo_bump.png"))
+					node.get_texture_set().set_texture(1, HTerrainTextureSet.TYPE_NORMAL_ROUGHNESS, load("res://Assets/Terrain/snow_normal_roughness.png"))
+					for child in node.get_children():
+						if child is HTerrainDetailLayer:
+							child.hide()
 		2:
 			current_season = Season.WINTER
 			for node in get_tree().get_nodes_in_group("Terrain"):
 				if node is HTerrain:
 					node.get_texture_set().set_texture(0, HTerrainTextureSet.TYPE_ALBEDO_BUMP, load("res://Assets/Terrain/snow_albedo_bump.png"))
 					node.get_texture_set().set_texture(0, HTerrainTextureSet.TYPE_NORMAL_ROUGHNESS, load("res://Assets/Terrain/snow_normal_roughness.png"))
+					node.get_texture_set().set_texture(1, HTerrainTextureSet.TYPE_ALBEDO_BUMP, load("res://Assets/Terrain/snow_albedo_bump.png"))
+					node.get_texture_set().set_texture(1, HTerrainTextureSet.TYPE_NORMAL_ROUGHNESS, load("res://Assets/Terrain/snow_normal_roughness.png"))
+					for child in node.get_children():
+						if child is HTerrainDetailLayer:
+							child.hide()
 		3, 4, 5:
 			current_season = Season.SPRING
 			for node in get_tree().get_nodes_in_group("Terrain"):
@@ -145,6 +155,8 @@ func season_checker():
 				if node is HTerrain:
 					node.get_texture_set().set_texture(0, HTerrainTextureSet.TYPE_ALBEDO_BUMP, load("res://Assets/Terrain/snow_albedo_bump.png"))
 					node.get_texture_set().set_texture(0, HTerrainTextureSet.TYPE_NORMAL_ROUGHNESS, load("res://Assets/Terrain/snow_normal_roughness.png"))
+					node.get_texture_set().set_texture(1, HTerrainTextureSet.TYPE_ALBEDO_BUMP, load("res://Assets/Terrain/snow_albedo_bump.png"))
+					node.get_texture_set().set_texture(1, HTerrainTextureSet.TYPE_NORMAL_ROUGHNESS, load("res://Assets/Terrain/snow_normal_roughness.png"))
 					for child in node.get_children():
 						if child is HTerrainDetailLayer:
 							child.hide()
