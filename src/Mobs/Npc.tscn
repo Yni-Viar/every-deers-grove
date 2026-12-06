@@ -54,6 +54,10 @@ shape = SubResource("CapsuleShape3D_xanw1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1150462, 0)
 max_distance = 128.0
 
+[node name="InteractSound" type="AudioStreamPlayer3D" parent="." unique_id=1657764983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0434375, 0)
+max_distance = 128.0
+
 [node name="PlayerSync" type="MultiplayerSynchronizer" parent="." unique_id=839592560]
 replication_config = SubResource("SceneReplicationConfig_1s3lp")
 

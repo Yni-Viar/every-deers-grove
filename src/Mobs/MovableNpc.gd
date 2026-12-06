@@ -83,14 +83,20 @@ enum Abilities {
 ## Is the character on moving platform (a workaround, since without this the NPC flies away)
 @export var platform_moving: bool = false
 
+## Elk sounds
+var elk_sounds: Array[String] = [
+	"res://Sounds/Cry/Elk/250189__hyperionn__elk-2_ccby4.ogg",
+	"res://Sounds/Cry/Elk/263489__lwdickens__elk1_cc0.ogg"
+]
+
+#var deer_sounds: Array[String] = ["res://Sounds/Cry/Deer/194927__soundmary__deer_ccby4.ogg"]
+
 var navigation_initialized: bool = false
 
 ## Just for optimization purposes
 ## E.g. wandering will be disabled, if npc is not visible
 var visible_on_screen: bool = false
 
-## Current dialogue
-var current_dialogue: int = 0
 ## Interval between re-calling target follow (only when they follow)
 var follow_update_timer: float = 1.0
 ## A workaround, where NPC cannot cross by NavigationLink, when something with navigation will move.
@@ -240,3 +246,14 @@ func wrap_player_around() -> void:
 		global_position.z -= 1024.0
 	elif global_position.z < -512.0:
 		global_position.z += 1024.0
+
+@rpc("any_peer", "call_local")
+func vocalize() -> void:
+	match mob_res:
+		"res://Mobs/MobPrefabs/Elk.tscn":
+			$InteractSound.stream = load("res://Sounds/Cry/Deer/194927__soundmary__deer_ccby4.ogg")
+			$InteractSound.play()
+		"res://Mobs/MobPrefabs/doe.tscn":
+			# This sound swap is by design
+			$InteractSound.stream = load(elk_sounds[rng.randi_range(0, elk_sounds.size() - 1)])
+			$InteractSound.play()

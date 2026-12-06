@@ -66,8 +66,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_mode"):
 		toggle_switcher()
 		target_keyboard_position = Input.get_axis("move_forward", "move_backward")
-	if Input.is_action_just_pressed("click"):
-		interact("Point")
 	rotate_player_by_key(Vector2i(int(Input.is_action_just_pressed("camera_rotate_right")) - int(Input.is_action_just_pressed("camera_rotate_left")), 0))
 	if !target_puppet_path.is_empty():
 		if get_node_or_null(target_puppet_path) == null:
@@ -215,3 +213,7 @@ func toggle_mode(mode: int):
 #func _on_optimizator_body_exited(body: Node3D) -> void:
 	#if body is MovableNpc:
 		#body.optimizator_paused = true
+
+func vocalize():
+	if get_node_or_null(target_puppet_path) != null:
+		get_node(target_puppet_path).rpc("vocalize")

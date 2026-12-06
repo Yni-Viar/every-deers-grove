@@ -10,6 +10,7 @@ This prototype is an online/multiplayer deer game, inspired by The Endless Fores
 - Body magic
 - Map seamless looping.
 - Day-night cycle, season and weather.
+- Deer vocalize.
 
 [💳Support the author financially!](https://boosty.to/yniviar)
 
@@ -92,5 +93,11 @@ Licensed under MIT License
 Proton Scatter
 (c) 2019 HungryProton
 Licensed under MIT License
+
+---
+
+Deer sound by soundmary
+One of the elk sounds by hyperionn
+Licensed under CC-BY 4.0
 
 ---
