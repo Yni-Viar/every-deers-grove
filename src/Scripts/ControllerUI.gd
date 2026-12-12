@@ -3,6 +3,7 @@ extends Control
 var input_amount: Dictionary[int, Vector2] = {}
 var dragged: bool = false
 var touchscreen_photomode_toggle_key: bool = false
+var cooldown: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -31,11 +32,19 @@ func _on_info_pressed() -> void:
 
 
 func _on_magic_pressed() -> void:
-	get_parent().get_node("StaticPlayer").interact("BodyMagic")
+	if !cooldown:
+		get_parent().get_node("StaticPlayer").interact("BodyMagic")
+		cooldown = true
+		await get_tree().create_timer(1.0).timeout
+		cooldown = false
 
 
 func _on_vocalize_pressed() -> void:
-	get_parent().get_node("StaticPlayer").vocalize()
+	if !cooldown:
+		get_parent().get_node("StaticPlayer").vocalize()
+		cooldown = true
+		await get_tree().create_timer(1.0).timeout
+		cooldown = false
 
 
 func _on_playable_area_gui_input(event: InputEvent) -> void:
