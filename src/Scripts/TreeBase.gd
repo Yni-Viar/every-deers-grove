@@ -13,3 +13,8 @@ func _ready() -> void:
 	if tree != null:
 		var child: Node3D = tree.instantiate()
 		add_child(child)
+	if get_tree().root.get_node_or_null("Main/Game/WeatherController") != null:
+		var current_season: WeatherController.Season = get_tree().root.get_node("Main/Game/WeatherController").current_season
+		if current_season == WeatherController.Season.WINTER_SOLSTICE:
+			if get_node_or_null("AriseParticles") != null:
+				$AriseParticles.show()

@@ -3,7 +3,7 @@ class_name WeatherController
 
 enum Weather {SUNNY, RAINING, SNOWING}
 
-enum Season {NONE, WINTER, SPRING, SUMMER, AUTUMN, CHRISTMAS, HALLOWEEN}
+enum Season {NONE, WINTER, SPRING, SUMMER, AUTUMN, CHRISTMAS, HALLOWEEN, WINTER_SOLSTICE}
 
 @export var current_weather: Weather = Weather.SUNNY:
 	set(val):
@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 func day_time():
 	$DirectionalLight3D.rotation_degrees.x = sun_rotation
 	# If night - do not show sun
-	if $DirectionalLight3D.rotation_degrees.x < 0 && $DirectionalLight3D.rotation_degrees.x > -180.0:
+	if $DirectionalLight3D.rotation_degrees.x < 0 && $DirectionalLight3D.rotation_degrees.x > -180.0 && current_season != Season.WINTER_SOLSTICE:
 		$DirectionalLight3D.show()
 	else:
 		$DirectionalLight3D.hide()
@@ -57,7 +57,13 @@ func day_time():
 	var fog_determiner: float = sin(abs($DirectionalLight3D.rotation.x))
 	if $DirectionalLight3D.rotation_degrees.x > 0.0 && $DirectionalLight3D.rotation_degrees.x < 180.0:
 		fog_determiner = 0.0
-	$WorldEnvironment.environment.fog_light_color = Color(0.518 * fog_determiner, 0.553 * fog_determiner, 0.608 * fog_determiner)
+	match current_season:
+		Season.HALLOWEEN:
+			$WorldEnvironment.environment.fog_light_color = Color(1.0 * fog_determiner, 0.5 * fog_determiner, 0.0)
+		Season.WINTER_SOLSTICE:
+			$WorldEnvironment.environment.fog_light_color = Color(0.0, 0.0, 0.0, 1.0)
+		_:
+			$WorldEnvironment.environment.fog_light_color = Color(0.518 * fog_determiner, 0.553 * fog_determiner, 0.608 * fog_determiner)
 	
 
 ## Weather controller
@@ -153,7 +159,11 @@ func season_checker():
 					node.get_texture_set().set_texture(0, HTerrainTextureSet.TYPE_ALBEDO_BUMP, load("res://Assets/Terrain/autumn_albedo_bump.png"))
 					node.get_texture_set().set_texture(0, HTerrainTextureSet.TYPE_NORMAL_ROUGHNESS, load("res://Assets/Terrain/autumn_normal_roughness.png"))
 		12:
-			current_season = Season.CHRISTMAS
+			var day: int = Time.get_datetime_dict_from_system()["day"]
+			if day == 21 || day == 22:
+				current_season = Season.WINTER_SOLSTICE
+			else:
+				current_season = Season.CHRISTMAS
 			for node in get_tree().get_nodes_in_group("Terrain"):
 				if node is HTerrain:
 					node.get_texture_set().set_texture(0, HTerrainTextureSet.TYPE_ALBEDO_BUMP, load("res://Assets/Terrain/snow_albedo_bump.png"))

@@ -8,6 +8,15 @@
 height = 24.472656
 radius = 0.7519531
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8b2fx"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+billboard_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_8b2fx"]
+material = SubResource("StandardMaterial3D_8b2fx")
+size = Vector2(0.063, 1)
+
 [node name="AuxScene" type="StaticBody3D" unique_id=1153357014]
 script = ExtResource("1_j5all")
 tree_lod_0 = ExtResource("2_8b2fx")
@@ -16,3 +25,15 @@ tree_lod_1 = ExtResource("3_6j22d")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=518057505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.222928, 0)
 shape = SubResource("CylinderShape3D_enf7f")
+
+[node name="AriseParticles" type="CPUParticles3D" parent="." unique_id=1551806474]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+lifetime = 2.0
+mesh = SubResource("QuadMesh_8b2fx")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.1
+emission_ring_radius = 1.75
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, 9.8, 0)

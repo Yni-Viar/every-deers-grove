@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://bwj2p320opd6q"]
+
+[ext_resource type="Script" uid="uid://dgqq1tf8prx5s" path="res://addons/proton_scatter/src/scatter.gd" id="1_pjm6k"]
+[ext_resource type="Script" uid="uid://ba8jou0xje0c7" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="2_n0rum"]
+[ext_resource type="Script" uid="uid://b5s7ggmsi8g5u" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="3_6fm3o"]
+[ext_resource type="Script" uid="uid://gjjh4mw1wn51" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="4_vb2da"]
+[ext_resource type="Script" uid="uid://b0332hlb7q5t1" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="5_vkuoy"]
+[ext_resource type="Script" uid="uid://dc4rwlje6dfca" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="6_4otky"]
+[ext_resource type="Script" uid="uid://it6ja2wjneak" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="7_krn01"]
+[ext_resource type="Script" uid="uid://c85i0481q4uog" path="res://addons/proton_scatter/src/scatter_item.gd" id="8_0v45p"]
+[ext_resource type="Script" uid="uid://dx7e7heldjwmg" path="res://addons/proton_scatter/src/scatter_shape.gd" id="9_5d7b5"]
+[ext_resource type="Script" uid="uid://stwgokpcvk0m" path="res://addons/proton_scatter/src/shapes/path_shape.gd" id="10_wi335"]
+
+[sub_resource type="Resource" id="Resource_d2qnj"]
+script = ExtResource("4_vb2da")
+amount = 64
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_oe47h"]
+script = ExtResource("5_vkuoy")
+position = Vector3(0.15, 0.15, 0.15)
+rotation = Vector3(0, 360, 0)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_fgmt2"]
+script = ExtResource("6_4otky")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+use_computeshader = false
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_pe1ys"]
+script = ExtResource("7_krn01")
+ray_length = 192.0
+ray_offset = 64.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_skrtx"]
+script = ExtResource("2_n0rum")
+stack = Array[ExtResource("3_6fm3o")]([SubResource("Resource_d2qnj"), SubResource("Resource_oe47h"), SubResource("Resource_fgmt2"), SubResource("Resource_pe1ys")])
+
+[sub_resource type="Curve3D" id="Curve3D_67i4f"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 140.16309, 2.2888184e-05, -421.33237, 0, 0, 0, 0, 0, 0, 106.72862, 2.2888184e-05, -356.71283, 0, 0, 0, 0, 0, 0, 40.143753, 2.2888184e-05, -331.055, 0, 0, 0, 0, 0, 0, -70.097626, 2.2888184e-05, -335.60693, 0, 0, 0, 0, 0, 0, -154.45612, 2.2888184e-05, -313.40765, 0, 0, 0, 0, 0, 0, -234.05954, 2.2888184e-05, -291.56232, 0, 0, 0, 0, 0, 0, -281.55396, 2.2888184e-05, -245.02544, 0, 0, 0, 0, 0, 0, -234.60239, -3.8146973e-06, -24.029865, 0, 0, 0, 0, 0, 0, -179.64534, -3.8146973e-06, -2.9166145, 0, 0, 0, 0, 0, 0, -138.0557, -3.8146973e-06, 144.0097, 0, 0, 0, 0, 0, 0, -177.36923, -3.8146973e-06, 178.44727, 0, 0, 0, 0, 0, 0, -180.70854, 2.2888184e-05, 244.9667, 0, 0, 0, 0, 0, 0, -227.16913, 2.2888184e-05, 369.37048, 0, 0, 0, 0, 0, 0, -234.53079, 2.2888184e-05, 441.51758, 0, 0, 0, 0, 0, 0, 367.3539, 2.2888184e-05, 444.5168, 0, 0, 0, 0, 0, 0, 360.2728, 2.2888184e-05, -543.46155, 0, 0, 0, 0, 0, 0, -236.32404, 2.2888184e-05, -541.8541, 0, 0, 0, 0, 0, 0, -275.05957, 2.2888184e-05, -416.39636, 0, 0, 0, 0, 0, 0, -283.1372, 2.2888184e-05, -336.5252, 0, 0, 0, 0, 0, 0, -280.89456, 2.2888184e-05, -322.6632, 0, 0, 0, 0, 0, 0, -228.85732, 2.2888184e-05, -351.14716, 0, 0, 0, 0, 0, 0, -139.38857, 2.2888184e-05, -366.25, 0, 0, 0, 0, 0, 0, -53.525826, 2.2888184e-05, -363.39142, 0, 0, 0, 0, 0, 0, 30.311447, 2.2888184e-05, -368.47144, 0, 0, 0, 0, 0, 0, 84.8392, 2.2888184e-05, -409.10083, 0, 0, 0, 0, 0, 0, 96.51848, 2.2888184e-05, -439.299, 0, 0, 0, 0, 0, 0, 123.92331, 2.2888184e-05, -451.70215),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 27
+
+[sub_resource type="Resource" id="Resource_ttstk"]
+script = ExtResource("10_wi335")
+curve = SubResource("Curve3D_67i4f")
+
+[sub_resource type="Resource" id="Resource_qndhn"]
+script = ExtResource("4_vb2da")
+amount = 64
+restrict_height = true
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_dqx6u"]
+script = ExtResource("5_vkuoy")
+position = Vector3(0.15, 0.15, 0.15)
+rotation = Vector3(0, 360, 0)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_lv6ye"]
+script = ExtResource("6_4otky")
+offset_step = 0.2
+consecutive_step_multiplier = 0.75
+use_computeshader = false
+restrict_height = true
+
+[sub_resource type="Resource" id="Resource_30ak5"]
+script = ExtResource("7_krn01")
+ray_length = 192.0
+ray_offset = 64.0
+remove_points_on_miss = false
+
+[sub_resource type="Resource" id="Resource_h7ljd"]
+script = ExtResource("2_n0rum")
+stack = Array[ExtResource("3_6fm3o")]([SubResource("Resource_qndhn"), SubResource("Resource_dqx6u"), SubResource("Resource_lv6ye"), SubResource("Resource_30ak5")])
+
+[sub_resource type="Curve3D" id="Curve3D_to5e4"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -251.45747, 2.2888184e-05, -542.0483, 0, 0, 0, 0, 0, 0, -294.41492, 2.2888184e-05, -428.79678, 0, 0, 0, 0, 0, 0, -296.3675, 2.2888184e-05, -327.26096, 0, 0, 0, 0, 0, 0, -333.46716, 2.2888184e-05, -270.63525, 0, 0, 0, 0, 0, 0, -382.28247, 2.2888184e-05, -440.51245, 0, 0, 0, 0, 0, 0, -425.23987, 2.2888184e-05, -438.55984, 0, 0, 0, 0, 0, 0, -341.2776, 2.2888184e-05, -139.81029, 0, 0, 0, 0, 0, 0, -440.86084, 2.2888184e-05, -141.7629, 0, 0, 0, 0, 0, 0, -477.96045, 2.2888184e-05, -188.62553, 0, 0, 0, 0, 0, 0, -528.72833, 2.2888184e-05, -174.95724, 0, 0, 0, 0, 0, 0, -544.3492, 2.2888184e-05, -118.3315, 0, 0, 0, 0, 0, 0, -493.5813, 2.2888184e-05, -75.374084, 0, 0, 0, 0, 0, 0, -446.71863, 2.2888184e-05, -110.52106, 0, 0, 0, 0, 0, 0, -341.2776, 2.2888184e-05, -114.426285, 0, 0, 0, 0, 0, 0, -313.94104, 2.2888184e-05, -40.227036, 0, 0, 0, 0, 0, 0, -348.21112, -3.8146973e-06, 65.34973, 0, 0, 0, 0, 0, 0, -322.84894, -3.8146973e-06, 149.43304, 0, 0, 0, 0, 0, 0, -230.7109, -3.8146973e-06, 176.61642, 0, 0, 0, 0, 0, 0, -202.63016, -3.8146973e-06, 227.45374, 0, 0, 0, 0, 0, 0, -220.53851, -3.8146973e-06, 276.60703, 0, 0, 0, 0, 0, 0, -229.6431, -3.8146973e-06, 321.35828, 0, 0, 0, 0, 0, 0, -249.36967, -3.8146973e-06, 370.65402, 0, 0, 0, 0, 0, 0, -251.61618, 2.2888184e-05, 444.3643, 0, 0, 0, 0, 0, 0, -629.68555, 2.2888184e-05, 439.80923, 0, 0, 0, 0, 0, 0, -627.408, 2.2888184e-05, -555.4697),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 25
+
+[sub_resource type="Resource" id="Resource_8jhm6"]
+script = ExtResource("10_wi335")
+curve = SubResource("Curve3D_to5e4")
+
+[node name="Christmas" type="Node3D" unique_id=1477864657]
+
+[node name="ProtonScatter" type="Node3D" parent="." unique_id=446158125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.63074, 8.397282, 49.24524)
+script = ExtResource("1_pjm6k")
+global_seed = 1225
+modifier_stack = SubResource("Resource_skrtx")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(512, 512, 512)
+metadata/_custom_type_script = "uid://dgqq1tf8prx5s"
+
+[node name="ScatterItem" type="Node3D" parent="ProtonScatter" unique_id=527264598]
+script = ExtResource("8_0v45p")
+source_scale_multiplier = 1.25
+path = "uid://brs43v0l4hlo2"
+
+[node name="ScatterShape" type="Node3D" parent="ProtonScatter" unique_id=1219288885]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("9_5d7b5")
+shape = SubResource("Resource_ttstk")
+
+[node name="ProtonScatter2" type="Node3D" parent="." unique_id=1652882883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.80298, 8.397282, 49.24524)
+script = ExtResource("1_pjm6k")
+global_seed = 1225
+modifier_stack = SubResource("Resource_h7ljd")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(512, 512, 512)
+metadata/_custom_type_script = "uid://dgqq1tf8prx5s"
+
+[node name="ScatterItem" type="Node3D" parent="ProtonScatter2" unique_id=196044939]
+script = ExtResource("8_0v45p")
+source_scale_multiplier = 1.25
+path = "uid://brs43v0l4hlo2"
+
+[node name="ScatterShape" type="Node3D" parent="ProtonScatter2" unique_id=666425439]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
+script = ExtResource("9_5d7b5")
+shape = SubResource("Resource_8jhm6")

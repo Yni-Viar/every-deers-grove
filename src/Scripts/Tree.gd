@@ -13,6 +13,6 @@ func _ready() -> void:
 
 func winter_tree():
 	if get_tree().root.get_node_or_null("Main/Game/WeatherController") != null && !leaves.is_empty() && falling_leaves:
-		var current_season: WeatherController.Season = get_tree().root.get_node_or_null("Main/Game/WeatherController").current_season
-		if current_season in [WeatherController.Season.AUTUMN, WeatherController.Season.WINTER, WeatherController.Season.HALLOWEEN, WeatherController.Season.CHRISTMAS]:
+		var current_season: WeatherController.Season = get_tree().root.get_node("Main/Game/WeatherController").current_season
+		if current_season in [WeatherController.Season.AUTUMN, WeatherController.Season.WINTER, WeatherController.Season.HALLOWEEN, WeatherController.Season.CHRISTMAS, WeatherController.Season.WINTER_SOLSTICE]:
 			get_node(leaves).hide()
