@@ -92,7 +92,7 @@ func _on_playable_area_gui_input(event: InputEvent) -> void:
 					get_tree().root.get_node("Main/Game/StaticPlayer").rotate_player(event)
 	elif Input.is_action_pressed("click"):
 		get_tree().root.get_node("Main/Game/StaticPlayer").interact("Point")
-		Input.action_release("click")
+		#Input.action_release("click")
 
 
 func _on_open_settings_pressed() -> void:
