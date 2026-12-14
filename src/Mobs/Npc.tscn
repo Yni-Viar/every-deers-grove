@@ -38,7 +38,6 @@ properties/8/replication_mode = 2
 
 [node name="default" type="CharacterBody3D" unique_id=1139549438 groups=["Players"]]
 script = ExtResource("1_xf5iw")
-abilities = 1
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1787448852]
 

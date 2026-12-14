@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://djuiuj8xtdenk" path="res://Scripts/TreeBase.gd" id="1_j5all"]
 [ext_resource type="PackedScene" uid="uid://cyh0ng12j2jit" path="res://Assets/OriginalAssets/Trees/Editable/LOD0/pine1.tscn" id="2_8b2fx"]
 [ext_resource type="PackedScene" uid="uid://ceheh7goq27ur" path="res://Assets/OriginalAssets/Trees/Editable/LOD1/pine_fallback1.tscn" id="3_6j22d"]
+[ext_resource type="Script" uid="uid://djy04c75lq2py" path="res://Scripts/Triggers/GiveMagicTrigger.gd" id="4_6j22d"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_enf7f"]
 height = 24.472656
@@ -17,6 +18,10 @@ billboard_mode = 2
 material = SubResource("StandardMaterial3D_8b2fx")
 size = Vector2(0.063, 1)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6j22d"]
+height = 24.472656
+radius = 3.0
+
 [node name="AuxScene" type="StaticBody3D" unique_id=1153357014]
 script = ExtResource("1_j5all")
 tree_lod_0 = ExtResource("2_8b2fx")
@@ -28,6 +33,7 @@ shape = SubResource("CylinderShape3D_enf7f")
 
 [node name="AriseParticles" type="CPUParticles3D" parent="." unique_id=1551806474]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+visible = false
 lifetime = 2.0
 mesh = SubResource("QuadMesh_8b2fx")
 emission_shape = 6
@@ -37,3 +43,20 @@ emission_ring_radius = 1.75
 emission_ring_inner_radius = 0.0
 emission_ring_cone_angle = 90.0
 gravity = Vector3(0, 9.8, 0)
+
+[node name="GiveMagicTrigger" type="Area3D" parent="." unique_id=26416120]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("4_6j22d")
+
+[node name="Timer" type="Timer" parent="GiveMagicTrigger" unique_id=1017903433]
+wait_time = 2.0
+one_shot = true
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="GiveMagicTrigger" unique_id=535551042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.222928, 0)
+shape = SubResource("CylinderShape3D_6j22d")
+
+[connection signal="body_entered" from="GiveMagicTrigger" to="GiveMagicTrigger" method="_on_body_entered"]
+[connection signal="body_exited" from="GiveMagicTrigger" to="GiveMagicTrigger" method="_on_body_exited"]
+[connection signal="timeout" from="GiveMagicTrigger/Timer" to="GiveMagicTrigger" method="_on_timer_timeout"]

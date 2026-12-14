@@ -1,4 +1,5 @@
 extends Node3D
+class_name FestiveDecorations
 
 @export var season: Array[WeatherController.Season]
 
@@ -13,5 +14,5 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+#func _process(delta: float) -> void:
+#	pass

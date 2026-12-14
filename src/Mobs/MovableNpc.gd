@@ -79,7 +79,15 @@ enum Abilities {
 					elif child is BaseMobScript:
 						child.set_state(state)
 
-@export var abilities: Abilities = Abilities.NONE
+@export var abilities: Abilities = Abilities.NONE:
+	set(val):
+		abilities = val
+		if get_tree().root.get_node_or_null("Main/Game/UI/HBoxContainer") != null && is_multiplayer_authority():
+			match abilities:
+				Abilities.MAGIC_BODY:
+					get_tree().root.get_node("Main/Game/UI/HBoxContainer/Magic").disabled = false
+				_:
+					get_tree().root.get_node("Main/Game/UI/HBoxContainer/Magic").disabled = true
 ## Applies height bugfix
 @export var apply_height_bugfix: bool = false
 ## How much the height of character will be decreased
@@ -214,8 +222,10 @@ func on_map_updated(map: RID):
 	NavigationServer3D.map_changed.disconnect(on_map_updated)
 
 ## Cast magic
-@rpc("any_peer")
+@rpc("any_peer", "call_local")
 func cast_ability(id: int, ability: Abilities) -> void:
+	if ability != abilities:
+		return
 	match abilities:
 		Abilities.MAGIC_BODY:
 			if get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModels/PlayerModel") != null && get_node_or_null("PlayerModels/PlayerModel") != null:
@@ -227,6 +237,7 @@ func cast_ability(id: int, ability: Abilities) -> void:
 					var available_outfits: Array[String] = get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModels/PlayerModel").get_child(0).custom_body_materials.keys()
 					#Cast it!
 					get_tree().root.get_node("Main/Game/Players/" + str(id)).mob_pelt = available_outfits[rng.randi_range(0, available_outfits.size() - 1)]
+					rpc("set_abilities", Abilities.NONE)
 
 @rpc("any_peer", "call_local")
 func cast_ability_effect(id: int, ability: Abilities) -> void:
@@ -265,3 +276,7 @@ func vocalize() -> void:
 @rpc("any_peer", "call_local")
 func clear_magic() -> void:
 	mob_pelt = "default"
+
+@rpc("any_peer", "call_local")
+func set_abilities(ability: Abilities) -> void:
+	abilities = ability

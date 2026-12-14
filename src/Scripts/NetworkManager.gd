@@ -252,7 +252,7 @@ func exit() -> void:
 
 func add_player_server(id: int):
 	if peer != null && state == State.HOST:
-		peer.get_peer(id).set_timeout(16384.0, 24576.0, 32768.0)
+		peer.get_peer(id).set_timeout(8192.0, 16384.0, 24576.0)
 
 ## Saves auth data
 func save_data(data: String):

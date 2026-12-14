@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://c221mv3w71dlt" path="res://UI/close_fa_pressed.svg" id="10_dahhg"]
 [ext_resource type="Script" uid="uid://w8wh7k2wjugh" path="res://Scripts/ControllerUI.gd" id="10_m15vq"]
 [ext_resource type="Texture2D" uid="uid://cdia2hnp7tce3" path="res://UI/vocalize.svg" id="12_t2joc"]
+[ext_resource type="Texture2D" uid="uid://du141x1cto6a0" path="res://UI/magic_body_disabled.svg" id="14_m15vq"]
 [ext_resource type="Texture2D" uid="uid://bpnomt6iejsi0" path="res://UI/settings_info.svg" id="14_wxwew"]
 [ext_resource type="Texture2D" uid="uid://bpyrn4kc5adth" path="res://UI/magic_body.svg" id="15_a05uw"]
 [ext_resource type="AudioStream" uid="uid://f2vhulsep5f6" path="res://Sounds/Ambient/430765__joedeshon__long_easy_rain_08_cc0.ogg" id="15_acvyw"]
@@ -53,6 +54,8 @@
 [ext_resource type="Texture2D" uid="uid://bo1fig0gqbuss" path="res://Assets/ThirdPartyAssets/AmbientCG_CC0/Snow006_2K-PNG_Roughness.png" id="52_34hf4"]
 [ext_resource type="Script" uid="uid://biy1vtrsywa84" path="res://Scripts/FestiveDecorations.gd" id="53_jamva"]
 [ext_resource type="PackedScene" uid="uid://c3g7svy8ec48c" path="res://Assets/OriginalAssets/01.tscn" id="54_34hf4"]
+[ext_resource type="PackedScene" uid="uid://dwbgg7cj4fjnw" path="res://Assets/VFX/MagicParticles.tscn" id="54_jamva"]
+[ext_resource type="Script" uid="uid://rx3phh5exyfe" path="res://Scenes/FestiveDecorationsWithPath.gd" id="54_m15vq"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_acvyw"]
 properties/0/path = NodePath(".:players_list")
@@ -306,6 +309,28 @@ instance_count = 35
 mesh = SubResource("ArrayMesh_8ekww")
 buffer = PackedFloat32Array(0.5724003, 0, -1.1112416, -52.128174, 0, 1.25, 0, 5.53281, 1.1112416, 0, 0.5724003, -16.529922, -1.2464604, 0, 0.09400235, -167.05472, 0, 1.25, 0, 10.731483, -0.09400235, 0, -1.2464604, 128.46036, -1.2350316, 0, 0.19286545, 176.14581, 0, 1.25, 0, 2.747326, -0.19286545, 0, -1.2350316, 111.13962, 0.65954244, 0, -1.0618398, 189.1534, 0, 1.25, 0, 3.6557884, 1.0618398, 0, 0.65954244, 29.101532, 0.8928759, 0, 0.8747986, -101.95633, 0, 1.25, 0, 13.689415, -0.8747986, 0, 0.8928759, 98.69919, 0.91175884, 0, -0.85509986, -86.796906, 0, 1.25, 0, 13.248344, 0.85509986, 0, 0.91175884, 224.61456, 0.85810995, 0, -0.9089265, -39.66626, 0, 1.25, 0, 9.21048, 0.9089265, 0, 0.85810995, 3.9395905, 0.42245552, 0, 1.1764486, -108.65695, 0, 1.25, 0, 13.219341, -1.1764486, 0, 0.42245552, 2.4468079, -0.44288898, 0, 1.1689094, -67.010864, 0, 1.25, 0, 8.020203, -1.1689094, 0, -0.44288898, 108.42148, 1.2461067, 0, -0.09857936, 33.68863, 0, 1.25, 0, 16.837906, 0.09857936, 0, 1.2461067, -178.44962, 1.1604128, 0, -0.46469587, -140.7421, 0, 1.25, 0, 12.084496, 0.46469587, 0, 1.1604128, -164.65872, 1.2498343, 0, -0.020352155, 79.21161, 0, 1.25, 0, 12.43285, 0.020352155, 0, 1.2498343, -187.57166, -0.44805217, 0, 1.1669401, 104.56949, 0, 1.25, 0, -5.558483, -1.1669401, 0, -0.44805217, -48.571106, -0.971807, 0, 0.7861877, -99.35959, 0, 1.25, 0, 13.494041, -0.7861877, 0, -0.971807, 105.642395, -0.966531, 0, 0.7926651, -177.12943, 0, 1.25, 0, 8.978992, -0.7926651, 0, -0.966531, -162.1912, -1.0408198, 0, 0.69223857, -54.936188, 0, 1.25, 0, 6.8694115, -0.69223857, 0, -1.0408198, 140.60248, -0.36088333, 0, 1.196772, 130.59961, 0, 1.25, 0, 15.700512, -1.196772, 0, -0.36088333, 49.640015, 1.1919584, 0, 0.3764773, -189.15341, 0, 1.25, 0, 8.978985, -0.3764773, 0, 1.1919584, 40.34323, -1.2048211, 0, 0.33302552, 90.33368, 0, 1.25, 0, -20.079868, -0.33302552, 0, -1.2048211, -99.76497, 0.7060775, 0, -1.0314817, -42.474182, 0, 1.25, 0, 4.8977623, 1.0314817, 0, 0.7060775, 188.87964, 0.28206816, 0, 1.2177593, -39.609802, 0, 1.25, 0, 12.453728, -1.2177593, 0, 0.28206816, -241.48041, -0.10750525, 0, 1.2453685, -41.930725, 0, 1.25, 0, 1.4269524, -1.2453685, 0, -0.10750525, -43.627304, 0.34778994, 0, 1.2006423, 57.410706, 0, 1.25, 0, 9.638035, -1.2006423, 0, 0.34778994, -107.47303, 0.17113201, 0, -1.2382301, -38.118347, 0, 1.25, 0, 6.679119, 1.2382301, 0, 0.17113201, 93.09888, 0.8987827, 0, 0.8687288, -100.26724, 0, 1.25, 0, 13.492912, -0.8687288, 0, 0.8987827, 109.78421, 0.413402, 0, 1.1796604, 100.50009, 0, 1.25, 0, 17.541569, -1.1796604, 0, 0.413402, 162.78943, -0.7566601, 0, 0.99497014, -0.96829224, 0, 1.25, 0, 9.9803505, -0.99497014, 0, -0.7566601, -86.86026, 0.9513975, 0, -0.8107668, 1.9553223, 0, 1.25, 0, 4.2495384, 0.8107668, 0, 0.9513975, 241.48044, -1.0274389, 0, 0.7119476, 31.404816, 0, 1.25, 0, 6.353451, -0.7119476, 0, -1.0274389, 32.49716, 0.054020837, 0, -1.2488321, -102.70029, 0, 1.25, 0, 10.222782, 1.2488321, 0, 0.054020837, -38.58397, -1.1002702, 0, -0.59321624, 87.65906, 0, 1.25, 0, -5.235821, 0.59321624, 0, -1.1002702, -124.35326, -0.65316767, 0, -1.065773, 28.365875, 0, 1.25, 0, 20.079868, 1.065773, 0, -0.65316767, -212.93506, 1.2499375, 0, -0.012496622, 99.1658, 0, 1.25, 0, 12.48922, 0.012496622, 0, 1.2499375, -166.31021, 1.1529609, 0, 0.48288837, -145.478, 0, 1.25, 0, 13.135429, -0.48288837, 0, 1.1529609, -223.92484, -0.2810281, 0, 1.2179997, -53.062714, 0, 1.25, 0, 5.385357, -1.2179997, 0, -0.2810281, 110.23132)
 
+[sub_resource type="Curve3D" id="Curve3D_m15vq"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -64.75218, 9.306946, -0.04978943, 0, 0, 0, 0, 0, 0, 11.157812, 21.98935, -1.4257507, 0, 0, 0, 0, 0, 0, 6.826311, 17.897217, 70.30263, 0, 0, 0, 0, 0, 0, 48.67124, 9.751205, 99.98616, 0, 0, 0, 0, 0, 0, 101.70677, 14.213501, 114.8351, 0, 0, 0, 0, 0, 0, 81.17619, 2.9470062, 180.55576, 0, 0, 0, 0, 0, 0, 164.51086, 37.188034, 193.98026, 0, 0, 0, 0, 0, 0, 183.04376, 47.94188, 158.73816, 0, 0, 0, 0, 0, 0, 208.8532, 55.475494, 109.56026, 0, 0, 0, 0, 0, 0, 230.39157, 45.869453, 51.979908, 0, 0, 0, 0, 0, 0, 170.21255, 21.240784, 15.591339, 0, 0, 0, 0, 0, 0, 197.98756, 10.842499, -30.864985, 0, 0, 0, 0, 0, 0, 246.6984, 14.768799, -28.002565, 0, 0, 0, 0, 0, 0, 189.57251, 0.8318939, -113.80846, 0, 0, 0, 0, 0, 0, 237.9391, 2.3443146, -151.74783, 0, 0, 0, 0, 0, 0, 295.97247, 11.399338, -134.72922, 0, 0, 0, 0, 0, 0, 272.70148, 12.302567, -92.90575, 0, 0, 0, 0, 0, 0, 310.91095, 24.150192, -57.245716, 0, 0, 0, 0, 0, 0, 398.20093, 9.640625, -94.133064, 0, 0, 0, 0, 0, 0, 387.23553, 5.714905, -146.89809, 0, 0, 0, 0, 0, 0, 348.8288, 9.383835, -177.31544, 0, 0, 0, 0, 0, 0, 332.59103, 8.92009, -210.12013, 0, 0, 0, 0, 0, 0, 337.56973, 4.87912, -247.3443, 0, 0, 0, 0, 0, 0, 319.67487, 11.532211, -287.07996, 0, 0, 0, 0, 0, 0, 294.0597, 16.964142, -336.07306, 0, 0, 0, 0, 0, 0, 268.73282, 16.792206, -395.74026, 0, 0, 0, 0, 0, 0, 186.29108, 8.641968, -415.90424, 0, 0, 0, 0, 0, 0, 180.40366, 9.243851, -362.60248, 0, 0, 0, 0, 0, 0, 130.82741, 2.9227905, -375.4604, 0, 0, 0, 0, 0, 0, 117.26715, 22.46991, -370.0285, 0, 0, 0, 0, 0, 0, 77.94034, 3.8347015, -376.24503, 0, 0, 0, 0, 0, 0, 25.952423, -0.88616943, -387.02774, 0, 0, 0, 0, 0, 0, -26.25692, 1.3287506, -382.4835, 0, 0, 0, 0, 0, 0, -129.45898, 13.492065, -432.89307, 0, 0, 0, 0, 0, 0, -145.89893, 21.51442, -383.63593, 0, 0, 0, 0, 0, 0, -229.8061, 15.45929, -393.83536, 0, 0, 0, 0, 0, 0, -288.03122, 13.1618805, -391.38104, 0, 0, 0, 0, 0, 0, -312.05032, 13.785187, -376.4726, 0, 0, 0, 0, 0, 0, -305.01804, 18.219849, -336.14066, 0, 0, 0, 0, 0, 0, -335.4041, 11.436844, -315.16806, 0, 0, 0, 0, 0, 0, -352.84485, 7.8620605, -386.5662, 0, 0, 0, 0, 0, 0, -320.96875, 6.7748566, -422.23462, 0, 0, 0, 0, 0, 0, -378.1399, 5.828476, -451.20767, 0, 0, 0, 0, 0, 0, -426.93622, 9.8975525, -429.1227, 0, 0, 0, 0, 0, 0, -416.19885, 15.668091, -334.7433, 0, 0, 0, 0, 0, 0, -385.19614, 11.959427, -281.1524, 0, 0, 0, 0, 0, 0, -338.19107, -1.2059631, -216.50093, 0, 0, 0, 0, 0, 0, -272.9188, 7.4983215, -165.02576, 0, 0, 0, 0, 0, 0, -310.16632, 12.047302, -121.15543, 0, 0, 0, 0, 0, 0, -297.89606, 19.524872, -70.549515, 0, 0, 0, 0, 0, 0, -250.80191, 21.9776, -58.921623, 0, 0, 0, 0, 0, 0, -237.06943, 21.216187, -1.4139252, 0, 0, 0, 0, 0, 0, -278.6265, 18.4487, 57.834602, 0, 0, 0, 0, 0, 0, -316.02377, 18.032166, 21.88732, 0, 0, 0, 0, 0, 0, -338.5735, 13.903107, -5.960821, 0, 0, 0, 0, 0, 0, -396.9079, 16.875916, -0.06803131, 0, 0, 0, 0, 0, 0, -420.12283, 18.59607, 51.445732, 0, 0, 0, 0, 0, 0, -392.30432, 16.432892, 76.00583, 0, 0, 0, 0, 0, 0, -365.1047, 8.908997, 108.12364, 0, 0, 0, 0, 0, 0, -337.18454, 10.1521, 82.015305, 0, 0, 0, 0, 0, 0, -289.3379, 14.016937, 110.78177, 0, 0, 0, 0, 0, 0, -319.32126, 8.015381, 161.60732, 0, 0, 0, 0, 0, 0, -360.59708, 6.2839355, 169.58896, 0, 0, 0, 0, 0, 0, -417.16525, 8.8905945, 143.38356, 0, 0, 0, 0, 0, 0, -465.47263, 7.271576, 166.53029, 0, 0, 0, 0, 0, 0, -448.11398, 14.2659, 206.25003, 0, 0, 0, 0, 0, 0, -405.33755, 13.049835, 225.42404, 0, 0, 0, 0, 0, 0, -351.29327, 6.9996643, 221.13171, 0, 0, 0, 0, 0, 0, -287.55814, 6.3079834, 209.26898, 0, 0, 0, 0, 0, 0, -234.22595, 10.92807, 224.13847, 0, 0, 0, 0, 0, 0, -194.37445, 19.049927, 257.56122, 0, 0, 0, 0, 0, 0, -240.36877, 10.75589, 286.12872, 0, 0, 0, 0, 0, 0, -305.6299, 7.9639587, 294.0224, 0, 0, 0, 0, 0, 0, -355.98767, 10.190765, 292.3036, 0, 0, 0, 0, 0, 0, -388.04523, 14.358612, 282.26788, 0, 0, 0, 0, 0, 0, -416.12497, 19.266724, 305.39355, 0, 0, 0, 0, 0, 0, -396.90753, 13.243347, 346.5042, 0, 0, 0, 0, 0, 0, -337.9311, 4.925476, 350.81775, 0, 0, 0, 0, 0, 0, -289.72226, 3.8846436, 345.254, 0, 0, 0, 0, 0, 0, -269.57455, 6.307434, 300.8083, 0, 0, 0, 0, 0, 0, -221.3675, 16.08371, 305.101, 0, 0, 0, 0, 0, 0, -241.65411, 10.593567, 347.27307, 0, 0, 0, 0, 0, 0, -313.39154, 1.3779297, 385.2479, 0, 0, 0, 0, 0, 0, -404.98233, 17.259644, 391.28436, 0, 0, 0, 0, 0, 0, -432.73907, 13.38208, 440.70697, 0, 0, 0, 0, 0, 0, -368.62402, 10.279266, 465.4627, 0, 0, 0, 0, 0, 0, -319.32874, 6.03656, 466.08307, 0, 0, 0, 0, 0, 0, -270.727, 6.4627686, 437.92856, 0, 0, 0, 0, 0, 0, -227.0982, 13.248199, 388.87033, 0, 0, 0, 0, 0, 0, -184.0617, 14.480713, 335.96716, 0, 0, 0, 0, 0, 0, -164.29825, 13.503143, 274.99945, 0, 0, 0, 0, 0, 0, -129.09753, 4.7638855, 278.56995, 0, 0, 0, 0, 0, 0, -152.89447, 7.2201843, 341.9902, 0, 0, 0, 0, 0, 0, -192.23033, 19.05835, 395.28876, 0, 0, 0, 0, 0, 0, -204.26773, 17.99762, 445.12323, 0, 0, 0, 0, 0, 0, -177.48439, 15.4938965, 465.50818, 0, 0, 0, 0, 0, 0, -134.8309, 15.514465, 448.35455, 0, 0, 0, 0, 0, 0, -116.74779, 3.3192291, 367.33932, 0, 0, 0, 0, 0, 0, -80.33716, 1.2233582, 286.07135, 0, 0, 0, 0, 0, 0, -32.4534, 2.4414825, 269.44708, 0, 0, 0, 0, 0, 0, -1.8533936, 2.0570374, 312.48138, 0, 0, 0, 0, 0, 0, -40.107624, -4.6477203, 335.7691, 0, 0, 0, 0, 0, 0, -62.98188, -3.372284, 361.82703, 0, 0, 0, 0, 0, 0, -76.00717, 7.2122803, 411.8641, 0, 0, 0, 0, 0, 0, -72.29596, 16.3611, 448.11646, 0, 0, 0, 0, 0, 0, -17.914017, 11.673798, 400.52576, 0, 0, 0, 0, 0, 0, 48.809998, 14.403595, 400.61737, 0, 0, 0, 0, 0, 0, 163.4837, 14.104309, 405.93683, 0, 0, 0, 0, 0, 0, 222.70963, 9.295532, 400.71106, 0, 0, 0, 0, 0, 0, 279.2315, 16.598785, 435.38782, 0, 0, 0, 0, 0, 0, 355.7186, 19.496277, 436.5489, 0, 0, 0, 0, 0, 0, 381.65518, 17.116058, 407.68146, 0, 0, 0, 0, 0, 0, 432.75943, 19.264862, 386.9714, 0, 0, 0, 0, 0, 0, 444.6496, 10.410339, 316.22305, 0, 0, 0, 0, 0, 0, 380.716, 16.956207, 263.60754, 0, 0, 0, 0, 0, 0, 396.27557, 17.357483, 200.34442, 0, 0, 0, 0, 0, 0, 444.7774, 13.584808, 177.62852, 0, 0, 0, 0, 0, 0, 432.40796, 15.846252, 109.0311, 0, 0, 0, 0, 0, 0, 419.55072, 15.328217, 19.316528, 0, 0, 0, 0, 0, 0, 328.31522, 38.48874, 64.092316, 0, 0, 0, 0, 0, 0, 338.54376, 51.984497, 133.04152, 0, 0, 0, 0, 0, 0, 326.9159, 60.11136, 185.75752, 0, 0, 0, 0, 0, 0, 253.4121, 59.63916, 228.65884, 0, 0, 0, 0, 0, 0, 222.67206, 15.973755, 328.97125, 0, 0, 0, 0, 0, 0, 175.43094, 21.885925, 287.6793, 0, 0, 0, 0, 0, 0, 134.64616, 16.65097, 254.71399, 0, 0, 0, 0, 0, 0, 80.89812, 10.060364, 273.70297, 0, 0, 0, 0, 0, 0, 29.100891, 8.364471, 262.29413, 0, 0, 0, 0, 0, 0, 50.373337, 7.390503, 218.18555, 0, 0, 0, 0, 0, 0, -17.58014, 9.036438, 206.21709, 0, 0, 0, 0, 0, 0, 17.883698, 8.598022, 156.86548),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 131
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vc3sm"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_a05uw"]
+material = SubResource("StandardMaterial3D_vc3sm")
+size = Vector2(2, 2)
+
+[sub_resource type="Curve" id="Curve_8ekww"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="Game" type="Node3D" unique_id=2011554502]
 script = ExtResource("1_fgofq")
 player_prefab = ExtResource("2_e2w45")
@@ -330,6 +355,7 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 219.85887, 0)
 visible = false
 visibility_range_end = 1024.0
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
 emission_box_extents = Vector3(512, 256, 512)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WeatherController" unique_id=2124451203]
@@ -400,7 +426,9 @@ stretch_mode = 3
 
 [node name="Magic" type="TextureButton" parent="UI/HBoxContainer" unique_id=186566588]
 layout_mode = 2
+disabled = true
 texture_normal = ExtResource("15_a05uw")
+texture_disabled = ExtResource("14_m15vq")
 stretch_mode = 3
 
 [node name="Info" type="TextureButton" parent="UI/HBoxContainer" unique_id=460801652]
@@ -2178,6 +2206,31 @@ multimesh = SubResource("MultiMesh_dwhu0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.20718, -7.3763657, 184.9849)
 multimesh = SubResource("MultiMesh_nojon")
 
+[node name="WinterSolstice" type="Node3D" parent="PartitionWorld/FestiveDecorations" unique_id=944174727 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("54_jamva")
+path = NodePath("Path3D")
+season = Array[int]([7])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld/FestiveDecorations/WinterSolstice" unique_id=2103603505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld/FestiveDecorations/WinterSolstice" unique_id=786797499]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
+
 [node name="PartitionWorld2" type="Node3D" parent="." unique_id=626789065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024, 0, 0)
 
@@ -3275,6 +3328,17 @@ multimesh = SubResource("MultiMesh_dwhu0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.20718, -7.3763657, 184.9849)
 multimesh = SubResource("MultiMesh_nojon")
 
+[node name="WinterSolstice" type="Node3D" parent="PartitionWorld2/FestiveDecorations" unique_id=1199348507 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("54_jamva")
+path = NodePath("Path3D")
+season = Array[int]([7])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld2/FestiveDecorations/WinterSolstice" unique_id=1206642707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
 [node name="PartitionWorld3" type="Node3D" parent="." unique_id=615739935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024, 0, -1024)
 
@@ -3966,6 +4030,17 @@ multimesh = SubResource("MultiMesh_dwhu0")
 [node name="MultiMeshInstance3D_0_0_1" type="MultiMeshInstance3D" parent="PartitionWorld3/FestiveDecorations/Christmas2/ScatterOutput2/ScatterItem" unique_id=2098040212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.20718, -7.3763657, 184.9849)
 multimesh = SubResource("MultiMesh_nojon")
+
+[node name="WinterSolstice" type="Node3D" parent="PartitionWorld3/FestiveDecorations" unique_id=1430719860 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("54_jamva")
+path = NodePath("Path3D")
+season = Array[int]([7])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld3/FestiveDecorations/WinterSolstice" unique_id=1561805631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
 
 [node name="PartitionWorld4" type="Node3D" parent="." unique_id=1721755329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1024)
@@ -5481,6 +5556,17 @@ multimesh = SubResource("MultiMesh_dwhu0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.20718, -7.3763657, 184.9849)
 multimesh = SubResource("MultiMesh_nojon")
 
+[node name="WinterSolstice" type="Node3D" parent="PartitionWorld4/FestiveDecorations" unique_id=1407591494 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("54_jamva")
+path = NodePath("Path3D")
+season = Array[int]([7])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld4/FestiveDecorations/WinterSolstice" unique_id=584116658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
 [node name="PartitionWorld5" type="Node3D" parent="." unique_id=1865564659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, -1024)
 
@@ -6226,6 +6312,17 @@ multimesh = SubResource("MultiMesh_dwhu0")
 [node name="MultiMeshInstance3D_0_0_1" type="MultiMeshInstance3D" parent="PartitionWorld5/FestiveDecorations/Christmas2/ScatterOutput2/ScatterItem" unique_id=1405058563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.20718, -7.3763657, 184.9849)
 multimesh = SubResource("MultiMesh_nojon")
+
+[node name="WinterSolstice" type="Node3D" parent="PartitionWorld5/FestiveDecorations" unique_id=868979382 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("54_jamva")
+path = NodePath("Path3D")
+season = Array[int]([7])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld5/FestiveDecorations/WinterSolstice" unique_id=1755834653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
 
 [node name="PartitionWorld6" type="Node3D" parent="." unique_id=1258140997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, 0)
@@ -7243,6 +7340,17 @@ multimesh = SubResource("MultiMesh_dwhu0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.20718, -7.3763657, 184.9849)
 multimesh = SubResource("MultiMesh_nojon")
 
+[node name="WinterSolstice" type="Node3D" parent="PartitionWorld6/FestiveDecorations" unique_id=892186038 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("54_jamva")
+path = NodePath("Path3D")
+season = Array[int]([7])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld6/FestiveDecorations/WinterSolstice" unique_id=746909470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
 [node name="PartitionWorld7" type="Node3D" parent="." unique_id=1686510628]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, 1024)
 
@@ -8018,6 +8126,17 @@ multimesh = SubResource("MultiMesh_dwhu0")
 [node name="MultiMeshInstance3D_0_0_1" type="MultiMeshInstance3D" parent="PartitionWorld7/FestiveDecorations/Christmas2/ScatterOutput2/ScatterItem" unique_id=195781561]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.20718, -7.3763657, 184.9849)
 multimesh = SubResource("MultiMesh_nojon")
+
+[node name="WinterSolstice" type="Node3D" parent="PartitionWorld7/FestiveDecorations" unique_id=541638229 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("54_jamva")
+path = NodePath("Path3D")
+season = Array[int]([7])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld7/FestiveDecorations/WinterSolstice" unique_id=1175790916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
 
 [node name="PartitionWorld8" type="Node3D" parent="." unique_id=115700459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1024)
@@ -9236,6 +9355,17 @@ multimesh = SubResource("MultiMesh_dwhu0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.20718, -7.3763657, 184.9849)
 multimesh = SubResource("MultiMesh_nojon")
 
+[node name="WinterSolstice" type="Node3D" parent="PartitionWorld8/FestiveDecorations" unique_id=1694471088 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("54_jamva")
+path = NodePath("Path3D")
+season = Array[int]([7])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld8/FestiveDecorations/WinterSolstice" unique_id=170754869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
 [node name="PartitionWorld9" type="Node3D" parent="." unique_id=791301646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024.04, 0, 1024)
 
@@ -10059,6 +10189,17 @@ multimesh = SubResource("MultiMesh_dwhu0")
 [node name="MultiMeshInstance3D_0_0_1" type="MultiMeshInstance3D" parent="PartitionWorld9/FestiveDecorations/Christmas2/ScatterOutput2/ScatterItem" unique_id=310897661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.20718, -7.3763657, 184.9849)
 multimesh = SubResource("MultiMesh_nojon")
+
+[node name="WinterSolstice" type="Node3D" parent="PartitionWorld9/FestiveDecorations" unique_id=222712729 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("54_jamva")
+path = NodePath("Path3D")
+season = Array[int]([7])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld9/FestiveDecorations/WinterSolstice" unique_id=398857127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1238443508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)

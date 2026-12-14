@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dwbgg7cj4fjnw"]
+
+[ext_resource type="Script" uid="uid://jcpyr2ckyukc" path="res://Scripts/PathWalker.gd" id="1_vc3sm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_76vlg"]
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.31285477, 0.0005046028, 0.86818045, 1)
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_67c1a"]
+material = SubResource("StandardMaterial3D_76vlg")
+size = Vector2(0.25, 0.25)
+
+[node name="PathFollow3D" type="PathFollow3D" unique_id=1951276962]
+transform = Transform3D(0.018123187, -0.16473413, -0.98617136, -7.450581e-09, 0.98633313, -0.16476122, 0.99983567, 0.0029860053, 0.017875502, 0, 0, 0)
+script = ExtResource("1_vc3sm")
+
+[node name="MagicParticles" type="CPUParticles3D" parent="." unique_id=2047462315]
+visibility_range_end = 256.0
+fixed_fps = 30
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("QuadMesh_67c1a")
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0

@@ -225,3 +225,9 @@ func toggle_mode(mode: int):
 func vocalize():
 	if get_node_or_null(target_puppet_path) != null:
 		get_node(target_puppet_path).rpc("vocalize")
+
+#func get_player_abilities() -> MovableNpc.Abilities:
+#	if get_node_or_null(target_puppet_path) == null:
+#		return MovableNpc.Abilities.NONE
+#	else:
+#		return get_node(target_puppet_path).abilities

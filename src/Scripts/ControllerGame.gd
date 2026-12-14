@@ -81,7 +81,7 @@ func change_stream(state: Weather) -> void:
 			tween = create_tween()
 			tween.tween_property($AudioStreamPlayer, "volume_db", -20.0, 2.0)
 		Weather.RAINING:
-			if current_season not in [Season.WINTER, Season.CHRISTMAS]:
+			if current_season != Season.WINTER && current_season != Season.CHRISTMAS && current_season != Season.WINTER_SOLSTICE:
 				$Snow.hide()
 				var tween: Tween = create_tween()
 				tween.tween_property($AudioStreamPlayer, "volume_db", -48.0, 1.0)
@@ -94,7 +94,7 @@ func change_stream(state: Weather) -> void:
 			else:
 				current_weather = Weather.SUNNY
 		Weather.SNOWING:
-			if current_season in [Season.WINTER, Season.CHRISTMAS]:
+			if current_season == Season.WINTER || current_season == Season.CHRISTMAS || current_season == Season.WINTER_SOLSTICE:
 				$Rain.hide()
 				var tween: Tween = create_tween()
 				tween.tween_property($AudioStreamPlayer, "volume_db", -48.0, 1.0)

@@ -5,9 +5,10 @@ var dragged: bool = false
 var touchscreen_photomode_toggle_key: bool = false
 var cooldown: bool = false
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("photomode"):
@@ -17,8 +18,8 @@ func _input(event: InputEvent) -> void:
 		get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode = !get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+#func _physics_process(delta: float) -> void:
+#	pass
 
 
 func _on_camera_toggle_pressed() -> void:
