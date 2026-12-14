@@ -34,11 +34,15 @@ func _physics_process(delta: float) -> void:
 			if !weather_changed:
 				if sun_rotation - 0.003 < -90.0 && get_tree().root.get_node_or_null("Main/Game") != null:
 					current_weather = get_tree().root.get_node("Main/Game").rng.randi_range(0, Weather.size() - 1)
+					if current_weather == Weather.RAINING && (current_season == Season.WINTER || current_season == Season.CHRISTMAS || current_season == Season.WINTER_SOLSTICE):
+						current_weather = Weather.SUNNY
 					weather_changed = true
 		elif sun_rotation < 100.0 && sun_rotation > 80.0:
 			if !weather_changed:
 				if sun_rotation - 0.003 < 90.0 && get_tree().root.get_node_or_null("Main/Game") != null:
 					current_weather = get_tree().root.get_node("Main/Game").rng.randi_range(0, Weather.size() - 1)
+					if current_weather == Weather.SNOWING && current_season != Season.WINTER && current_season != Season.CHRISTMAS && current_season != Season.WINTER_SOLSTICE:
+						current_weather = Weather.SUNNY
 					weather_changed = true
 		else: # Unlock weather changing
 			weather_changed = false
@@ -81,28 +85,22 @@ func change_stream(state: Weather) -> void:
 			tween = create_tween()
 			tween.tween_property($AudioStreamPlayer, "volume_db", -20.0, 2.0)
 		Weather.RAINING:
-			if current_season != Season.WINTER && current_season != Season.CHRISTMAS && current_season != Season.WINTER_SOLSTICE:
-				$Snow.hide()
-				var tween: Tween = create_tween()
-				tween.tween_property($AudioStreamPlayer, "volume_db", -48.0, 1.0)
-				await tween.finished
-				$Rain.show()
-				$AudioStreamPlayer.stream = load("res://Sounds/Ambient/430765__joedeshon__long_easy_rain_08_cc0.ogg")
-				$AudioStreamPlayer.play()
-				tween = create_tween()
-				tween.tween_property($AudioStreamPlayer, "volume_db", 0.0, 2.0)
-			else:
-				current_weather = Weather.SUNNY
+			$Snow.hide()
+			var tween: Tween = create_tween()
+			tween.tween_property($AudioStreamPlayer, "volume_db", -48.0, 1.0)
+			await tween.finished
+			$Rain.show()
+			$AudioStreamPlayer.stream = load("res://Sounds/Ambient/430765__joedeshon__long_easy_rain_08_cc0.ogg")
+			$AudioStreamPlayer.play()
+			tween = create_tween()
+			tween.tween_property($AudioStreamPlayer, "volume_db", 0.0, 2.0)
 		Weather.SNOWING:
-			if current_season == Season.WINTER || current_season == Season.CHRISTMAS || current_season == Season.WINTER_SOLSTICE:
-				$Rain.hide()
-				var tween: Tween = create_tween()
-				tween.tween_property($AudioStreamPlayer, "volume_db", -48.0, 1.0)
-				await tween.finished
-				$AudioStreamPlayer.stop()
-				$Snow.show()
-			else:
-				current_weather = Weather.SUNNY
+			$Rain.hide()
+			var tween: Tween = create_tween()
+			tween.tween_property($AudioStreamPlayer, "volume_db", -48.0, 1.0)
+			await tween.finished
+			$AudioStreamPlayer.stop()
+			$Snow.show()
 
 ## Check current season, based on PC time.
 func season_checker():
