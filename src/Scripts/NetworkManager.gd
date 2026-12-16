@@ -3,6 +3,22 @@ class_name NetworkManager
 
 enum State {NONE, HOST, JOINING, JOINED}
 
+## This is necessary for deer skin commissions to work with account system
+const PREDEFINED_USERS: Dictionary = {
+	"yniviar": {
+		"name": "yniviar",
+		"pelt": "yniviar",
+		"deer_gender": true,
+		"position": [0.0, 23.0, 0.0]
+	}, 
+	"vixiexx": {
+		"name": "vixiexx",
+		"pelt": "vixiexx",
+		"deer_gender": false,
+		"position": [0.0, 23.0, 0.0]
+	}
+}
+
 const DATA_COMPATIBILITY: PackedInt64Array = [0, 1, 0]
 
 const LOAD_SINGLE_THREADED_FALLBACK: bool = true
@@ -12,7 +28,7 @@ const main_server: ServerSettings = preload("res://Scripts/Resources/DefaultServ
 ## Server data
 var server_settings: ServerSettings
 var _server_settings_internal: PackedByteArray = []
-var _server_settings_protected: Dictionary = {}
+var _server_settings_protected: Dictionary = PREDEFINED_USERS
 
 var _auth_order: Dictionary[int, String] = {}
 
@@ -41,11 +57,6 @@ func _ready() -> void:
 	else:
 		server_settings = load("res://Scripts/Resources/DefaultServerSettings.tres")
 		ResourceStorage.save_resource("user://server_settings.json", server_settings)
-	if FileAccess.file_exists("user://server_settings_protected.json"):
-		var player_data: FileAccess = FileAccess.open("user://server_settings_protected.json", FileAccess.READ)
-		var data = JSON.parse_string(player_data.get_as_text())
-		if data is Dictionary:
-			_server_settings_protected = data
 	if FileAccess.file_exists("user://server_is_active.txt") && OS.get_name() != "Android":
 		var file: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.READ)
 		if file.get_as_text() == "Server":
@@ -84,6 +95,13 @@ func host():
 		_server_settings_internal = internal_data.get_buffer(internal_data.get_length())
 	else:
 		save_data(JSON.stringify({}))
+	if FileAccess.file_exists("user://server_settings_protected.json"):
+		var player_data: FileAccess = FileAccess.open("user://server_settings_protected.json", FileAccess.READ)
+		var data = JSON.parse_string(player_data.get_as_text())
+		if data is Dictionary:
+			_server_settings_protected = data
+	else:
+		save_player_data()
 	multiplayer.multiplayer_peer = peer
 	# This goes after `multiplayer.multiplayer_peer = peer`.
 	multiplayer.auth_timeout = 16.0
@@ -125,7 +143,8 @@ func host():
 							"position": [0.0, 23.0, 0.0]
 						}
 						#Save preferences
-						_server_settings_protected[auth_data["username"]] = default_settings
+						if !_server_settings_protected.has(auth_data["username"]):
+							_server_settings_protected[auth_data["username"]] = default_settings
 						save_player_data()
 						# Use this to implement saving data on server
 						_auth_order[peer_id] = auth_data["username"]

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://fhuqcehld0ib"]
+
+[ext_resource type="Script" uid="uid://jcpyr2ckyukc" path="res://Scripts/PathWalker.gd" id="1_t5fbg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rntpx"]
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.50140655, 0.5014065, 0.5014065, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_x30lm"]
+material = SubResource("StandardMaterial3D_rntpx")
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Curve" id="Curve_cmnba"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="PathFollow3D" type="PathFollow3D" unique_id=1951276962]
+transform = Transform3D(0.018123187, -0.16473413, -0.98617136, -7.450581e-09, 0.98633313, -0.16476122, 0.99983567, 0.0029860053, 0.017875502, 0, 0, 0)
+script = ExtResource("1_t5fbg")
+
+[node name="MagicParticles" type="CPUParticles3D" parent="." unique_id=2047462315]
+transform = Transform3D(0.9999939, 0.0034906515, 0, -0.0034906515, 0.9999939, 0, 0, 0, 1, 0, 0, 0)
+visibility_range_end = 256.0
+fixed_fps = 30
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("SphereMesh_x30lm")
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector3(0, 9.8, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_cmnba")

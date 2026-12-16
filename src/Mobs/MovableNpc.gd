@@ -14,7 +14,15 @@ enum State {
 	IDLE,
 	WALKING,
 	RUNNING,
-	SPRINTING
+	SPRINTING,
+	SLEEPING
+}
+
+enum Emote {
+	NONE,
+	NOD,
+	REAR, 
+	KICK
 }
 
 enum Abilities {
@@ -66,7 +74,7 @@ enum Abilities {
 ## E.g. [["res://Dialogues/dlg_test.tres", "dlg_test"]]
 #@export var dialogues: Array[Array]
 ## State machine
-@export var state: State = State.IDLE:
+@export var state: State = State.SLEEPING:
 	set(val):
 		state = val
 		if get_node_or_null("PlayerModels/PlayerModel") != null:
@@ -79,15 +87,29 @@ enum Abilities {
 					elif child is BaseMobScript:
 						child.set_state(state)
 
+@export var emote: Emote = Emote.NONE:
+	set(val):
+		emote = val
+		if get_node_or_null("PlayerModels/PlayerModel") != null:
+			if get_node("PlayerModels/PlayerModel").get_child_count() > 0:
+				for child in get_node("PlayerModels/PlayerModel").get_children():
+					# Procedural animation if deer
+					if child is CustomDeerScript:
+						child.current_emote = emote
+		if get_tree().root.get_node_or_null("Main/Game/UI/ScrollContainer/HBoxContainer") != null && is_multiplayer_authority():
+			get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/EmoteNod").disabled = true if emote != Emote.NONE else false
+			get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/EmoteRear").disabled = true if emote != Emote.NONE else false
+			get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/EmoteKick").disabled = true if emote != Emote.NONE else false
+
 @export var abilities: Abilities = Abilities.NONE:
 	set(val):
 		abilities = val
-		if get_tree().root.get_node_or_null("Main/Game/UI/HBoxContainer") != null && is_multiplayer_authority():
+		if get_tree().root.get_node_or_null("Main/Game/UI/ScrollContainer/HBoxContainer") != null && is_multiplayer_authority():
 			match abilities:
 				Abilities.MAGIC_BODY:
-					get_tree().root.get_node("Main/Game/UI/HBoxContainer/Magic").disabled = false
+					get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/Magic").disabled = false
 				_:
-					get_tree().root.get_node("Main/Game/UI/HBoxContainer/Magic").disabled = true
+					get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/Magic").disabled = true
 ## Applies height bugfix
 @export var apply_height_bugfix: bool = false
 ## How much the height of character will be decreased
@@ -265,10 +287,10 @@ func wrap_player_around() -> void:
 @rpc("any_peer", "call_local")
 func vocalize() -> void:
 	match mob_res:
-		"res://Mobs/MobPrefabs/Elk.tscn":
+		"res://Mobs/MobPrefabs/Elk_m.tscn":
 			$InteractSound.stream = load("res://Sounds/Cry/Deer/194927__soundmary__deer_ccby4.ogg")
 			$InteractSound.play()
-		"res://Mobs/MobPrefabs/doe.tscn":
+		"res://Mobs/MobPrefabs/Doe_m.tscn":
 			# This sound swap is by design
 			$InteractSound.stream = load(elk_sounds[rng.randi_range(0, elk_sounds.size() - 1)])
 			$InteractSound.play()
@@ -280,3 +302,7 @@ func clear_magic() -> void:
 @rpc("any_peer", "call_local")
 func set_abilities(ability: Abilities) -> void:
 	abilities = ability
+
+@rpc("any_peer", "call_local")
+func set_emote(emotion: Emote) -> void:
+	emote = emotion

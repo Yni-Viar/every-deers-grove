@@ -18,8 +18,8 @@ run/main_scene="uid://dxsf44qsq57c7"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="EveryDeersGrove"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-boot_splash/bg_color=Color(0.14117648, 0.14117648, 0.14117648, 0)
-boot_splash/show_image=false
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/image="uid://n2qkjurdgwov"
 config/icon="uid://f7k1t7novp4"
 
 [autoload]

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://by5c7g15ljuta" path="res://Mobs/StaticPlayer.tscn" id="2_7w24h"]
 [ext_resource type="PackedScene" uid="uid://dsjhc6hbfbanm" path="res://Mobs/Npc.tscn" id="2_e2w45"]
 [ext_resource type="PackedScene" uid="uid://cbwhs5nfwtafx" path="res://Assets/VFX/snow.tscn" id="4_34hf4"]
-[ext_resource type="Script" uid="uid://d2y1i1at0ugxn" path="res://Scripts/ControllerGame.gd" id="4_a05uw"]
+[ext_resource type="Script" uid="uid://d2y1i1at0ugxn" path="res://Scripts/ControllerWeather.gd" id="4_a05uw"]
 [ext_resource type="PackedScene" uid="uid://boaarofvi0isq" path="res://Assets/VFX/rain.tscn" id="7_2irst"]
 [ext_resource type="Texture2D" uid="uid://cksv55nvdn5og" path="res://UI/camera.svg" id="9_3so38"]
 [ext_resource type="Texture2D" uid="uid://5a88tmrcdq6l" path="res://UI/close_fa.svg" id="9_71axn"]
@@ -17,15 +17,21 @@
 [ext_resource type="AudioStream" uid="uid://f2vhulsep5f6" path="res://Sounds/Ambient/430765__joedeshon__long_easy_rain_08_cc0.ogg" id="15_acvyw"]
 [ext_resource type="Texture2D" uid="uid://n2qkjurdgwov" path="res://UI/backgrounds/default_background.png" id="15_audqb"]
 [ext_resource type="ArrayMesh" uid="uid://wjbvsyy7yuot" path="res://Assets/TerrainData/terrain.obj" id="15_lklsk"]
+[ext_resource type="Texture2D" uid="uid://dsjceg0q667by" path="res://UI/emote_yes.svg" id="15_n24vg"]
 [ext_resource type="Texture2D" uid="uid://b2qsqbx2nrb85" path="res://UI/photomode.svg" id="15_oo65k"]
 [ext_resource type="Script" uid="uid://d22s5k143atod" path="res://Scripts/Credits.gd" id="16_7w24h"]
+[ext_resource type="Texture2D" uid="uid://bw5ksbmo344ve" path="res://UI/emote_yes_disabled.svg" id="16_dwhu0"]
 [ext_resource type="Script" uid="uid://de0ju4sswa7g1" path="res://addons/zylann.hterrain/hterrain.gd" id="16_raj38"]
+[ext_resource type="Texture2D" uid="uid://bkqs16lhvuelw" path="res://UI/emote_rear.svg" id="16_ym08v"]
 [ext_resource type="Script" uid="uid://dxam3jgydqblf" path="res://Scripts/FPSCounter.gd" id="17_6okg5"]
 [ext_resource type="Resource" uid="uid://dqpq7u04vn7kf" path="res://Assets/TerrainData/data.hterrain" id="17_8e0uq"]
+[ext_resource type="Texture2D" uid="uid://dsm48pkgdc5da" path="res://UI/emote_kick.svg" id="17_8ekww"]
 [ext_resource type="PackedScene" uid="uid://dyo4u3ig5wr1p" path="res://Scenes/Settings.tscn" id="17_e2w45"]
 [ext_resource type="Script" uid="uid://dwkifajvx0sag" path="res://addons/zylann.hterrain/hterrain_texture_set.gd" id="18_i0vto"]
+[ext_resource type="Texture2D" uid="uid://capdambro8qtr" path="res://UI/emote_rear_disabled.svg" id="18_nojon"]
 [ext_resource type="Script" uid="uid://phlgk5cbcixp" path="res://Scripts/ControllerEvent.gd" id="19_oo65k"]
 [ext_resource type="Texture2D" uid="uid://ck6fu7yrw08jl" path="res://Assets/Terrain/Game_slot0_albedo_bump.png" id="20_34hf4"]
+[ext_resource type="Texture2D" uid="uid://byqic5lpfgp85" path="res://UI/emote_kick_disabled.svg" id="20_pc5hm"]
 [ext_resource type="Texture2D" uid="uid://15fe13pjlhdj" path="res://Assets/Terrain/Game_slot1_albedo_bump.png" id="21_jamva"]
 [ext_resource type="Texture2D" uid="uid://cq0xu3r6faxyv" path="res://Assets/Terrain/Game_slot2_albedo_bump.png" id="22_m15vq"]
 [ext_resource type="Texture2D" uid="uid://tyjnv6ikrk5w" path="res://Assets/Terrain/Game_slot0_normal_roughness.png" id="23_a05uw"]
@@ -55,7 +61,8 @@
 [ext_resource type="Script" uid="uid://biy1vtrsywa84" path="res://Scripts/FestiveDecorations.gd" id="53_jamva"]
 [ext_resource type="PackedScene" uid="uid://c3g7svy8ec48c" path="res://Assets/OriginalAssets/01.tscn" id="54_34hf4"]
 [ext_resource type="PackedScene" uid="uid://dwbgg7cj4fjnw" path="res://Assets/VFX/MagicParticles.tscn" id="54_jamva"]
-[ext_resource type="Script" uid="uid://rx3phh5exyfe" path="res://Scenes/FestiveDecorationsWithPath.gd" id="54_m15vq"]
+[ext_resource type="Script" uid="uid://rx3phh5exyfe" path="res://Scripts/FestiveDecorationsWithPath.gd" id="54_m15vq"]
+[ext_resource type="PackedScene" uid="uid://fhuqcehld0ib" path="res://Assets/VFX/ChristmasParticles.tscn" id="63_nojon"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_acvyw"]
 properties/0/path = NodePath(".:players_list")
@@ -388,55 +395,77 @@ offset_bottom = -0.32000732
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=1570278641]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI" unique_id=1642665768]
+custom_minimum_size = Vector2(1152, 0)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -80.0
+offset_top = -72.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/ScrollContainer" unique_id=1570278641]
+layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Close" type="TextureButton" parent="UI/HBoxContainer" unique_id=436441624]
+[node name="Close" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=436441624]
 layout_mode = 2
 texture_normal = ExtResource("9_71axn")
 texture_pressed = ExtResource("10_dahhg")
 stretch_mode = 3
 
-[node name="VSeparator" type="VSeparator" parent="UI/HBoxContainer" unique_id=788055376]
+[node name="VSeparator" type="VSeparator" parent="UI/ScrollContainer/HBoxContainer" unique_id=788055376]
 layout_mode = 2
 
-[node name="CameraToggle" type="TextureButton" parent="UI/HBoxContainer" unique_id=2052335654]
+[node name="CameraToggle" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=2052335654]
 layout_mode = 2
 texture_normal = ExtResource("9_3so38")
 stretch_mode = 3
 
-[node name="ToggleRain" type="TextureButton" parent="UI/HBoxContainer" unique_id=1962268712]
-visible = false
-layout_mode = 2
-stretch_mode = 3
-
-[node name="Vocalize" type="TextureButton" parent="UI/HBoxContainer" unique_id=1844147561]
-layout_mode = 2
-texture_normal = ExtResource("12_t2joc")
-stretch_mode = 3
-
-[node name="Magic" type="TextureButton" parent="UI/HBoxContainer" unique_id=186566588]
+[node name="Magic" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=186566588]
 layout_mode = 2
 disabled = true
 texture_normal = ExtResource("15_a05uw")
 texture_disabled = ExtResource("14_m15vq")
 stretch_mode = 3
 
-[node name="Info" type="TextureButton" parent="UI/HBoxContainer" unique_id=460801652]
+[node name="Vocalize" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=1844147561]
+layout_mode = 2
+texture_normal = ExtResource("12_t2joc")
+stretch_mode = 3
+
+[node name="ToggleRain" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=1962268712]
+visible = false
+layout_mode = 2
+stretch_mode = 3
+
+[node name="EmoteNod" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=621863498]
+layout_mode = 2
+texture_normal = ExtResource("15_n24vg")
+texture_disabled = ExtResource("16_dwhu0")
+stretch_mode = 3
+
+[node name="EmoteRear" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=2083645680]
+layout_mode = 2
+texture_normal = ExtResource("16_ym08v")
+texture_disabled = ExtResource("18_nojon")
+stretch_mode = 3
+
+[node name="EmoteKick" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=270360600]
+layout_mode = 2
+texture_normal = ExtResource("17_8ekww")
+texture_disabled = ExtResource("20_pc5hm")
+stretch_mode = 3
+
+[node name="Info" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=460801652]
 layout_mode = 2
 texture_normal = ExtResource("14_wxwew")
 stretch_mode = 3
 
-[node name="Photomode" type="TextureButton" parent="UI/HBoxContainer" unique_id=1466182755]
+[node name="Photomode" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=1466182755]
 layout_mode = 2
 texture_normal = ExtResource("15_oo65k")
 stretch_mode = 3
@@ -459,6 +488,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("15_audqb")
+expand_mode = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="UI/Panel" unique_id=122105225]
 layout_mode = 1
@@ -2231,6 +2261,31 @@ initial_velocity_max = 120.0
 hue_variation_max = 1.0
 hue_variation_curve = SubResource("Curve_8ekww")
 
+[node name="ChristmasDay" type="Node3D" parent="PartitionWorld/FestiveDecorations" unique_id=1511406227 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("63_nojon")
+path = NodePath("Path3D")
+season = Array[int]([8, 9])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld/FestiveDecorations/ChristmasDay" unique_id=2141125583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld/FestiveDecorations/ChristmasDay" unique_id=738995476]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
+
 [node name="PartitionWorld2" type="Node3D" parent="." unique_id=626789065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024, 0, 0)
 
@@ -3339,6 +3394,31 @@ season = Array[int]([7])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
 curve = SubResource("Curve3D_m15vq")
 
+[node name="ChristmasDay" type="Node3D" parent="PartitionWorld2/FestiveDecorations" unique_id=657772372 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("63_nojon")
+path = NodePath("Path3D")
+season = Array[int]([8, 9])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld2/FestiveDecorations/ChristmasDay" unique_id=1767331212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld2/FestiveDecorations/ChristmasDay" unique_id=880145110]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
+
 [node name="PartitionWorld3" type="Node3D" parent="." unique_id=615739935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024, 0, -1024)
 
@@ -4041,6 +4121,31 @@ season = Array[int]([7])
 [node name="Path3D" type="Path3D" parent="PartitionWorld3/FestiveDecorations/WinterSolstice" unique_id=1561805631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
 curve = SubResource("Curve3D_m15vq")
+
+[node name="ChristmasDay" type="Node3D" parent="PartitionWorld3/FestiveDecorations" unique_id=66536486 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("63_nojon")
+path = NodePath("Path3D")
+season = Array[int]([8, 9])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld3/FestiveDecorations/ChristmasDay" unique_id=2101907878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld3/FestiveDecorations/ChristmasDay" unique_id=457280286]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
 
 [node name="PartitionWorld4" type="Node3D" parent="." unique_id=1721755329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1024)
@@ -5567,6 +5672,31 @@ season = Array[int]([7])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
 curve = SubResource("Curve3D_m15vq")
 
+[node name="ChristmasDay" type="Node3D" parent="PartitionWorld4/FestiveDecorations" unique_id=883808107 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("63_nojon")
+path = NodePath("Path3D")
+season = Array[int]([8, 9])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld4/FestiveDecorations/ChristmasDay" unique_id=1151010747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld4/FestiveDecorations/ChristmasDay" unique_id=1473784819]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
+
 [node name="PartitionWorld5" type="Node3D" parent="." unique_id=1865564659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, -1024)
 
@@ -6323,6 +6453,31 @@ season = Array[int]([7])
 [node name="Path3D" type="Path3D" parent="PartitionWorld5/FestiveDecorations/WinterSolstice" unique_id=1755834653]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
 curve = SubResource("Curve3D_m15vq")
+
+[node name="ChristmasDay" type="Node3D" parent="PartitionWorld5/FestiveDecorations" unique_id=1536360378 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("63_nojon")
+path = NodePath("Path3D")
+season = Array[int]([8, 9])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld5/FestiveDecorations/ChristmasDay" unique_id=699332165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld5/FestiveDecorations/ChristmasDay" unique_id=544101175]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
 
 [node name="PartitionWorld6" type="Node3D" parent="." unique_id=1258140997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, 0)
@@ -7351,6 +7506,31 @@ season = Array[int]([7])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
 curve = SubResource("Curve3D_m15vq")
 
+[node name="ChristmasDay" type="Node3D" parent="PartitionWorld6/FestiveDecorations" unique_id=1539291176 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("63_nojon")
+path = NodePath("Path3D")
+season = Array[int]([8, 9])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld6/FestiveDecorations/ChristmasDay" unique_id=192861362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld6/FestiveDecorations/ChristmasDay" unique_id=444912442]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
+
 [node name="PartitionWorld7" type="Node3D" parent="." unique_id=1686510628]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, 1024)
 
@@ -8137,6 +8317,31 @@ season = Array[int]([7])
 [node name="Path3D" type="Path3D" parent="PartitionWorld7/FestiveDecorations/WinterSolstice" unique_id=1175790916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
 curve = SubResource("Curve3D_m15vq")
+
+[node name="ChristmasDay" type="Node3D" parent="PartitionWorld7/FestiveDecorations" unique_id=1854152783 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("63_nojon")
+path = NodePath("Path3D")
+season = Array[int]([8, 9])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld7/FestiveDecorations/ChristmasDay" unique_id=1444599191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld7/FestiveDecorations/ChristmasDay" unique_id=2026574164]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
 
 [node name="PartitionWorld8" type="Node3D" parent="." unique_id=115700459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1024)
@@ -9366,6 +9571,31 @@ season = Array[int]([7])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
 curve = SubResource("Curve3D_m15vq")
 
+[node name="ChristmasDay" type="Node3D" parent="PartitionWorld8/FestiveDecorations" unique_id=925183754 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("63_nojon")
+path = NodePath("Path3D")
+season = Array[int]([8, 9])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld8/FestiveDecorations/ChristmasDay" unique_id=1777831666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld8/FestiveDecorations/ChristmasDay" unique_id=325181982]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
+
 [node name="PartitionWorld9" type="Node3D" parent="." unique_id=791301646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024.04, 0, 1024)
 
@@ -10201,16 +10431,44 @@ season = Array[int]([7])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
 curve = SubResource("Curve3D_m15vq")
 
+[node name="ChristmasDay" type="Node3D" parent="PartitionWorld9/FestiveDecorations" unique_id=1711102841 node_paths=PackedStringArray("path")]
+visible = false
+script = ExtResource("54_m15vq")
+particles_prefab = ExtResource("63_nojon")
+path = NodePath("Path3D")
+season = Array[int]([8, 9])
+
+[node name="Path3D" type="Path3D" parent="PartitionWorld9/FestiveDecorations/ChristmasDay" unique_id=1971766729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.052761, 0)
+curve = SubResource("Curve3D_m15vq")
+
+[node name="Fireworks" type="CPUParticles3D" parent="PartitionWorld9/FestiveDecorations/ChristmasDay" unique_id=622055325]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -126.717865, -7.3867874, 144.11404)
+amount = 16
+lifetime = 4.0
+explosiveness = 1.0
+fixed_fps = 30
+visibility_aabb = AABB(-512, 22.845, -512, 1024, 48, 1024)
+mesh = SubResource("QuadMesh_a05uw")
+spread = 5.87
+initial_velocity_min = 120.0
+initial_velocity_max = 120.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_8ekww")
+
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1238443508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
 
 [connection signal="gui_input" from="UI/PlayableArea" to="UI" method="_on_playable_area_gui_input"]
-[connection signal="pressed" from="UI/HBoxContainer/Close" to="." method="_on_close_pressed"]
-[connection signal="pressed" from="UI/HBoxContainer/CameraToggle" to="UI" method="_on_camera_toggle_pressed"]
-[connection signal="pressed" from="UI/HBoxContainer/Vocalize" to="UI" method="_on_vocalize_pressed"]
-[connection signal="pressed" from="UI/HBoxContainer/Magic" to="UI" method="_on_magic_pressed"]
-[connection signal="pressed" from="UI/HBoxContainer/Info" to="UI" method="_on_info_pressed"]
-[connection signal="pressed" from="UI/HBoxContainer/Photomode" to="UI" method="_on_photomode_pressed"]
+[connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/CameraToggle" to="UI" method="_on_camera_toggle_pressed"]
+[connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/Magic" to="UI" method="_on_magic_pressed"]
+[connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/Vocalize" to="UI" method="_on_vocalize_pressed"]
+[connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/EmoteNod" to="UI" method="_on_emote_nod_pressed"]
+[connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/EmoteRear" to="UI" method="_on_emote_rear_pressed"]
+[connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/EmoteKick" to="UI" method="_on_emote_kick_pressed"]
+[connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/Info" to="UI" method="_on_info_pressed"]
+[connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/Photomode" to="UI" method="_on_photomode_pressed"]
 [connection signal="pressed" from="UI/Panel/ScrollContainer/VBoxContainer/Logout/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Panel/ScrollContainer/VBoxContainer/Settings/OpenSettings" to="UI" method="_on_open_settings_pressed"]
 [connection signal="settings_changed" from="UI/Settings" to="." method="_on_settings_settings_changed"]

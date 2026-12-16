@@ -226,8 +226,18 @@ func vocalize():
 	if get_node_or_null(target_puppet_path) != null:
 		get_node(target_puppet_path).rpc("vocalize")
 
-#func get_player_abilities() -> MovableNpc.Abilities:
-#	if get_node_or_null(target_puppet_path) == null:
-#		return MovableNpc.Abilities.NONE
-#	else:
-#		return get_node(target_puppet_path).abilities
+func emote(emotion: MovableNpc.Emote):
+	if get_node_or_null(target_puppet_path) != null:
+		get_node(target_puppet_path).rpc("set_emote", emotion)
+
+func get_player_abilities() -> MovableNpc.Abilities:
+	if get_node_or_null(target_puppet_path) == null:
+		return MovableNpc.Abilities.NONE
+	else:
+		return get_node(target_puppet_path).abilities
+
+func get_player_emotions() -> MovableNpc.Emote:
+	if get_node_or_null(target_puppet_path) == null:
+		return MovableNpc.Emote.NONE
+	else:
+		return get_node(target_puppet_path).emote

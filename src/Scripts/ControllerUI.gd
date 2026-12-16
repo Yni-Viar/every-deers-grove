@@ -4,22 +4,28 @@ var input_amount: Dictionary[int, Vector2] = {}
 var dragged: bool = false
 var touchscreen_photomode_toggle_key: bool = false
 var cooldown: bool = false
-
+var advanced_photomode: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("photomode"):
-		$HBoxContainer.visible = !$HBoxContainer.visible
+	if Input.is_action_just_pressed("photomode") && !(get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode && !advanced_photomode):
+		$ScrollContainer/HBoxContainer.visible = !$ScrollContainer/HBoxContainer.visible
 		$Panel.hide()
 		$FPSCounter.visible = !$FPSCounter.visible
 		get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode = !get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode
+		advanced_photomode = !advanced_photomode
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _physics_process(delta: float) -> void:
-#	pass
+func _physics_process(delta: float) -> void:
+	var abilities: MovableNpc.Abilities = get_tree().root.get_node("Main/Game/StaticPlayer").get_player_abilities()
+	$ScrollContainer/HBoxContainer/Magic.disabled = true if abilities == MovableNpc.Abilities.NONE else false
+	var emote: MovableNpc.Emote = get_tree().root.get_node("Main/Game/StaticPlayer").get_player_emotions()
+	$ScrollContainer/HBoxContainer/EmoteNod.disabled = true if emote == MovableNpc.Emote.NOD else false
+	$ScrollContainer/HBoxContainer/EmoteRear.disabled = true if emote == MovableNpc.Emote.REAR else false
+	$ScrollContainer/HBoxContainer/EmoteKick.disabled = true if emote == MovableNpc.Emote.KICK else false
 
 
 func _on_camera_toggle_pressed() -> void:
@@ -102,3 +108,15 @@ func _on_open_settings_pressed() -> void:
 
 func _on_photomode_pressed() -> void:
 	get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode = !get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode
+
+
+func _on_emote_nod_pressed() -> void:
+	get_tree().root.get_node("Main/Game/StaticPlayer").emote(MovableNpc.Emote.NOD)
+
+
+func _on_emote_rear_pressed() -> void:
+	get_tree().root.get_node("Main/Game/StaticPlayer").emote(MovableNpc.Emote.REAR)
+
+
+func _on_emote_kick_pressed() -> void:
+	get_tree().root.get_node("Main/Game/StaticPlayer").emote(MovableNpc.Emote.KICK)

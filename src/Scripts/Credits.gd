@@ -61,12 +61,6 @@ Licensed under CC-BY 4.0
 
 ---
 
-Godot low-end foliage shader
-Copyright (c) 2022 FaRu85
-Licensed under MIT License
-
----
-
 Godot free-camera mode
 Copyright 2020 Adam Viola
 Licensed under MIT License

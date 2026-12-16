@@ -96,9 +96,9 @@ func spawn_player(id: int, settings: Dictionary) -> void:
 @rpc("any_peer", "call_local")
 func set_player_class(player_name: String, deer_type: bool, deer_pelt: String, pos: Vector3):
 	if deer_type:
-		$Players.get_node(player_name).mob_res = "res://Mobs/MobPrefabs/Elk.tscn"
+		$Players.get_node(player_name).mob_res = "res://Mobs/MobPrefabs/Elk_m.tscn"
 	else:
-		$Players.get_node(player_name).mob_res = "res://Mobs/MobPrefabs/doe.tscn"
+		$Players.get_node(player_name).mob_res = "res://Mobs/MobPrefabs/Doe_m.tscn"
 	$Players.get_node(player_name).global_position = pos
 	$Players.get_node(player_name).mob_pelt = deer_pelt
 	if $Players.get_node(player_name).get_node_or_null("PlayerName") != null:
@@ -134,6 +134,13 @@ func initialize_graphics() -> void:
 		$WeatherController/WorldEnvironment.environment.tonemap_white = 1.0
 	
 	$WeatherController/WorldEnvironment.environment.ambient_light_color = Color(0.5, 0.5, 0.5)
+	
+	if Settings.setting_res.graphic_quality == SettingsResource.Quality.MINIMAL || Settings.setting_res.graphic_quality == SettingsResource.Quality.PERFORMANT:
+		for node in get_tree().get_nodes_in_group("Terrain"):
+			if node is HTerrain:
+				for child in node.get_children():
+					if child is HTerrainDetailLayer:
+						child.hide()
 	
 	## Enable/disable reflection probes (cubemap)
 	for node in get_tree().get_nodes_in_group("ReflectionProbe"):

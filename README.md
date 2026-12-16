@@ -11,6 +11,7 @@ This prototype is an online/multiplayer deer game, inspired by The Endless Fores
 - Map seamless looping.
 - Day-night cycle, season and weather.
 - Deer vocalize.
+- Basic deer emotions.
 - Photo mode
 - Animation blending
 
@@ -20,10 +21,10 @@ This prototype is an online/multiplayer deer game, inspired by The Endless Fores
 
 - 🐧Linux distributions from 2024 and newer
 
-   <!-- x86-64 or arm64 binaries available-->
+   > x86-64 or arm64 binaries available
 
 - 🪟Windows 10 (all updates (build 14393 and higher is recommended)) and 11 (all updates)
-   <!-- x86-64 or arm64 binaries available-->
+   > x86-64 or arm64 binaries available
 
 - 🤖Android 7.0 and newer (mid-range device)
 
