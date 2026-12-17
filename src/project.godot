@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Every deer's grove"
 config/description="A multiplayer deer game."
-config/version="0.1.0"
+config/version="0.1.1"
 config/tags=PackedStringArray("art_game", "cozy", "game", "multiplayer")
 run/main_scene="uid://dxsf44qsq57c7"
 config/use_custom_user_dir=true

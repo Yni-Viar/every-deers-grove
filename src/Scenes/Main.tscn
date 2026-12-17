@@ -55,11 +55,13 @@ layout_mode = 2
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 placeholder_text = "NAME"
+max_length = 32
 
 [node name="Password" type="LineEdit" parent="Control/VBoxContainer/AdvancedLogin/HBoxContainer" unique_id=1186362824]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 placeholder_text = "PASSWORD"
+max_length = 16
 secret = true
 
 [node name="IPAddress" type="LineEdit" parent="Control/VBoxContainer/AdvancedLogin/HBoxContainer" unique_id=1075273418]

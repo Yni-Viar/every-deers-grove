@@ -19,7 +19,7 @@ const PREDEFINED_USERS: Dictionary = {
 	}
 }
 
-const DATA_COMPATIBILITY: PackedInt64Array = [0, 1, 0]
+const DATA_COMPATIBILITY: PackedInt64Array = [0, 1, 1]
 
 const LOAD_SINGLE_THREADED_FALLBACK: bool = true
 
