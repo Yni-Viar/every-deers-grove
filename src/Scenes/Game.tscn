@@ -63,6 +63,7 @@
 [ext_resource type="PackedScene" uid="uid://dwbgg7cj4fjnw" path="res://Assets/VFX/MagicParticles.tscn" id="54_jamva"]
 [ext_resource type="Script" uid="uid://rx3phh5exyfe" path="res://Scripts/FestiveDecorationsWithPath.gd" id="54_m15vq"]
 [ext_resource type="PackedScene" uid="uid://fhuqcehld0ib" path="res://Assets/VFX/ChristmasParticles.tscn" id="63_nojon"]
+[ext_resource type="PackedScene" uid="uid://btn7fk18jnt2r" path="res://Assets/OriginalAssets/Stone.tscn" id="64_pc5hm"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_acvyw"]
 properties/0/path = NodePath(".:players_list")
@@ -377,6 +378,38 @@ volume_db = -20.0
 [node name="Players" type="Node3D" parent="." unique_id=1547816186]
 
 [node name="StaticPlayer" parent="." unique_id=782193522 instance=ExtResource("2_7w24h")]
+
+[node name="PlayableObjects" type="Node3D" parent="." unique_id=1256971989]
+
+[node name="Stone" parent="PlayableObjects" unique_id=1494092280 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.823715, 2.1703796, 299.07855)
+
+[node name="Stone2" parent="PlayableObjects" unique_id=1178324727 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.81201, 2.1703796, 309.2402)
+
+[node name="Stone3" parent="PlayableObjects" unique_id=1561195058 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92.559845, 2.1703796, 317.38235)
+
+[node name="Stone4" parent="PlayableObjects" unique_id=1166589067 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.939835, 2.1703796, 330.6829)
+
+[node name="Stone5" parent="PlayableObjects" unique_id=1538092300 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.181873, 2.1703796, 305.8136)
+
+[node name="Stone6" parent="PlayableObjects" unique_id=950953214 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.31659, 2.1703796, 281.09778)
+
+[node name="Stone7" parent="PlayableObjects" unique_id=1159673269 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.15727, 2.1703796, 289.6883)
+
+[node name="Stone8" parent="PlayableObjects" unique_id=2057733650 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.629486, 2.1703796, 322.2412)
+
+[node name="Stone9" parent="PlayableObjects" unique_id=713634080 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.300518, 2.1703796, 338.2673)
+
+[node name="Stone10" parent="PlayableObjects" unique_id=2036874621 instance=ExtResource("64_pc5hm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.346123, 2.1703796, 317.34103)
 
 [node name="UI" type="Control" parent="." unique_id=251073739]
 layout_mode = 3
