@@ -1,5 +1,11 @@
 # Creator's Grove changelog
 ## Alpha
+
+### v0.2.0
+
+- [x] Add interaction between players
+   - [x] Movable stones
+
 ### v0.1.1 (2026.12.17)
 
 - \[Security\] Fix possibility of DDoS.

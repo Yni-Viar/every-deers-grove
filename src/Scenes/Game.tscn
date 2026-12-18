@@ -383,33 +383,43 @@ volume_db = -20.0
 
 [node name="Stone" parent="PlayableObjects" unique_id=1494092280 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.823715, 2.1703796, 299.07855)
+reset_position = Vector3(-97.823715, 2.1703796, 299.07855)
 
 [node name="Stone2" parent="PlayableObjects" unique_id=1178324727 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.81201, 2.1703796, 309.2402)
+reset_position = Vector3(-75.81201, 2.1703796, 309.2402)
 
 [node name="Stone3" parent="PlayableObjects" unique_id=1561195058 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92.559845, 2.1703796, 317.38235)
+reset_position = Vector3(-92.559845, 2.1703796, 317.38235)
 
 [node name="Stone4" parent="PlayableObjects" unique_id=1166589067 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.939835, 2.1703796, 330.6829)
+reset_position = Vector3(-64.939835, 2.1703796, 330.6829)
 
 [node name="Stone5" parent="PlayableObjects" unique_id=1538092300 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.181873, 2.1703796, 305.8136)
+reset_position = Vector3(-58.181873, 2.1703796, 305.8136)
 
 [node name="Stone6" parent="PlayableObjects" unique_id=950953214 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.31659, 2.1703796, 281.09778)
+reset_position = Vector3(-81.31659, 2.1703796, 281.09778)
 
 [node name="Stone7" parent="PlayableObjects" unique_id=1159673269 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.15727, 2.1703796, 289.6883)
+reset_position = Vector3(-59.15727, 2.1703796, 289.6883)
 
 [node name="Stone8" parent="PlayableObjects" unique_id=2057733650 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.629486, 2.1703796, 322.2412)
+reset_position = Vector3(-100.629486, 2.1703796, 322.2412)
 
 [node name="Stone9" parent="PlayableObjects" unique_id=713634080 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.300518, 2.1703796, 338.2673)
+reset_position = Vector3(-37.300518, 2.1703796, 338.2673)
 
 [node name="Stone10" parent="PlayableObjects" unique_id=2036874621 instance=ExtResource("64_pc5hm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.346123, 2.1703796, 317.34103)
+reset_position = Vector3(-22.346123, 2.1703796, 317.34103)
 
 [node name="UI" type="Control" parent="." unique_id=251073739]
 layout_mode = 3
