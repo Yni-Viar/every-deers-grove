@@ -1,10 +1,12 @@
 # Creator's Grove changelog
 ## Alpha
 
-### v0.2.0
+### v0.2.0 (2026.12.19)
 
-- [x] Add interaction between players
-   - [x] Movable stones
+- Added movable stones
+- Added garden house with interaction
+- Separate interacting event (interacting by click or tap) and pointing event (interacting by hold click or tap)
+- Add water splash sound
 
 ### v0.1.1 (2026.12.17)
 

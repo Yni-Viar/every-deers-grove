@@ -55,6 +55,7 @@
 [ext_resource type="PackedScene" uid="uid://dbua3em6orb3n" path="res://Assets/OriginalAssets/Trees/Editable/ash3.tscn" id="34_34hf4"]
 [ext_resource type="PackedScene" uid="uid://dvfi2r5gpb4dl" path="res://Assets/OriginalAssets/Trees/Editable/ash4.tscn" id="35_jamva"]
 [ext_resource type="PackedScene" uid="uid://npm4w78n4dey" path="res://Assets/OriginalAssets/Trees/Editable/ash5.tscn" id="36_m15vq"]
+[ext_resource type="PackedScene" uid="uid://7ttdpgji4tug" path="res://Assets/OriginalAssets/GardenHouse.tscn" id="43_7edvx"]
 [ext_resource type="Material" uid="uid://bcyt0diheo8u5" path="res://Shaders/water.tres" id="48_6okg5"]
 [ext_resource type="Texture2D" uid="uid://b0hgonid2she6" path="res://Assets/ThirdPartyAssets/AmbientCG_CC0/Snow006_2K-PNG_Color.png" id="51_lklsk"]
 [ext_resource type="Texture2D" uid="uid://bo1fig0gqbuss" path="res://Assets/ThirdPartyAssets/AmbientCG_CC0/Snow006_2K-PNG_Roughness.png" id="52_34hf4"]
@@ -64,6 +65,7 @@
 [ext_resource type="Script" uid="uid://rx3phh5exyfe" path="res://Scripts/FestiveDecorationsWithPath.gd" id="54_m15vq"]
 [ext_resource type="PackedScene" uid="uid://fhuqcehld0ib" path="res://Assets/VFX/ChristmasParticles.tscn" id="63_nojon"]
 [ext_resource type="PackedScene" uid="uid://btn7fk18jnt2r" path="res://Assets/OriginalAssets/Stone.tscn" id="64_pc5hm"]
+[ext_resource type="PackedScene" uid="uid://cwuirroxx6co1" path="res://Assets/OriginalAssets/GardenHouseStub.tscn" id="66_w61tf"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_acvyw"]
 properties/0/path = NodePath(".:players_list")
@@ -641,6 +643,12 @@ metadata/_editor_icon = ExtResource("27_i4lct")
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="PartitionWorld" unique_id=487165353]
 navigation_mesh = ExtResource("28_0iyqm")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="PartitionWorld/NavigationRegion3D" unique_id=1924563115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -512, 0, -512)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PartitionWorld/NavigationRegion3D/StaticBody3D" unique_id=1904071229]
+shape = ExtResource("33_jn8rg")
+
 [node name="HTerrain_FullMesh" type="MeshInstance3D" parent="PartitionWorld/NavigationRegion3D" unique_id=211839296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -512, 0, -512)
 visible = false
@@ -655,11 +663,8 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -271.10876, -25.995937, -346.
 [node name="l" parent="PartitionWorld/NavigationRegion3D" unique_id=1127676834 instance=ExtResource("30_lklsk")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 261.47192, 75.54551, 150.80539)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="PartitionWorld/NavigationRegion3D" unique_id=1924563115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -512, 0, -512)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PartitionWorld/NavigationRegion3D/StaticBody3D" unique_id=1904071229]
-shape = ExtResource("33_jn8rg")
+[node name="GardenHouse" parent="PartitionWorld/NavigationRegion3D" unique_id=877592409 instance=ExtResource("43_7edvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265.3252, 8.600216, 179.91219)
 
 [node name="AvailableProps" type="Node3D" parent="PartitionWorld/NavigationRegion3D" unique_id=1082356692]
 
@@ -2368,6 +2373,9 @@ shader_params/u_roughness = 0.9
 metadata/_editor_icon = ExtResource("27_i4lct")
 
 [node name="NavigationRegion3D" type="Node3D" parent="PartitionWorld2" unique_id=1780852215]
+
+[node name="GardenHouse" parent="PartitionWorld2/NavigationRegion3D" unique_id=913007172 instance=ExtResource("66_w61tf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265.3252, 8.600216, 179.91219)
 
 [node name="01" parent="PartitionWorld2/NavigationRegion3D" unique_id=1508074990 instance=ExtResource("54_34hf4")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 35.28844, 29.70972, 435.16046)
@@ -4109,6 +4117,9 @@ transform = Transform3D(1.1095452, 0, 0.5756817, 0, 1.25, 0, -0.5756817, 0, 1.10
 [node name="AuxScene16" parent="PartitionWorld3/NavigationRegion3D/BakedProps/ScatterOutput19/ScatterItem" unique_id=1930475559 instance=ExtResource("35_jamva")]
 transform = Transform3D(0.85863125, 0, 0.90843403, 0, 1.25, 0, -0.90843403, 0, 0.85863125, -546.97485, -16.948692, -18.47967)
 
+[node name="GardenHouse" parent="PartitionWorld3/NavigationRegion3D" unique_id=378092159 instance=ExtResource("66_w61tf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265.3252, 8.600216, 179.91219)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PartitionWorld3" unique_id=441354860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.171501, 0)
 mesh = SubResource("PlaneMesh_ntbkr")
@@ -5659,6 +5670,9 @@ transform = Transform3D(1.1095452, 0, 0.5756817, 0, 1.25, 0, -0.5756817, 0, 1.10
 [node name="AuxScene15" parent="PartitionWorld4/NavigationRegion3D/BakedProps/ScatterOutput20/ScatterItem" unique_id=1308337653 instance=ExtResource("36_m15vq")]
 transform = Transform3D(1.1897693, 0, -0.38333926, 0, 1.25, 0, 0.38333926, 0, 1.1897693, -476.10425, -35.120018, -207.51245)
 
+[node name="GardenHouse" parent="PartitionWorld4/NavigationRegion3D" unique_id=293772625 instance=ExtResource("66_w61tf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265.3252, 8.600216, 179.91219)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PartitionWorld4" unique_id=1895234679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.171501, 0)
 mesh = SubResource("PlaneMesh_ntbkr")
@@ -6440,6 +6454,9 @@ transform = Transform3D(-0.7879375, 0, 0.9703889, 0, 1.25, 0, -0.9703889, 0, -0.
 [node name="ScatterOutput20" type="Marker3D" parent="PartitionWorld5/NavigationRegion3D/BakedProps" unique_id=730409298]
 
 [node name="ScatterItem" type="Node3D" parent="PartitionWorld5/NavigationRegion3D/BakedProps/ScatterOutput20" unique_id=1163971985]
+
+[node name="GardenHouse" parent="PartitionWorld5/NavigationRegion3D" unique_id=1272057410 instance=ExtResource("66_w61tf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265.3252, 8.600216, 179.91219)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PartitionWorld5" unique_id=1831648434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.171501, 0)
@@ -7493,6 +7510,9 @@ transform = Transform3D(0.7106164, 0, 1.02836, 0, 1.25, 0, -1.02836, 0, 0.710616
 
 [node name="ScatterItem" type="Node3D" parent="PartitionWorld6/NavigationRegion3D/BakedProps/ScatterOutput20" unique_id=566119254]
 
+[node name="GardenHouse" parent="PartitionWorld6/NavigationRegion3D" unique_id=286730381 instance=ExtResource("66_w61tf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265.3252, 8.600216, 179.91219)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PartitionWorld6" unique_id=83021468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.171501, 0)
 mesh = SubResource("PlaneMesh_ntbkr")
@@ -8304,6 +8324,9 @@ transform = Transform3D(0.7106164, 0, 1.02836, 0, 1.25, 0, -1.02836, 0, 0.710616
 [node name="ScatterOutput20" type="Marker3D" parent="PartitionWorld7/NavigationRegion3D/BakedProps" unique_id=1331517222]
 
 [node name="ScatterItem" type="Node3D" parent="PartitionWorld7/NavigationRegion3D/BakedProps/ScatterOutput20" unique_id=1510876899]
+
+[node name="GardenHouse" parent="PartitionWorld7/NavigationRegion3D" unique_id=1916687083 instance=ExtResource("66_w61tf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265.3252, 8.600216, 179.91219)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PartitionWorld7" unique_id=1105801175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.171501, 0)
@@ -9558,6 +9581,9 @@ transform = Transform3D(1.1095452, 0, 0.5756817, 0, 1.25, 0, -0.5756817, 0, 1.10
 [node name="AuxScene15" parent="PartitionWorld8/NavigationRegion3D/BakedProps/ScatterOutput20/ScatterItem" unique_id=1063844240 instance=ExtResource("36_m15vq")]
 transform = Transform3D(1.1897693, 0, -0.38333926, 0, 1.25, 0, 0.38333926, 0, 1.1897693, -476.10425, -35.120018, -207.51245)
 
+[node name="GardenHouse" parent="PartitionWorld8/NavigationRegion3D" unique_id=1857414074 instance=ExtResource("66_w61tf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265.3252, 8.600216, 179.91219)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PartitionWorld8" unique_id=510331474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.171501, 0)
 mesh = SubResource("PlaneMesh_ntbkr")
@@ -10417,6 +10443,9 @@ transform = Transform3D(0.85863125, 0, 0.90843403, 0, 1.25, 0, -0.90843403, 0, 0
 
 [node name="AuxScene14" parent="PartitionWorld9/NavigationRegion3D/BakedProps/ScatterOutput18/ScatterItem" unique_id=610499651 instance=ExtResource("34_34hf4")]
 transform = Transform3D(1.1095452, 0, 0.5756817, 0, 1.25, 0, -0.5756817, 0, 1.1095452, -554.0129, -22.884087, 154.33244)
+
+[node name="GardenHouse" parent="PartitionWorld9/NavigationRegion3D" unique_id=1819090627 instance=ExtResource("66_w61tf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -265.3252, 8.600216, 179.91219)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PartitionWorld9" unique_id=1951710613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.171501, 0)

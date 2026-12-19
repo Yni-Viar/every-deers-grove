@@ -73,7 +73,7 @@ func _physics_process(delta: float) -> void:
 			transition = NodePath()
 	if Input.is_action_just_pressed("toggle_mode"):
 		toggle_switcher()
-		target_keyboard_position = Input.get_axis("move_forward", "move_backward")
+	#target_keyboard_position = Input.get_axis("move_forward", "move_backward")
 	rotate_player_by_key(Vector2i(int(Input.is_action_just_pressed("camera_rotate_right")) - int(Input.is_action_just_pressed("camera_rotate_left")), 0))
 	if !target_puppet_path.is_empty():
 		if get_node_or_null(target_puppet_path) == null:
@@ -88,7 +88,7 @@ func _physics_process(delta: float) -> void:
 		interact("InputMove")
 
 ## Used from Godot Docs
-func intersect() -> Dictionary:
+func intersect() -> PhysicsIntersectRayResult3D:
 	var space_state = get_world_3d().direct_space_state
 	var mousepos = get_viewport().get_mouse_position()
 
@@ -96,12 +96,17 @@ func intersect() -> Dictionary:
 	var end = origin + $Head/Camera3D.project_ray_normal(mousepos) * RAY_LENGTH
 	var query = PhysicsRayQueryParameters3D.create(origin, end)
 	
-	return space_state.intersect_ray(query)
+	var result: PhysicsIntersectRayResult3D = PhysicsIntersectRayResult3D.new()
+	
+	if space_state.intersect_ray_into(query, result):
+		return result
+	else:
+		return null
 
 ## Used from Godot Docs
-func intersect_shape(intersect_position: Vector3) -> Array[Dictionary]:
+func intersect_shape(intersect_position: Vector3) -> PhysicsIntersectShapeResult3D:
 	var space_state = get_world_3d().direct_space_state
-
+	
 	var shape_rid = PhysicsServer3D.sphere_shape_create()
 	var radius = 3.0
 	PhysicsServer3D.shape_set_data(shape_rid, radius)
@@ -110,13 +115,17 @@ func intersect_shape(intersect_position: Vector3) -> Array[Dictionary]:
 	params.shape_rid = shape_rid
 	params.transform = Transform3D(Basis(), intersect_position)
 	params.collision_mask = 10
-
-	var result: Array[Dictionary] = space_state.intersect_shape(params, 4)
-
-	# Release the shape when done with physics queries.
-	PhysicsServer3D.free_rid(shape_rid)
-
-	return result
+	
+	var result: PhysicsIntersectShapeResult3D = PhysicsIntersectShapeResult3D.new()
+	
+	if space_state.intersect_shape_into(params, result):
+		# Release the shape when done with physics queries.
+		PhysicsServer3D.free_rid(shape_rid)
+		return result
+	else:
+		# Release the shape when done with physics queries.
+		PhysicsServer3D.free_rid(shape_rid)
+		return null
 
 ## Main interacting function.
 func interact(value: String) -> void:
@@ -125,13 +134,30 @@ func interact(value: String) -> void:
 	elif !get_node(target_puppet_path).platform_moving:
 		match value:
 			"Point":
-				var result: Dictionary = intersect()
-				if result.keys().size() > 0:
+				var result: PhysicsIntersectRayResult3D = intersect()
+				if result != null:
 					# ray cast for moving
 					if get_node_or_null(target_puppet_path) == null:
 						Settings.error_handler("Cannot attach camera to the deer!")
 					else:
-						get_node(target_puppet_path).set_target_position(result["position"])
+						get_node(target_puppet_path).set_target_position(result.position)
+			"Interact":
+				var result: PhysicsIntersectRayResult3D = intersect()
+				if result != null:
+					# Shape cast for items
+					var shape_result: PhysicsIntersectShapeResult3D = intersect_shape(result.position)
+					if shape_result != null:
+						if shape_result.get_intersection_count() > 0:
+							for i in range(shape_result.get_intersection_count()):
+								# Static interactable detected.
+								if shape_result.get_collider(i) is InteractableStatic && shape_result.get_collider(i).global_position.distance_to(get_node(target_puppet_path).global_position) < 12.0:
+									shape_result.get_collider(i).interact(get_node(target_puppet_path), result.position)
+									#Use only one interactable
+									break
+								if shape_result.get_collider(i) is InteractableRigid && shape_result.get_collider(i).global_position.distance_to(get_node(target_puppet_path).global_position) < 12.0:
+									shape_result.get_collider(i).interact(get_node(target_puppet_path))
+									#Use only one interactable
+									break
 			"InputMove":
 				if walk_timer == walk_cooldown:
 					if get_node_or_null(target_puppet_path) == null:

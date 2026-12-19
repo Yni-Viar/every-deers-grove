@@ -101,7 +101,7 @@ func set_player_class(player_name: String, deer_type: bool, deer_pelt: String, p
 		$Players.get_node(player_name).mob_res = "res://Mobs/MobPrefabs/Doe_m.tscn"
 	$Players.get_node(player_name).global_position = pos
 	$Players.get_node(player_name).mob_pelt = deer_pelt
-	if $Players.get_node(player_name).get_node_or_null("PlayerName") != null:
+	if $Players.get_node(player_name).get_node_or_null("PlayerName") != null && int(player_name) != 1:
 		$Players.get_node(player_name).get_node("PlayerName").text = players_list[int(player_name)]["name"]
 
 

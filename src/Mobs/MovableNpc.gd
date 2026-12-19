@@ -131,6 +131,8 @@ var navigation_initialized: bool = false
 ## E.g. wandering will be disabled, if npc is not visible
 var visible_on_screen: bool = false
 
+var underwater: bool = false
+
 ## Interval between re-calling target follow (only when they follow)
 var follow_update_timer: float = 1.0
 ## A workaround, where NPC cannot cross by NavigationLink, when something with navigation will move.
@@ -279,6 +281,12 @@ func wrap_player_around() -> void:
 		global_position.x -= 1024.0
 	elif global_position.x < -512.0:
 		global_position.x += 1024.0
+	if global_position.y < -12.0 && !underwater:
+		$InteractSound.stream = load("res://Sounds/Generic/9508__petenice__splash.ogg")
+		$InteractSound.play()
+		underwater = true
+	elif global_position.y > -12.0 && underwater:
+		underwater = false
 	if global_position.z > 512.0:
 		global_position.z -= 1024.0
 	elif global_position.z < -512.0:
