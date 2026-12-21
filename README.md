@@ -15,6 +15,7 @@ This prototype is an online/multiplayer deer game, inspired by The Endless Fores
 - Photo mode
 - Animation blending
 - Interactive stones and garden house
+- Simple building
 
 [💳Support the author financially!](https://boosty.to/yniviar)
 
