@@ -3,23 +3,27 @@ class_name NetworkManager
 
 enum State {NONE, HOST, JOINING, JOINED}
 
+const MANA_LIMIT: int = 4
+
 ## This is necessary for deer skin commissions to work with account system
 const PREDEFINED_USERS: Dictionary = {
 	"yniviar": {
 		"name": "yniviar",
 		"pelt": "yniviar",
 		"deer_gender": true,
-		"position": [0.0, 23.0, 0.0]
+		"position": [0.0, 23.0, 0.0],
+		"mana": 0.0
 	}, 
 	"vixiexx": {
 		"name": "vixiexx",
 		"pelt": "vixiexx",
 		"deer_gender": false,
-		"position": [0.0, 23.0, 0.0]
+		"position": [0.0, 23.0, 0.0],
+		"mana": 0.0
 	}
 }
 
-const DATA_COMPATIBILITY: PackedInt64Array = [0, 2, 0]
+const DATA_COMPATIBILITY: PackedInt64Array = [0, 3, 0]
 
 const LOAD_SINGLE_THREADED_FALLBACK: bool = true
 
@@ -99,7 +103,13 @@ func host():
 		var player_data: FileAccess = FileAccess.open("user://server_settings_protected.json", FileAccess.READ)
 		var data = JSON.parse_string(player_data.get_as_text())
 		if data is Dictionary:
+			for player in data:
+				if data[player] is Dictionary:
+					# 0.3.0 added mana
+					if !data[player].has("mana"):
+						data[player]["mana"] = 0.0
 			_server_settings_protected = data
+			save_player_data()
 	else:
 		save_player_data()
 	multiplayer.multiplayer_peer = peer
@@ -128,6 +138,9 @@ func host():
 						return
 					# Login
 					if data.has(auth_data["username"]):
+						# If mana is more, than 4 - ban player.
+						if int(_server_settings_protected[auth_data["username"]]["mana"]) > MANA_LIMIT:
+							return
 						if int(data[auth_data["username"]]) == hash(auth_data["password"]):
 							# Use this to implement saving data on server
 							_auth_order[peer_id] = auth_data["username"]
@@ -140,7 +153,8 @@ func host():
 							"name": auth_data["username"],
 							"pelt": "default",
 							"deer_gender": false if rng.randi_range(0, 1) != 1 else true,
-							"position": [0.0, 23.0, 0.0]
+							"position": [0.0, 23.0, 0.0],
+							"mana": 0.0
 						}
 						#Save preferences
 						if !_server_settings_protected.has(auth_data["username"]):

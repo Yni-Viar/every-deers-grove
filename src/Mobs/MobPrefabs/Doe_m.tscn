@@ -255,6 +255,21 @@ bind/55/name = &"tail_leaf"
 bind/55/bone = -1
 bind/55/pose = Transform3D(1, -1.2166721e-11, -4.027219e-12, -4.2249264e-12, 0.022219881, -0.99975306, 3.086773e-11, 0.9997443, 0.022219459, 1.2540356e-06, -1.8180403, -1.4502653)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uxrk1"]
+resource_name = "Material_006"
+albedo_texture = ExtResource("2_7cnl5")
+roughness = 0.35
+emission = Color(0.77308065, 0.8694731, 0.9648648, 1)
+emission_energy_multiplier = 0.0
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="Curve" id="Curve_1a4yy"]
+_data = [Vector2(0.0046620034, 0), 0.0, 0.0, 0, 0, Vector2(0.0932401, 1), 0.0, 0.0, 0, 0, Vector2(0.33333334, 1), 0.0, 0.0, 0, 0, Vector2(0.99533796, 0.011494279), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_s4mq0"]
+colors = PackedColorArray(1, 1, 1, 1, 0.49747366, 0.49747372, 0.49747354, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_23q78"]
 resource_name = "Material_001"
 cull_mode = 2
@@ -4217,7 +4232,6 @@ animation = &"Walk"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_0s4tl"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3fcg2"]
-graph_offset = Vector2(-133.30676, 120.58612)
 nodes/output/position = Vector2(1800, 320)
 nodes/StateMachine/node = SubResource("AnimationNodeBlend2_g6au7")
 nodes/StateMachine/position = Vector2(-40, 60)
@@ -4263,7 +4277,7 @@ nodes/NodAnimation/node = SubResource("AnimationNodeAnimation_uh7kh")
 nodes/NodAnimation/position = Vector2(-460, 760)
 node_connections = [&"output", 0, &"AwakeState", &"StateMachine", 0, &"IdleAnimation", &"StateMachine", 1, &"MotionStateMachine", &"MotionStateMachine", 0, &"WalkScale", &"MotionStateMachine", 1, &"TrotScale", &"MotionStateMachine", 2, &"RunScale", &"WalkScale", 0, &"WalkAnimation", &"TrotScale", 0, &"TrotAnimation", &"RunScale", 0, &"RunAnimation", &"CoreState", 0, &"StateMachine", &"CoreState", 1, &"Transition", &"Transition", 0, &"KickAnimation", &"Transition", 1, &"RearAnimation", &"Transition", 2, &"NodAnimation", &"OneShot", 0, &"SleepAnimation", &"OneShot", 1, &"TimeScale", &"TimeScale", 0, &"LieDownAnimation", &"AwakeState", 0, &"Awoken", &"AwakeState", 1, &"OneShot", &"Awoken", 0, &"CoreState", &"Awoken", 1, &"AwakeAnimation"]
 
-[node name="doe_m2m" type="Node3D" unique_id=518773781]
+[node name="doe_m2m" type="Node3D" unique_id=518773781 node_paths=PackedStringArray("trail")]
 script = ExtResource("1_ul21y")
 custom_body_materials = Dictionary[String, Material]({
 "freaky_rgb": SubResource("StandardMaterial3D_mkjxn"),
@@ -4278,6 +4292,8 @@ custom_head_materials = Dictionary[String, Material]({
 "vixiexx": SubResource("StandardMaterial3D_nxdxh")
 })
 body_path = NodePath("Skinned Mesh 2/Skeleton3D/Skinned Mesh 0")
+eye_path = NodePath("Skinned Mesh 2/Skeleton3D/Mesh_0")
+trail = NodePath("Skinned Mesh 2/Skeleton3D/BoneAttachment3D/Trail3D")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1082000774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.174985, 0)
@@ -4446,7 +4462,7 @@ bones/19/parent = 18
 bones/19/rest = Transform3D(1, 6.6879174e-06, -1.5937942e-06, 9.32745e-07, -0.36164674, -0.9323151, -6.811638e-06, 0.9323152, -0.36164674, 8.0507857e-07, -0.19001563, 0.17213543)
 bones/19/enabled = true
 bones/19/position = Vector3(8.0507857e-07, -0.19001563, 0.17213543)
-bones/19/rotation = Quaternion(0.81642014, -0.0005120212, -0.005374425, 0.5774333)
+bones/19/rotation = Quaternion(0.8192371, -0.00034981186, -0.003650137, 0.5734432)
 bones/19/scale = Vector3(1, 0.99999994, 0.99999994)
 bones/19/skin_scale = Vector3(1, 1, 1)
 bones/20/name = "ribcage_leaf"
@@ -4598,7 +4614,7 @@ bones/38/parent = 21
 bones/38/rest = Transform3D(1, -8.642285e-07, 1.5977425e-06, 5.506734e-07, 0.9824103, 0.18673456, -1.7310203e-06, -0.18673456, 0.9824104, 4.4618878e-07, 0.22829616, 0.11135197)
 bones/38/enabled = true
 bones/38/position = Vector3(4.4618878e-07, 0.22829616, 0.11135197)
-bones/38/rotation = Quaternion(0.14325427, -0.13538907, -0.17803489, 0.9640808)
+bones/38/rotation = Quaternion(0.14243002, -0.135379, -0.17799124, 0.9642123)
 bones/38/scale = Vector3(1, 0.9999999, 0.99999994)
 bones/38/skin_scale = Vector3(1, 1, 1)
 bones/39/name = "spine_6"
@@ -4702,7 +4718,7 @@ bones/51/parent = 1
 bones/51/rest = Transform3D(1, -3.4569072e-07, -9.477151e-07, -3.9703792e-07, -0.99850136, -0.054726887, -9.2737406e-07, 0.05472676, -0.9985037, -5.170648e-07, -0.16825415, -0.062374365)
 bones/51/enabled = true
 bones/51/position = Vector3(-5.170648e-07, -0.16825415, -0.062374365)
-bones/51/rotation = Quaternion(0.9513503, -0.24555069, 0.04397031, 0.18084282)
+bones/51/rotation = Quaternion(0.95155936, -0.24525881, 0.044944167, 0.17989701)
 bones/51/scale = Vector3(1, 1, 1.0000023)
 bones/51/skin_scale = Vector3(1, 1, 1)
 bones/52/name = "tail_2"
@@ -4739,9 +4755,25 @@ bones/55/scale = Vector3(1, 1, 1)
 bones/55/skin_scale = Vector3(1, 1, 1)
 
 [node name="Mesh_0" type="MeshInstance3D" parent="Skinned Mesh 2/Skeleton3D" unique_id=611641410]
+extra_cull_margin = 8.0
+lod_bias = 4.0
 mesh = SubResource("ArrayMesh_d8n7g")
 skin = SubResource("Skin_8mn4u")
 skeleton = NodePath("..")
+surface_material_override/0 = SubResource("StandardMaterial3D_uxrk1")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Skinned Mesh 2/Skeleton3D" unique_id=204083482]
+bone_name = "spine_1"
+bone_idx = 16
+
+[node name="Trail3D" type="Trail3D" parent="Skinned Mesh 2/Skeleton3D/BoneAttachment3D" unique_id=2086085697]
+transform = Transform3D(-0.851301, 0.5233057, -0.037916657, 0.025939684, -0.03020056, -0.99920714, -0.52403253, -0.85160416, 0.012134696, -0.05912, 0.15737295, 0.10452816)
+custom_aabb = AABB(-0.29, -0.29, -0.29, 0.58, 0.58, 0.58)
+lifetime = 0.0
+width = 0.29
+width_curve = SubResource("Curve_1a4yy")
+color = Color(0.82279545, 0.8137833, 0.91346645, 1)
+color_gradient = SubResource("Gradient_s4mq0")
 
 [node name="Skinned Mesh 0" type="MeshInstance3D" parent="Skinned Mesh 2/Skeleton3D" unique_id=853642124]
 mesh = SubResource("ArrayMesh_qfhf6")

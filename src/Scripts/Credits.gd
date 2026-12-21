@@ -66,6 +66,12 @@ Copyright 2020 Adam Viola
 Licensed under MIT License
 
 ---
+
+Grain Wood Shader by Yui Kinomoto @arlez80
+
+MIT License
+
+---
 """
 
 # Called when the node enters the scene tree for the first time.

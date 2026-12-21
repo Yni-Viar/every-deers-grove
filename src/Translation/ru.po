@@ -182,3 +182,45 @@ msgstr "Качество"
 
 msgid "Q_BEST_QUALITY"
 msgstr "Лучшее качество"
+
+msgid "FOV"
+msgstr "Поле зрения (в градусах): "
+
+msgid "MOUSE_SENSITIVITY"
+msgstr "Чувствительность мыши"
+
+msgid "BUILDING_INFO"
+msgstr "[i] Предметы будут удалены через 12 часов реального времени."
+
+msgid "BUILDING_PROP"
+msgstr "Выберите Ваш предмет:"
+
+msgid "BUILDING_ROTATION"
+msgstr "Поворот:"
+
+msgid "BUILD"
+msgstr "Построить или разрушить"
+
+msgid "PROP_DESTROY"
+msgstr "Разрушить предмет"
+
+msgid "PROP_WALL"
+msgstr "Стена"
+
+msgid "PROP_WINDOWWALL"
+msgstr "Стена с окном"
+
+msgid "PROP_ENTRANCE"
+msgstr "Стена со входом"
+
+msgid "PROP_TABLE"
+msgstr "Стол"
+
+msgid "PROP_MINITABLE"
+msgstr "Ночной столик"
+
+msgid "PROP_VASE"
+msgstr "Ваза"
+
+msgid "PROP_CHAIR"
+msgstr "Стул"

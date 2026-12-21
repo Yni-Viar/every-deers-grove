@@ -6,6 +6,10 @@ var touchscreen_photomode_toggle_key: bool = false
 var cooldown: bool = false
 var advanced_photomode: bool = false
 
+@export var building_mode: bool = false
+@export var building_position: Vector3 = Vector3.ZERO
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -13,6 +17,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("photomode") && !(get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode && !advanced_photomode):
 		$ScrollContainer/HBoxContainer.visible = !$ScrollContainer/HBoxContainer.visible
+		$Build.hide()
 		$Panel.hide()
 		$FPSCounter.visible = !$FPSCounter.visible
 		get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode = !get_tree().root.get_node("Main/Game/StaticPlayer").photo_mode
@@ -20,8 +25,9 @@ func _input(event: InputEvent) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	var abilities: MovableNpc.Abilities = get_tree().root.get_node("Main/Game/StaticPlayer").get_player_abilities()
-	$ScrollContainer/HBoxContainer/Magic.disabled = true if abilities == MovableNpc.Abilities.NONE else false
+	var abilities: float = get_tree().root.get_node("Main/Game/StaticPlayer").get_player_abilities()
+	$ScrollContainer/HBoxContainer/Magic.disabled = true if abilities < 1.0 else false
+	$ScrollContainer/HBoxContainer/Build.disabled = true if abilities < 3.5 else false
 	var emote: MovableNpc.Emote = get_tree().root.get_node("Main/Game/StaticPlayer").get_player_emotions()
 	$ScrollContainer/HBoxContainer/EmoteNod.disabled = true if emote == MovableNpc.Emote.NOD else false
 	$ScrollContainer/HBoxContainer/EmoteRear.disabled = true if emote == MovableNpc.Emote.REAR else false
@@ -84,8 +90,11 @@ func _on_playable_area_gui_input(event: InputEvent) -> void:
 							touchscreen_photomode_toggle_key = !touchscreen_photomode_toggle_key
 							get_tree().root.get_node("Main/Game/StaticPlayer/Freecam/FreeCamera3D")._w = touchscreen_photomode_toggle_key
 						else:
-							get_tree().root.get_node("Main/Game/StaticPlayer").interact("Point")
-							get_tree().root.get_node("Main/Game/StaticPlayer").interact("Interact")
+							if building_mode:
+								get_tree().root.get_node("Main/Game/StaticPlayer").interact("Build")
+							else:
+								get_tree().root.get_node("Main/Game/StaticPlayer").interact("Point")
+								get_tree().root.get_node("Main/Game/StaticPlayer").interact("Interact")
 # BEGIN https://github.com/godotengine/godot-demo-projects/blob/master/mobile/multitouch_cubes/GestureArea.gd
 # Copyright (c) 2014-present Godot Engine contributors.
 # Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
@@ -99,11 +108,14 @@ func _on_playable_area_gui_input(event: InputEvent) -> void:
 					dragged = true
 					get_tree().root.get_node("Main/Game/StaticPlayer").rotate_player(event)
 	else:
-		if Input.is_action_pressed("click"):
+		if Input.is_action_pressed("click") && !building_mode:
 			get_tree().root.get_node("Main/Game/StaticPlayer").interact("Point")
 			#Input.action_release("click")
 		if Input.is_action_just_pressed("click"):
-			get_tree().root.get_node("Main/Game/StaticPlayer").interact("Interact")
+			if building_mode:
+				get_tree().root.get_node("Main/Game/StaticPlayer").interact("Build")
+			else:
+				get_tree().root.get_node("Main/Game/StaticPlayer").interact("Interact")
 
 
 func _on_open_settings_pressed() -> void:
@@ -124,3 +136,21 @@ func _on_emote_rear_pressed() -> void:
 
 func _on_emote_kick_pressed() -> void:
 	get_tree().root.get_node("Main/Game/StaticPlayer").emote(MovableNpc.Emote.KICK)
+
+
+func _on_build_toggled(toggled_on: bool) -> void:
+	building_mode = toggled_on
+
+
+func _on_build_button_pressed() -> void:
+	var player_check: MovableNpc = get_node_or_null(get_tree().root.get_node("Main/Game/StaticPlayer").target_puppet_path)
+	if player_check == null:
+		return
+	var result_position: Vector3i = Vector3i(building_position / Vector3(8.0, 1.0, 8.0))
+	result_position.y += 2
+	if $Build/BuildingBlocks/ChooseYourProp.selected != 0:
+		player_check.rpc_id(1, "try_building", result_position, (PI / 2) * $Build/BuildingBlocks/RotationButton.selected, $Build/BuildingBlocks/ChooseYourProp.selected - 1)
+	else:
+		player_check.rpc_id(1, "try_destructing", result_position)
+	$Build.hide()
+	building_mode = false

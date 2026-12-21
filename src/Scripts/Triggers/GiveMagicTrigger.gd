@@ -1,5 +1,6 @@
 extends Area3D
 
+@export var mana_to_gain: float = 0.5
 var specimen: MovableNpc
 
 # Called when the node enters the scene tree for the first time.
@@ -14,14 +15,14 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is MovableNpc:
-		if multiplayer.is_server():
+		if body.is_multiplayer_authority():
 			$Timer.start()
 			specimen = body
 
 
 func _on_timer_timeout() -> void:
-	if specimen != null && multiplayer.is_server():
-		specimen.rpc("set_abilities", MovableNpc.Abilities.MAGIC_BODY)
+	if specimen != null:
+		specimen.mana += mana_to_gain
 
 
 func _on_body_exited(body: Node3D) -> void:

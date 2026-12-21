@@ -11,6 +11,9 @@ func _ready() -> void:
 	$Tonemapper.selected = Settings.setting_res.tonemapper
 	$HalfResolution.button_pressed = Settings.setting_res.half_resolution
 	$GraphicQuality.selected = Settings.setting_res.graphic_quality
+	$FOV.value = Settings.setting_res.fov
+	$FOVLabel.text = tr("FOV") + str(int(Settings.setting_res.fov))
+	$MouseSensitivity.value = Settings.setting_res.mouse_sensitivity
 	if OS.get_name() == "Android":
 		# Disable Mobile and Forward+ renderers on Android and all of Godot 4.7.x, if beta_mode is not used.
 		$Renderer.set_item_disabled(1, true)
@@ -70,3 +73,17 @@ func _on_graphic_quality_item_selected(index: int) -> void:
 	Settings.setting_res.graphic_quality = index as SettingsResource.Quality
 	Settings.save_resource(Settings.setting_res)
 	get_parent().get_parent().settings_changed.emit()
+
+
+func _on_fov_drag_ended(value_changed: bool) -> void:
+	if value_changed:
+		Settings.setting_res.fov = $FOV.value
+		$FOVLabel.text = tr("FOV") + str(int(Settings.setting_res.fov))
+		Settings.save_resource(Settings.setting_res)
+		get_parent().get_parent().settings_changed.emit()
+
+func _on_mouse_sensitivity_drag_ended(value_changed: bool) -> void:
+	if value_changed:
+		Settings.setting_res.mouse_sensitivity = $MouseSensitivity.value
+		Settings.save_resource(Settings.setting_res)
+		get_parent().get_parent().settings_changed.emit()

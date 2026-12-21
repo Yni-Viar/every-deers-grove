@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b67w6loldng4p"
-path.s3tc="res://.godot/imported/Chair_chair_base.png-0b2f97dfbefe5042fc4dac612fe0290f.s3tc.ctex"
-path.etc2="res://.godot/imported/Chair_chair_base.png-0b2f97dfbefe5042fc4dac612fe0290f.etc2.ctex"
+path.s3tc="res://.godot/imported/Chair_chair_base.png-f453a75868469e99970f2995800187a2.s3tc.ctex"
+path.etc2="res://.godot/imported/Chair_chair_base.png-f453a75868469e99970f2995800187a2.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,8 +15,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Assets/OriginalAssets/Chair/Chair_chair_base.png"
-dest_files=["res://.godot/imported/Chair_chair_base.png-0b2f97dfbefe5042fc4dac612fe0290f.s3tc.ctex", "res://.godot/imported/Chair_chair_base.png-0b2f97dfbefe5042fc4dac612fe0290f.etc2.ctex"]
+source_file="res://Assets/OriginalAssets/Props/Chair/Chair_chair_base.png"
+dest_files=["res://.godot/imported/Chair_chair_base.png-f453a75868469e99970f2995800187a2.s3tc.ctex", "res://.godot/imported/Chair_chair_base.png-f453a75868469e99970f2995800187a2.etc2.ctex"]
 
 [params]
 

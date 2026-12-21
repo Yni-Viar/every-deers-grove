@@ -21,7 +21,6 @@ enum CameraMode {ALL, UPPERLOOK, THIRD_PERSON, SIZE}
 					$Head/Camera3D.current = true
 #Fixes keyboard animation glitch
 @export var walk_cooldown: int = 1
-var mouse_sensitivity = 0.03125
 var prev_x_coordinate: float = 0
 var scroll_factor: float = 1.0
 var transition: NodePath
@@ -174,13 +173,19 @@ func interact(value: String) -> void:
 							if get_node(target_puppet_path).global_position.distance_to(player.global_position) < 8.0:
 								# Cast body magic
 								get_node(target_puppet_path).rpc_id(int(player.name), "cast_ability", int(player.name), 1)
+			"Build":
+				var result: PhysicsIntersectRayResult3D = intersect()
+				if result != null:
+					if result.position.distance_to(get_node(target_puppet_path).global_position) < 32.0:
+						get_tree().root.get_node("Main/Game/UI").building_position = result.position
+						get_tree().root.get_node("Main/Game/UI/Build").show()
 
 func rotate_player(event: InputEvent):
 	# Yni: Necessary to fix annoying bug on Android, when if you rotate screen, player began to move.
 	# https://kidscancode.org/godot_recipes/3.x/3d/camera_gimbal/index.html
-	rotate_object_local(Vector3.UP, event.relative.x * mouse_sensitivity * 0.05)
+	rotate_object_local(Vector3.UP, event.relative.x * Settings.setting_res.mouse_sensitivity * 0.05)
 	var y_rotation = clamp(event.relative.y, -30, 30)
-	$Head.rotate_object_local(Vector3.RIGHT, y_rotation * mouse_sensitivity * 0.05)
+	$Head.rotate_object_local(Vector3.RIGHT, y_rotation * Settings.setting_res.mouse_sensitivity * 0.05)
 	$Head.rotation_degrees.x = clamp($Head.rotation_degrees.x, -90, 0)
 	$Waypoint.rotation = $Head.rotation
 	#rotation.y -= event.relative.x * mouse_sensitivity * 0.05
@@ -256,11 +261,11 @@ func emote(emotion: MovableNpc.Emote):
 	if get_node_or_null(target_puppet_path) != null:
 		get_node(target_puppet_path).rpc("set_emote", emotion)
 
-func get_player_abilities() -> MovableNpc.Abilities:
+func get_player_abilities() -> float:
 	if get_node_or_null(target_puppet_path) == null:
-		return MovableNpc.Abilities.NONE
+		return 0
 	else:
-		return get_node(target_puppet_path).abilities
+		return get_node(target_puppet_path).mana
 
 func get_player_emotions() -> MovableNpc.Emote:
 	if get_node_or_null(target_puppet_path) == null:

@@ -112,7 +112,6 @@ data = PackedVector3Array(-0.0001, 0.083299994, -8.0002, 0.7841, 0.25, -7.9616, 
 render_priority = 0
 shader = ExtResource("5_uk5cu")
 shader_parameter/lower_color = Color(0.43529412, 0.61960787, 0.78039217, 1)
-shader_parameter/bound_y = 0.5
 shader_parameter/height = 8.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_s1cec"]
@@ -156,7 +155,6 @@ data = PackedVector3Array(-1.25, 0, -7.5, -1.1524999, 8, -7.4904, -1.25, 8, -7.5
 render_priority = 0
 shader = ExtResource("5_uk5cu")
 shader_parameter/lower_color = Color(0.43529412, 0.61960787, 0.78039217, 1)
-shader_parameter/bound_y = 0.5
 shader_parameter/height = 8.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_hkavn"]
@@ -200,7 +198,6 @@ data = PackedVector3Array(1.25, 0, -7.5, 1.3475, 8, -7.4904, 1.25, 8, -7.5, 1.25
 render_priority = 0
 shader = ExtResource("5_uk5cu")
 shader_parameter/lower_color = Color(0.43529412, 0.61960787, 0.78039217, 1)
-shader_parameter/bound_y = 0.5
 shader_parameter/height = 8.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_f3xkj"]
@@ -244,7 +241,6 @@ data = PackedVector3Array(1.25, 0, -7.5, 1.3475, 8, -7.4904, 1.25, 8, -7.5, 1.25
 render_priority = 0
 shader = ExtResource("5_uk5cu")
 shader_parameter/lower_color = Color(0.43529412, 0.61960787, 0.78039217, 1)
-shader_parameter/bound_y = 0.5
 shader_parameter/height = 8.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_uviyn"]
@@ -288,7 +284,6 @@ data = PackedVector3Array(-1.25, 0, -7.5, -1.1524999, 8, -7.4904, -1.25, 8, -7.5
 render_priority = 0
 shader = ExtResource("5_uk5cu")
 shader_parameter/lower_color = Color(0.43529412, 0.61960787, 0.78039217, 1)
-shader_parameter/bound_y = 0.5
 shader_parameter/height = 8.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_cx5ve"]
@@ -332,7 +327,6 @@ data = PackedVector3Array(-1.25, 0, -7.5, -1.1524999, 8, -7.4904, -1.25, 8, -7.5
 render_priority = 0
 shader = ExtResource("5_uk5cu")
 shader_parameter/lower_color = Color(0.43529412, 0.61960787, 0.78039217, 1)
-shader_parameter/bound_y = 0.5
 shader_parameter/height = 8.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_f5yym"]
@@ -376,7 +370,6 @@ data = PackedVector3Array(1.25, 0, -7.5, 1.3475, 8, -7.4904, 1.25, 8, -7.5, 1.25
 render_priority = 0
 shader = ExtResource("5_uk5cu")
 shader_parameter/lower_color = Color(0.43529412, 0.61960787, 0.78039217, 1)
-shader_parameter/bound_y = 0.5
 shader_parameter/height = 8.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_74hw3"]
@@ -420,7 +413,6 @@ data = PackedVector3Array(1.25, 0, -7.5, 1.3475, 8, -7.4904, 1.25, 8, -7.5, 1.25
 render_priority = 0
 shader = ExtResource("5_uk5cu")
 shader_parameter/lower_color = Color(0.43529412, 0.61960787, 0.78039217, 1)
-shader_parameter/bound_y = 0.5
 shader_parameter/height = 8.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xqnco"]
@@ -517,12 +509,16 @@ mesh = SubResource("ArrayMesh_sjcnc")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29025197, 0)
 shape = SubResource("ConcavePolygonShape3D_ws6m5")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=603019506 node_paths=PackedStringArray("mesh")]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=603019506 node_paths=PackedStringArray("mesh") groups=["ManualSynchronizator"]]
 collision_layer = 11
 collision_mask = 11
 script = ExtResource("4_s1cec")
+color = null
+height = null
 mesh = NodePath("Cylinder_001")
 audio_to_play = ExtResource("5_eqv1u")
+has_sound = null
+sound_path = null
 
 [node name="Cylinder_001" type="MeshInstance3D" parent="StaticBody3D" unique_id=32170754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29025197, 0)
@@ -535,12 +531,16 @@ shape = SubResource("ConcavePolygonShape3D_4o3cc")
 [node name="InteractSound" type="AudioStreamPlayer3D" parent="StaticBody3D" unique_id=1611165233]
 max_distance = 128.0
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1625733877 node_paths=PackedStringArray("mesh")]
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1625733877 node_paths=PackedStringArray("mesh") groups=["ManualSynchronizator"]]
 collision_layer = 11
 collision_mask = 11
 script = ExtResource("4_s1cec")
+color = null
+height = null
 mesh = NodePath("Cylinder_002")
 audio_to_play = ExtResource("7_uviyn")
+has_sound = null
+sound_path = null
 
 [node name="Cylinder_002" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1384321108]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.29025197, 0)
@@ -553,12 +553,16 @@ shape = SubResource("ConcavePolygonShape3D_564dk")
 [node name="InteractSound" type="AudioStreamPlayer3D" parent="StaticBody3D2" unique_id=1135916583]
 max_distance = 128.0
 
-[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=1922541341 node_paths=PackedStringArray("mesh")]
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=1922541341 node_paths=PackedStringArray("mesh") groups=["ManualSynchronizator"]]
 collision_layer = 11
 collision_mask = 11
 script = ExtResource("4_s1cec")
+color = null
+height = null
 mesh = NodePath("Cylinder_003")
 audio_to_play = ExtResource("8_orof0")
+has_sound = null
+sound_path = null
 
 [node name="Cylinder_003" type="MeshInstance3D" parent="StaticBody3D3" unique_id=600982022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29025197, 0)
@@ -571,12 +575,16 @@ shape = SubResource("ConcavePolygonShape3D_fuxaw")
 [node name="InteractSound" type="AudioStreamPlayer3D" parent="StaticBody3D3" unique_id=488269985]
 max_distance = 128.0
 
-[node name="StaticBody3D4" type="StaticBody3D" parent="." unique_id=199242732 node_paths=PackedStringArray("mesh")]
+[node name="StaticBody3D4" type="StaticBody3D" parent="." unique_id=199242732 node_paths=PackedStringArray("mesh") groups=["ManualSynchronizator"]]
 collision_layer = 11
 collision_mask = 11
 script = ExtResource("4_s1cec")
+color = null
+height = null
 mesh = NodePath("Cylinder_004")
 audio_to_play = ExtResource("9_cx5ve")
+has_sound = null
+sound_path = null
 
 [node name="Cylinder_004" type="MeshInstance3D" parent="StaticBody3D4" unique_id=818767065]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.29025197, 0)
@@ -589,12 +597,16 @@ shape = SubResource("ConcavePolygonShape3D_mvpwo")
 [node name="InteractSound" type="AudioStreamPlayer3D" parent="StaticBody3D4" unique_id=2060519559]
 max_distance = 128.0
 
-[node name="StaticBody3D5" type="StaticBody3D" parent="." unique_id=813461526 node_paths=PackedStringArray("mesh")]
+[node name="StaticBody3D5" type="StaticBody3D" parent="." unique_id=813461526 node_paths=PackedStringArray("mesh") groups=["ManualSynchronizator"]]
 collision_layer = 11
 collision_mask = 11
 script = ExtResource("4_s1cec")
+color = null
+height = null
 mesh = NodePath("Cylinder_005")
 audio_to_play = ExtResource("10_l2dnp")
+has_sound = null
+sound_path = null
 
 [node name="Cylinder_005" type="MeshInstance3D" parent="StaticBody3D5" unique_id=1753188317]
 transform = Transform3D(-1, 0, 3.2584137e-07, 0, 1, 0, -3.2584137e-07, 0, -1, 0, 0.29025197, 0)
@@ -607,12 +619,16 @@ shape = SubResource("ConcavePolygonShape3D_sjcnc")
 [node name="InteractSound" type="AudioStreamPlayer3D" parent="StaticBody3D5" unique_id=1033680251]
 max_distance = 128.0
 
-[node name="StaticBody3D6" type="StaticBody3D" parent="." unique_id=8156950 node_paths=PackedStringArray("mesh")]
+[node name="StaticBody3D6" type="StaticBody3D" parent="." unique_id=8156950 node_paths=PackedStringArray("mesh") groups=["ManualSynchronizator"]]
 collision_layer = 11
 collision_mask = 11
 script = ExtResource("4_s1cec")
+color = null
+height = null
 mesh = NodePath("Cylinder_006")
 audio_to_play = ExtResource("11_f5yym")
+has_sound = null
+sound_path = null
 
 [node name="Cylinder_006" type="MeshInstance3D" parent="StaticBody3D6" unique_id=1540015830]
 transform = Transform3D(-1, 0, 3.2584137e-07, 0, 1, 0, -3.2584137e-07, 0, -1, 0, 0.29025197, 0)
@@ -625,12 +641,16 @@ shape = SubResource("ConcavePolygonShape3D_s1cec")
 [node name="InteractSound" type="AudioStreamPlayer3D" parent="StaticBody3D6" unique_id=1104379822]
 max_distance = 128.0
 
-[node name="StaticBody3D7" type="StaticBody3D" parent="." unique_id=672682297 node_paths=PackedStringArray("mesh")]
+[node name="StaticBody3D7" type="StaticBody3D" parent="." unique_id=672682297 node_paths=PackedStringArray("mesh") groups=["ManualSynchronizator"]]
 collision_layer = 11
 collision_mask = 11
 script = ExtResource("4_s1cec")
+color = null
+height = null
 mesh = NodePath("Cylinder_007")
 audio_to_play = ExtResource("12_m48bb")
+has_sound = null
+sound_path = null
 
 [node name="Cylinder_007" type="MeshInstance3D" parent="StaticBody3D7" unique_id=243712573]
 transform = Transform3D(5.364418e-07, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 5.364418e-07, 0, 0.29025197, 0)
@@ -643,12 +663,16 @@ shape = SubResource("ConcavePolygonShape3D_uk5cu")
 [node name="InteractSound" type="AudioStreamPlayer3D" parent="StaticBody3D7" unique_id=1195704683]
 max_distance = 128.0
 
-[node name="StaticBody3D8" type="StaticBody3D" parent="." unique_id=1269520615 node_paths=PackedStringArray("mesh")]
+[node name="StaticBody3D8" type="StaticBody3D" parent="." unique_id=1269520615 node_paths=PackedStringArray("mesh") groups=["ManualSynchronizator"]]
 collision_layer = 11
 collision_mask = 11
 script = ExtResource("4_s1cec")
+color = null
+height = null
 mesh = NodePath("Cylinder_008")
 audio_to_play = ExtResource("13_74hw3")
+has_sound = null
+sound_path = null
 
 [node name="Cylinder_008" type="MeshInstance3D" parent="StaticBody3D8" unique_id=1651016904]
 transform = Transform3D(5.364418e-07, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 5.364418e-07, 0, 0.29025197, 0)

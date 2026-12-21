@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Every deer's grove"
 config/description="A multiplayer deer game."
-config/version="0.2.0"
+config/version="0.3.0"
 config/tags=PackedStringArray("art_game", "cozy", "game", "multiplayer")
 run/main_scene="uid://dxsf44qsq57c7"
 config/use_custom_user_dir=true
@@ -33,6 +33,10 @@ Console="*uid://ouiu5xh1cs8n"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+run/main_run_args="-l en"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/console/plugin.cfg", "res://addons/proton_scatter/plugin.cfg", "res://addons/zylann.hterrain/plugin.cfg")
@@ -46,6 +50,7 @@ import/blender/enabled=false
 Players=""
 Terrain=""
 Tree=""
+ManualSynchronizator=""
 
 [input]
 

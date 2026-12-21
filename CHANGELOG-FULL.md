@@ -1,6 +1,14 @@
 # Creator's Grove changelog
 ## Alpha
 
+### v0.3.0 (Winter solstice 2026 update, 2026.12.21)
+
+- Fixed desync when connecting
+- Added building magic - structures last 12 real time hours
+- Added FOV and mouse sensitivity settings.
+- Added mana, which is now required for building and body magic
+    - Added trails and glowing eyes, which determine amount of mana.
+
 ### v0.2.0 (2026.12.19)
 
 - Added movable stones

@@ -4,17 +4,21 @@ class_name CustomDeerScript
 ## Applied only for built-in classes.
 ## Made by Yni, licensed under MIT License.
 
-#@export var main_body_material: Material
-#@export var main_head_material: Material
 @export var custom_body_materials: Dictionary[String, Material]
 @export var custom_head_materials: Dictionary[String, Material]
 @export_node_path("MeshInstance3D") var body_path: NodePath
-@export_node_path("MeshInstance3D") var head_path: NodePath
+@export_node_path("MeshInstance3D") var eye_path: NodePath
+@export var trail: Trail3D
 
 @export var key: String = "":
 	set(val):
 		key = val
 		change_pelt()
+
+@export_range(0.0, 2.0, 0.015625) var eye_emission: float = 0.0:
+	set(val):
+		eye_emission = val
+		set_eye_emission()
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 
@@ -45,6 +49,14 @@ func change_pelt():
 	else:
 		get_node(body_path).set_surface_override_material(0, null)
 		get_node(body_path).set_surface_override_material(1, null)
+
+func set_eye_emission():
+	var eye_material: StandardMaterial3D = get_node(eye_path).get_surface_override_material(0)
+	eye_material.emission_enabled = !is_zero_approx(eye_emission)
+	eye_material.emission_energy_multiplier = snappedf(eye_emission, 0.5)
+	get_node(eye_path).set_surface_override_material(0, eye_material)
+	if trail != null:
+		trail.lifetime = eye_emission * 2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:

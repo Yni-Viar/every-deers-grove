@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvvjqt387p5ty"
-path.s3tc="res://.godot/imported/Chair_chair_rough.png-4835d5ee9c2ff2e24425b8ad092df7cf.s3tc.ctex"
-path.etc2="res://.godot/imported/Chair_chair_rough.png-4835d5ee9c2ff2e24425b8ad092df7cf.etc2.ctex"
+path.s3tc="res://.godot/imported/Chair_chair_rough.png-16db8af40d54397f2c6c1ac85f2a5c52.s3tc.ctex"
+path.etc2="res://.godot/imported/Chair_chair_rough.png-16db8af40d54397f2c6c1ac85f2a5c52.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,8 +15,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Assets/OriginalAssets/Chair/Chair_chair_rough.png"
-dest_files=["res://.godot/imported/Chair_chair_rough.png-4835d5ee9c2ff2e24425b8ad092df7cf.s3tc.ctex", "res://.godot/imported/Chair_chair_rough.png-4835d5ee9c2ff2e24425b8ad092df7cf.etc2.ctex"]
+source_file="res://Assets/OriginalAssets/Props/Chair/Chair_chair_rough.png"
+dest_files=["res://.godot/imported/Chair_chair_rough.png-16db8af40d54397f2c6c1ac85f2a5c52.s3tc.ctex", "res://.godot/imported/Chair_chair_rough.png-16db8af40d54397f2c6c1ac85f2a5c52.etc2.ctex"]
 
 [params]
 

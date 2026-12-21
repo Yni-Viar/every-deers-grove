@@ -161,3 +161,45 @@ msgstr ""
 
 msgid "Q_BEST_QUALITY"
 msgstr ""
+
+msgid "FOV"
+msgstr ""
+
+msgid "MOUSE_SENSITIVITY"
+msgstr ""
+
+msgid "BUILDING_INFO"
+msgstr ""
+
+msgid "BUILDING_PROP"
+msgstr ""
+
+msgid "BUILDING_ROTATION"
+msgstr ""
+
+msgid "BUILD"
+msgstr ""
+
+msgid "PROP_DESTROY"
+msgstr ""
+
+msgid "PROP_WALL"
+msgstr ""
+
+msgid "PROP_WINDOWWALL"
+msgstr ""
+
+msgid "PROP_ENTRANCE"
+msgstr ""
+
+msgid "PROP_TABLE"
+msgstr ""
+
+msgid "PROP_MINITABLE"
+msgstr ""
+
+msgid "PROP_VASE"
+msgstr ""
+
+msgid "PROP_CHAIR"
+msgstr ""

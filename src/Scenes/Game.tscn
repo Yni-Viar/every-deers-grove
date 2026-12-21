@@ -3,20 +3,21 @@
 [ext_resource type="Script" uid="uid://dplfqjwnu1ob7" path="res://Scripts/GameCore.gd" id="1_fgofq"]
 [ext_resource type="PackedScene" uid="uid://by5c7g15ljuta" path="res://Mobs/StaticPlayer.tscn" id="2_7w24h"]
 [ext_resource type="PackedScene" uid="uid://dsjhc6hbfbanm" path="res://Mobs/Npc.tscn" id="2_e2w45"]
+[ext_resource type="Script" uid="uid://jvsi1hmgytlx" path="res://Scripts/ControllerBuilder.gd" id="3_a8bb1"]
 [ext_resource type="PackedScene" uid="uid://cbwhs5nfwtafx" path="res://Assets/VFX/snow.tscn" id="4_34hf4"]
 [ext_resource type="Script" uid="uid://d2y1i1at0ugxn" path="res://Scripts/ControllerWeather.gd" id="4_a05uw"]
 [ext_resource type="PackedScene" uid="uid://boaarofvi0isq" path="res://Assets/VFX/rain.tscn" id="7_2irst"]
 [ext_resource type="Texture2D" uid="uid://cksv55nvdn5og" path="res://UI/camera.svg" id="9_3so38"]
-[ext_resource type="Texture2D" uid="uid://5a88tmrcdq6l" path="res://UI/close_fa.svg" id="9_71axn"]
-[ext_resource type="Texture2D" uid="uid://c221mv3w71dlt" path="res://UI/close_fa_pressed.svg" id="10_dahhg"]
 [ext_resource type="Script" uid="uid://w8wh7k2wjugh" path="res://Scripts/ControllerUI.gd" id="10_m15vq"]
+[ext_resource type="Theme" uid="uid://1c7qxp1dlx5i" path="res://UITheme.tres" id="11_ahn08"]
 [ext_resource type="Texture2D" uid="uid://cdia2hnp7tce3" path="res://UI/vocalize.svg" id="12_t2joc"]
+[ext_resource type="Texture2D" uid="uid://dfwwe0gl4jqcy" path="res://UI/close_fa_large.svg" id="13_455of"]
+[ext_resource type="Texture2D" uid="uid://bd8tojpcjnnes" path="res://UI/close_fa_pressed_large.svg" id="14_a8kki"]
 [ext_resource type="Texture2D" uid="uid://du141x1cto6a0" path="res://UI/magic_body_disabled.svg" id="14_m15vq"]
 [ext_resource type="Texture2D" uid="uid://bpnomt6iejsi0" path="res://UI/settings_info.svg" id="14_wxwew"]
 [ext_resource type="Texture2D" uid="uid://bpyrn4kc5adth" path="res://UI/magic_body.svg" id="15_a05uw"]
 [ext_resource type="AudioStream" uid="uid://f2vhulsep5f6" path="res://Sounds/Ambient/430765__joedeshon__long_easy_rain_08_cc0.ogg" id="15_acvyw"]
 [ext_resource type="Texture2D" uid="uid://n2qkjurdgwov" path="res://UI/backgrounds/default_background.png" id="15_audqb"]
-[ext_resource type="ArrayMesh" uid="uid://wjbvsyy7yuot" path="res://Assets/TerrainData/terrain.obj" id="15_lklsk"]
 [ext_resource type="Texture2D" uid="uid://dsjceg0q667by" path="res://UI/emote_yes.svg" id="15_n24vg"]
 [ext_resource type="Texture2D" uid="uid://b2qsqbx2nrb85" path="res://UI/photomode.svg" id="15_oo65k"]
 [ext_resource type="Script" uid="uid://d22s5k143atod" path="res://Scripts/Credits.gd" id="16_7w24h"]
@@ -27,8 +28,11 @@
 [ext_resource type="Resource" uid="uid://dqpq7u04vn7kf" path="res://Assets/TerrainData/data.hterrain" id="17_8e0uq"]
 [ext_resource type="Texture2D" uid="uid://dsm48pkgdc5da" path="res://UI/emote_kick.svg" id="17_8ekww"]
 [ext_resource type="PackedScene" uid="uid://dyo4u3ig5wr1p" path="res://Scenes/Settings.tscn" id="17_e2w45"]
+[ext_resource type="Texture2D" uid="uid://c78a2kyqmjut0" path="res://UI/magic_create.svg" id="18_455of"]
 [ext_resource type="Script" uid="uid://dwkifajvx0sag" path="res://addons/zylann.hterrain/hterrain_texture_set.gd" id="18_i0vto"]
 [ext_resource type="Texture2D" uid="uid://capdambro8qtr" path="res://UI/emote_rear_disabled.svg" id="18_nojon"]
+[ext_resource type="Texture2D" uid="uid://dm12imdwdkk25" path="res://UI/magic_create_selected.svg" id="19_6avb6"]
+[ext_resource type="Texture2D" uid="uid://c10pqj2iimbfn" path="res://UI/magic_create_disabled.svg" id="19_a8kki"]
 [ext_resource type="Script" uid="uid://phlgk5cbcixp" path="res://Scripts/ControllerEvent.gd" id="19_oo65k"]
 [ext_resource type="Texture2D" uid="uid://ck6fu7yrw08jl" path="res://Assets/Terrain/Game_slot0_albedo_bump.png" id="20_34hf4"]
 [ext_resource type="Texture2D" uid="uid://byqic5lpfgp85" path="res://UI/emote_kick_disabled.svg" id="20_pc5hm"]
@@ -46,10 +50,12 @@
 [ext_resource type="PackedScene" uid="uid://cpapsrx6fgjij" path="res://Assets/OriginalAssets/Trees/Editable/oak2.tscn" id="28_6okg5"]
 [ext_resource type="PackedScene" uid="uid://ddmwvtavq15jq" path="res://Assets/OriginalAssets/Trees/Editable/oak3.tscn" id="29_e2w45"]
 [ext_resource type="PackedScene" uid="uid://dcg50k1r2lajo" path="res://Assets/OriginalAssets/C.tscn" id="29_lkuj1"]
+[ext_resource type="MeshLibrary" uid="uid://j8l3ducumqws" path="res://Assets/OriginalAssets/Props/props.meshlib" id="29_w61tf"]
 [ext_resource type="PackedScene" uid="uid://cbgh1wdoh7cuq" path="res://Assets/OriginalAssets/L.tscn" id="30_lklsk"]
 [ext_resource type="PackedScene" uid="uid://bh1mjxgwvh6m7" path="res://Assets/OriginalAssets/Trees/Editable/oak4.tscn" id="30_oo65k"]
 [ext_resource type="PackedScene" uid="uid://sgwxmbdvk3c2" path="res://Assets/OriginalAssets/Trees/Editable/pine1.tscn" id="31_smnwb"]
 [ext_resource type="PackedScene" uid="uid://bxmaolkqcf60s" path="res://Assets/OriginalAssets/Trees/Editable/ash1.tscn" id="32_lkuj1"]
+[ext_resource type="Script" uid="uid://c8axhj303g8f2" path="res://Scripts/BaseWindow.gd" id="33_6avb6"]
 [ext_resource type="Shape3D" uid="uid://b3ojujwfo2fby" path="res://Assets/Chunks/collider.shape" id="33_jn8rg"]
 [ext_resource type="PackedScene" uid="uid://ky5id5gfds6k" path="res://Assets/OriginalAssets/Trees/Editable/ash2.tscn" id="33_lklsk"]
 [ext_resource type="PackedScene" uid="uid://dbua3em6orb3n" path="res://Assets/OriginalAssets/Trees/Editable/ash3.tscn" id="34_34hf4"]
@@ -80,6 +86,9 @@ properties/2/replication_mode = 2
 properties/3/path = NodePath("WeatherController:current_season")
 properties/3/spawn = true
 properties/3/replication_mode = 0
+properties/4/path = NodePath("BuildingController:used_cells")
+properties/4/spawn = true
+properties/4/replication_mode = 2
 
 [sub_resource type="Environment" id="Environment_ntbkr"]
 ambient_light_source = 2
@@ -352,6 +361,14 @@ spawn_path = NodePath("../Players")
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1787411477]
 replication_config = SubResource("SceneReplicationConfig_acvyw")
 
+[node name="BuildingController" type="Node3D" parent="." unique_id=205005241 groups=["ManualSynchronizator"]]
+script = ExtResource("3_a8bb1")
+
+[node name="GridMap" type="GridMap" parent="BuildingController" unique_id=427004957]
+mesh_library = ExtResource("29_w61tf")
+cell_size = Vector3(8, 1, 8)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
 [node name="WeatherController" type="Node3D" parent="." unique_id=277874967]
 script = ExtResource("4_a05uw")
 
@@ -430,6 +447,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("11_ahn08")
 script = ExtResource("10_m15vq")
 
 [node name="PlayableArea" type="Control" parent="UI" unique_id=436981670]
@@ -458,8 +476,8 @@ alignment = 1
 
 [node name="Close" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=436441624]
 layout_mode = 2
-texture_normal = ExtResource("9_71axn")
-texture_pressed = ExtResource("10_dahhg")
+texture_normal = ExtResource("13_455of")
+texture_pressed = ExtResource("14_a8kki")
 stretch_mode = 3
 
 [node name="VSeparator" type="VSeparator" parent="UI/ScrollContainer/HBoxContainer" unique_id=788055376]
@@ -475,6 +493,15 @@ layout_mode = 2
 disabled = true
 texture_normal = ExtResource("15_a05uw")
 texture_disabled = ExtResource("14_m15vq")
+stretch_mode = 3
+
+[node name="Build" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=77326262]
+layout_mode = 2
+disabled = true
+toggle_mode = true
+texture_normal = ExtResource("18_455of")
+texture_pressed = ExtResource("19_6avb6")
+texture_disabled = ExtResource("19_a8kki")
 stretch_mode = 3
 
 [node name="Vocalize" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=1844147561]
@@ -504,6 +531,9 @@ layout_mode = 2
 texture_normal = ExtResource("17_8ekww")
 texture_disabled = ExtResource("20_pc5hm")
 stretch_mode = 3
+
+[node name="VSeparator4" type="VSeparator" parent="UI/ScrollContainer/HBoxContainer" unique_id=264483513]
+layout_mode = 2
 
 [node name="Info" type="TextureButton" parent="UI/ScrollContainer/HBoxContainer" unique_id=460801652]
 layout_mode = 2
@@ -591,6 +621,120 @@ grow_horizontal = 0
 grow_vertical = 0
 script = ExtResource("17_6okg5")
 
+[node name="Build" type="Window" parent="UI" unique_id=2012105856]
+oversampling_override = 1.0
+initial_position = 2
+size = Vector2i(480, 256)
+visible = false
+script = ExtResource("33_6avb6")
+
+[node name="BuildingBlocks" type="Control" parent="UI/Build" unique_id=675384431]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BuildingInfoLabel" type="Label" parent="UI/Build/BuildingBlocks" unique_id=1728039988]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 52.0
+grow_horizontal = 2
+text = "BUILDING_INFO"
+
+[node name="BuildingPropLabel" type="Label" parent="UI/Build/BuildingBlocks" unique_id=152513967]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.20300001
+anchor_right = 1.0
+anchor_bottom = 0.29700002
+offset_top = 0.03199768
+offset_bottom = -0.03200531
+text = "BUILDING_PROP"
+
+[node name="ChooseYourProp" type="OptionButton" parent="UI/Build/BuildingBlocks" unique_id=867546272]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.35900003
+anchor_right = 1.0
+anchor_bottom = 0.35900003
+offset_top = -15.904007
+offset_bottom = 16.095993
+grow_horizontal = 2
+grow_vertical = 2
+selected = 1
+item_count = 8
+popup/item_0/text = "PROP_DESTROY"
+popup/item_0/id = 0
+popup/item_1/text = "PROP_WALL"
+popup/item_1/id = 1
+popup/item_2/text = "PROP_WINDOWWALL"
+popup/item_2/id = 2
+popup/item_3/text = "PROP_ENTRANCE"
+popup/item_3/id = 3
+popup/item_4/text = "PROP_TABLE"
+popup/item_4/id = 4
+popup/item_5/text = "PROP_MINITABLE"
+popup/item_5/id = 5
+popup/item_6/text = "PROP_VASE"
+popup/item_6/id = 6
+popup/item_7/text = "PROP_CHAIR"
+popup/item_7/id = 7
+
+[node name="BuildingRotationLabel" type="Label" parent="UI/Build/BuildingBlocks" unique_id=1272556578]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017
+anchor_top = 0.734
+anchor_right = 0.683
+anchor_bottom = 0.859
+offset_left = -0.1600008
+offset_top = 0.09599304
+offset_right = -79.84003
+offset_bottom = 0.09599304
+grow_horizontal = 2
+grow_vertical = 2
+text = "BUILDING_ROTATION"
+vertical_alignment = 1
+
+[node name="RotationButton" type="OptionButton" parent="UI/Build/BuildingBlocks" unique_id=922374056]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.717
+anchor_top = 0.734
+anchor_right = 0.98300004
+anchor_bottom = 0.85200006
+offset_left = -0.16000366
+offset_top = 0.09599304
+offset_right = 0.15997314
+offset_bottom = -0.11201477
+selected = 0
+item_count = 4
+popup/item_0/text = "0°"
+popup/item_0/id = 0
+popup/item_1/text = "90°"
+popup/item_1/id = 1
+popup/item_2/text = "180°"
+popup/item_2/id = 2
+popup/item_3/text = "270°"
+popup/item_3/id = 3
+
+[node name="BuildButton" type="Button" parent="UI/Build/BuildingBlocks" unique_id=723904797]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -28.0
+offset_right = 240.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "BUILD"
+
 [node name="EventsController" type="Node3D" parent="." unique_id=1777153238]
 script = ExtResource("19_oo65k")
 
@@ -607,7 +751,6 @@ shape = SubResource("CylinderShape3D_ntbkr")
 
 [node name="HTerrain" type="Node3D" parent="PartitionWorld" unique_id=1293807938 groups=["Terrain"]]
 script = ExtResource("16_raj38")
-lod_scale = 5.0
 centered = true
 _terrain_data = ExtResource("17_8e0uq")
 chunk_size = 32
@@ -648,11 +791,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -512, 0, -512)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PartitionWorld/NavigationRegion3D/StaticBody3D" unique_id=1904071229]
 shape = ExtResource("33_jn8rg")
-
-[node name="HTerrain_FullMesh" type="MeshInstance3D" parent="PartitionWorld/NavigationRegion3D" unique_id=211839296]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -512, 0, -512)
-visible = false
-mesh = ExtResource("15_lklsk")
 
 [node name="01" parent="PartitionWorld/NavigationRegion3D" unique_id=1835418679 instance=ExtResource("54_34hf4")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 35.28844, 29.70972, 435.16046)
@@ -2339,7 +2477,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024, 0, 0)
 
 [node name="HTerrain" type="Node3D" parent="PartitionWorld2" unique_id=721903001 groups=["Terrain"]]
 script = ExtResource("16_raj38")
-lod_scale = 5.0
 centered = true
 _terrain_data = ExtResource("17_8e0uq")
 chunk_size = 32
@@ -3475,7 +3612,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024, 0, -1024)
 
 [node name="HTerrain" type="Node3D" parent="PartitionWorld3" unique_id=1780472199 groups=["Terrain"]]
 script = ExtResource("16_raj38")
-lod_scale = 5.0
 centered = true
 _terrain_data = ExtResource("17_8e0uq")
 chunk_size = 32
@@ -4206,7 +4342,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1024)
 
 [node name="HTerrain" type="Node3D" parent="PartitionWorld4" unique_id=593747269 groups=["Terrain"]]
 script = ExtResource("16_raj38")
-lod_scale = 5.0
 centered = true
 _terrain_data = ExtResource("17_8e0uq")
 chunk_size = 32
@@ -5759,7 +5894,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, -1024)
 
 [node name="HTerrain" type="Node3D" parent="PartitionWorld5" unique_id=730436888 groups=["Terrain"]]
 script = ExtResource("16_raj38")
-lod_scale = 5.0
 centered = true
 _terrain_data = ExtResource("17_8e0uq")
 chunk_size = 32
@@ -6544,7 +6678,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, 0)
 
 [node name="HTerrain" type="Node3D" parent="PartitionWorld6" unique_id=395616866 groups=["Terrain"]]
 script = ExtResource("16_raj38")
-lod_scale = 5.0
 centered = true
 _terrain_data = ExtResource("17_8e0uq")
 chunk_size = 32
@@ -7599,7 +7732,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1024, 0, 1024)
 
 [node name="HTerrain" type="Node3D" parent="PartitionWorld7" unique_id=890263645 groups=["Terrain"]]
 script = ExtResource("16_raj38")
-lod_scale = 5.0
 centered = true
 _terrain_data = ExtResource("17_8e0uq")
 chunk_size = 32
@@ -8414,7 +8546,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1024)
 
 [node name="HTerrain" type="Node3D" parent="PartitionWorld8" unique_id=930515568 groups=["Terrain"]]
 script = ExtResource("16_raj38")
-lod_scale = 5.0
 centered = true
 _terrain_data = ExtResource("17_8e0uq")
 chunk_size = 32
@@ -9670,7 +9801,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1024.04, 0, 1024)
 
 [node name="HTerrain" type="Node3D" parent="PartitionWorld9" unique_id=1978497136 groups=["Terrain"]]
 script = ExtResource("16_raj38")
-lod_scale = 5.0
 centered = true
 _terrain_data = ExtResource("17_8e0uq")
 chunk_size = 32
@@ -10535,6 +10665,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
 [connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/Close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/CameraToggle" to="UI" method="_on_camera_toggle_pressed"]
 [connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/Magic" to="UI" method="_on_magic_pressed"]
+[connection signal="toggled" from="UI/ScrollContainer/HBoxContainer/Build" to="UI" method="_on_build_toggled"]
 [connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/Vocalize" to="UI" method="_on_vocalize_pressed"]
 [connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/EmoteNod" to="UI" method="_on_emote_nod_pressed"]
 [connection signal="pressed" from="UI/ScrollContainer/HBoxContainer/EmoteRear" to="UI" method="_on_emote_rear_pressed"]
@@ -10544,4 +10675,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23, 0)
 [connection signal="pressed" from="UI/Panel/ScrollContainer/VBoxContainer/Logout/Join" to="." method="_on_join_pressed"]
 [connection signal="pressed" from="UI/Panel/ScrollContainer/VBoxContainer/Settings/OpenSettings" to="UI" method="_on_open_settings_pressed"]
 [connection signal="settings_changed" from="UI/Settings" to="." method="_on_settings_settings_changed"]
+[connection signal="pressed" from="UI/Build/BuildingBlocks/BuildButton" to="UI" method="_on_build_button_pressed"]
 [connection signal="body_entered" from="PartitionWorld/ClearYourSkin" to="EventsController" method="_on_clear_your_skin_body_entered"]

@@ -9,8 +9,6 @@ class_name GameCore
 # Player tickets
 #@export var tickets: Array[int] = []
 
-
-
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 # Called when the node enters the scene tree for the first time.
@@ -62,13 +60,20 @@ func client_login(id: int):
 		if id != 1:
 			players_list[id] = get_parent()._server_settings_protected[get_parent()._auth_order[id]]
 			rpc_id(id, "spawn_player", id, get_parent()._server_settings_protected[get_parent()._auth_order[id]])
+			await get_tree().physics_frame
+			for node in get_tree().get_nodes_in_group("ManualSynchronizator"):
+				if node is BuildingController:
+					node.rpc_id(id, "sync_properties", node.used_cells)
+				elif node is GardenHouse:
+					node.rpc_id(id, "sync_properties", node.color, node.height)
 			get_parent()._auth_order.erase(id)
 		else:
 			var default_settings: Dictionary = {
 				"name": "host",
 				"pelt": "default",
 				"deer_gender": false if rng.randi_range(0, 1) != 1 else true,
-				"position": [0.0, 23.0, 0.0]
+				"position": [0.0, 23.0, 0.0],
+				"mana": 0.0,
 			}
 			spawn_player(id, default_settings)
 
@@ -158,6 +163,17 @@ func initialize_graphics() -> void:
 				const WAIT_PER_PROBE: int = 18
 				for i in WAIT_PER_PROBE:
 					await get_tree().process_frame
+	
+	$StaticPlayer/Freecam/FreeCamera3D.fov = Settings.setting_res.fov
+	$StaticPlayer/Head/Camera3D.fov = Settings.setting_res.fov
 
 func _on_settings_settings_changed() -> void:
 	initialize_graphics()
+
+@rpc("any_peer", "call_local")
+func save_mana_preferences() -> void:
+	if get_tree().root.get_node("Main/Game").players_list.has(multiplayer.get_remote_sender_id()):
+		get_tree().root.get_node("Main/Game").players_list[multiplayer.get_remote_sender_id()]["mana"] = $Players.get_node(str(multiplayer.get_remote_sender_id())).mana
+		if get_tree().root.get_node("Main/Game").players_list[multiplayer.get_remote_sender_id()]["mana"] > float(get_parent().MANA_LIMIT) + 0.015625:
+			# Get out of here, cheater!
+			get_parent().rpc_id(multiplayer.get_remote_sender_id(), "kick")

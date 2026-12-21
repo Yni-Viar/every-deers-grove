@@ -175,3 +175,45 @@ msgstr "Quality"
 
 msgid "Q_BEST_QUALITY"
 msgstr "Best quality"
+
+msgid "FOV"
+msgstr "Field of view (in degrees): "
+
+msgid "MOUSE_SENSITIVITY"
+msgstr "Mouse sensitivity"
+
+msgid "BUILDING_INFO"
+msgstr "[i] Note, that your built props are getting removed after 12 real time hours."
+
+msgid "BUILDING_PROP"
+msgstr "Choose your prop:"
+
+msgid "BUILDING_ROTATION"
+msgstr "Rotation:"
+
+msgid "BUILD"
+msgstr "Build or destroy"
+
+msgid "PROP_DESTROY"
+msgstr "Destroy prop"
+
+msgid "PROP_WALL"
+msgstr "Wall"
+
+msgid "PROP_WINDOWWALL"
+msgstr "Wall with window"
+
+msgid "PROP_ENTRANCE"
+msgstr "Entrance"
+
+msgid "PROP_TABLE"
+msgstr "Table"
+
+msgid "PROP_MINITABLE"
+msgstr "Night table"
+
+msgid "PROP_VASE"
+msgstr "Vase"
+
+msgid "PROP_CHAIR"
+msgstr "Chair"

@@ -155,6 +155,16 @@ visible = false
 layout_mode = 2
 text = "HALF_RESOLUTION_INFO"
 
+[node name="FOVLabel" type="Label" parent="ScrollContainer/SettingsUI" unique_id=1142336211]
+layout_mode = 2
+
+[node name="FOV" type="HSlider" parent="ScrollContainer/SettingsUI" unique_id=54364592]
+layout_mode = 2
+min_value = 30.0
+max_value = 120.0
+value = 75.0
+ticks_on_borders = true
+
 [node name="HSeparator5" type="HSeparator" parent="ScrollContainer/SettingsUI" unique_id=405439181]
 layout_mode = 2
 
@@ -187,6 +197,18 @@ theme_override_font_sizes/font_size = 32
 text = "KEYBINDING"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MouseSensitivityLabel" type="Label" parent="ScrollContainer/SettingsUI" unique_id=3480927]
+layout_mode = 2
+text = "MOUSE_SENSITIVITY"
+
+[node name="MouseSensitivity" type="HSlider" parent="ScrollContainer/SettingsUI" unique_id=1474517220]
+layout_mode = 2
+min_value = 0.001
+max_value = 1.0
+step = 0.001
+value = 0.001
+ticks_on_borders = true
 
 [node name="GridContainer" type="GridContainer" parent="ScrollContainer/SettingsUI" unique_id=2071657998]
 custom_minimum_size = Vector2(768, 0)
@@ -250,7 +272,9 @@ layout_mode = 2
 [connection signal="toggled" from="ScrollContainer/SettingsUI/SSAO" to="ScrollContainer/SettingsUI" method="_on_ssao_toggled"]
 [connection signal="item_selected" from="ScrollContainer/SettingsUI/Tonemapper" to="ScrollContainer/SettingsUI" method="_on_tonemapper_item_selected"]
 [connection signal="toggled" from="ScrollContainer/SettingsUI/HalfResolution" to="ScrollContainer/SettingsUI" method="_on_half_resolution_toggled"]
+[connection signal="drag_ended" from="ScrollContainer/SettingsUI/FOV" to="ScrollContainer/SettingsUI" method="_on_fov_drag_ended"]
 [connection signal="drag_ended" from="ScrollContainer/SettingsUI/Music/MusicVolume" to="ScrollContainer/SettingsUI" method="_on_music_volume_drag_ended"]
+[connection signal="drag_ended" from="ScrollContainer/SettingsUI/MouseSensitivity" to="ScrollContainer/SettingsUI" method="_on_mouse_sensitivity_drag_ended"]
 [connection signal="pressed" from="ScrollContainer/SettingsUI/GridContainer/CButton" to="ScrollContainer/SettingsUI/GridContainer" method="_on_c_button_pressed"]
 [connection signal="pressed" from="ScrollContainer/SettingsUI/GridContainer/CRLButton" to="ScrollContainer/SettingsUI/GridContainer" method="_on_crl_button_pressed"]
 [connection signal="pressed" from="ScrollContainer/SettingsUI/GridContainer/CRRButton" to="ScrollContainer/SettingsUI/GridContainer" method="_on_crr_button_pressed"]

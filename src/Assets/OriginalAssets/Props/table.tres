@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://7i4jmmui7xqs"]
+
+[ext_resource type="Shader" uid="uid://dv6o1x0pu6ie5" path="res://Shaders/WoodShader/grain_wood.gdshader" id="1_jg0pq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jg0pq")
+shader_parameter/light_color = Color(0.7708395, 0.77083945, 0.77083945, 1)
+shader_parameter/dark_color = Color(0.585062, 0.585062, 0.5850621, 1)
+shader_parameter/ring_scale = 4.4
+shader_parameter/wave_scale = 8.454
+shader_parameter/random_scale = 4.6
+shader_parameter/noise_scale = 0.03

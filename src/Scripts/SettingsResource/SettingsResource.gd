@@ -14,7 +14,7 @@ enum Renderer {OPENGL, RD_MOBILE, RD_FORWARD_PLUS}
 ## Sound
 @export var sound: float = 1.0
 ## Mouse sensitivity
-@export var mouse_sensitivity: float = 0.05
+@export var mouse_sensitivity: float = 0.03125
 ## Glow setting
 @export var glow: bool = true
 ## Reflection probe setting
@@ -42,3 +42,5 @@ enum Renderer {OPENGL, RD_MOBILE, RD_FORWARD_PLUS}
 @export var beta_mode: bool = false
 ## Enables half resolution
 @export var half_resolution: bool = false
+## FOV
+@export var fov: float = 75.0

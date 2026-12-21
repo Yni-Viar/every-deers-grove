@@ -54,6 +54,19 @@ enum Abilities {
 						child.key = mob_pelt
 				if get_tree().root.get_node("Main/Game").players_list.has(int(name)):
 					get_tree().root.get_node("Main/Game").players_list[int(name)]["pelt"] = mob_pelt
+
+@export var mana: float = 0.0:
+	set(val):
+		if val <= get_tree().root.get_node("Main").MANA_LIMIT:
+			mana = val
+			if get_node_or_null("PlayerModels/PlayerModel") != null && mana != null:
+				if get_node("PlayerModels/PlayerModel").get_child_count() > 0:
+					for child in get_node("PlayerModels/PlayerModel").get_children():
+						if child is CustomDeerScript:
+							child.eye_emission = mana / get_tree().root.get_node("Main").MANA_LIMIT * 2
+			if get_tree().root.get_node_or_null("Main/Game/UI/ScrollContainer/HBoxContainer") != null && is_multiplayer_authority():
+				get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/Magic").disabled = false
+			get_tree().root.get_node("Main/Game").rpc_id(1, "save_mana_preferences")
 ## Speed
 @export var character_speed: float = 4.0
 ## Path to the skeleton. Used for LookAt IK function.
@@ -101,15 +114,6 @@ enum Abilities {
 			get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/EmoteRear").disabled = true if emote != Emote.NONE else false
 			get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/EmoteKick").disabled = true if emote != Emote.NONE else false
 
-@export var abilities: Abilities = Abilities.NONE:
-	set(val):
-		abilities = val
-		if get_tree().root.get_node_or_null("Main/Game/UI/ScrollContainer/HBoxContainer") != null && is_multiplayer_authority():
-			match abilities:
-				Abilities.MAGIC_BODY:
-					get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/Magic").disabled = false
-				_:
-					get_tree().root.get_node("Main/Game/UI/ScrollContainer/HBoxContainer/Magic").disabled = true
 ## Applies height bugfix
 @export var apply_height_bugfix: bool = false
 ## How much the height of character will be decreased
@@ -248,10 +252,10 @@ func on_map_updated(map: RID):
 ## Cast magic
 @rpc("any_peer", "call_local")
 func cast_ability(id: int, ability: Abilities) -> void:
-	if ability != abilities:
-		return
-	match abilities:
+	match ability:
 		Abilities.MAGIC_BODY:
+			if mana < 1:
+				return
 			if get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModels/PlayerModel") != null && get_node_or_null("PlayerModels/PlayerModel") != null:
 				if get_tree().root.get_node_or_null("Main/Game/Players/" + str(id) + "/PlayerModels/PlayerModel").get_child_count() > 0 && get_node("PlayerModels/PlayerModel").get_child_count() > 0:
 					# Wait for the first animation
@@ -261,11 +265,11 @@ func cast_ability(id: int, ability: Abilities) -> void:
 					var available_outfits: Array[String] = get_tree().root.get_node("Main/Game/Players/" + str(id) + "/PlayerModels/PlayerModel").get_child(0).custom_body_materials.keys()
 					#Cast it!
 					get_tree().root.get_node("Main/Game/Players/" + str(id)).mob_pelt = available_outfits[rng.randi_range(0, available_outfits.size() - 1)]
-					rpc("set_abilities", Abilities.NONE)
+					rpc_id(multiplayer.get_remote_sender_id(), "set_mana", mana - 1.0)
 
 @rpc("any_peer", "call_local")
 func cast_ability_effect(id: int, ability: Abilities) -> void:
-	match abilities:
+	match ability:
 		Abilities.MAGIC_BODY:
 			# First animation
 			for my_child in get_node("PlayerModels/PlayerModel").get_children():
@@ -308,9 +312,23 @@ func clear_magic() -> void:
 	mob_pelt = "default"
 
 @rpc("any_peer", "call_local")
-func set_abilities(ability: Abilities) -> void:
-	abilities = ability
-
-@rpc("any_peer", "call_local")
 func set_emote(emotion: Emote) -> void:
 	emote = emotion
+
+@rpc("any_peer", "call_local")
+func set_mana(mana_amount: float) -> void:
+	mana = mana_amount
+
+@rpc("any_peer", "call_local")
+func try_building(pos: Vector3i, rot_y: float, item_id: int) -> void:
+	if mana < 3.5:
+		return
+	get_tree().root.get_node("Main/Game/BuildingController").rpc("creation", pos, rot_y, item_id)
+	rpc_id(multiplayer.get_remote_sender_id(), "set_mana", mana - 3.5)
+
+@rpc("any_peer", "call_local")
+func try_destructing(pos: Vector3i) -> void:
+	if mana < 2.5:
+		return
+	get_tree().root.get_node("Main/Game/BuildingController").rpc("destruction", pos)
+	rpc_id(multiplayer.get_remote_sender_id(), "set_mana", mana - 2.5)

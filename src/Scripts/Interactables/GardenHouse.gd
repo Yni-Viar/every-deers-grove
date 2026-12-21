@@ -1,4 +1,5 @@
 extends InteractableStatic
+class_name GardenHouse
 
 const lower_house_pos: float = 8.6
 const upper_house_pos: float = 16.0
@@ -11,7 +12,11 @@ const upper_house_pos: float = 16.0
 func _ready() -> void:
 	if audio_to_play != null:
 		$InteractSound.stream = audio_to_play
-	colorful_joy(color, height)
+	colorful_joy(color, lerp(lower_house_pos, upper_house_pos, height))
+
+@rpc("any_peer", "call_local")
+func sync_properties(rng_color: Color, selected_height: float) -> void:
+	colorful_joy(rng_color, selected_height)
 #
 #
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -21,12 +26,12 @@ func _ready() -> void:
 func interact(player: Node3D, pos: Vector3):
 	if player is MovableNpc:
 		if player.is_multiplayer_authority():
-			rpc("colorful_joy", Color(randf(), randf(), randf()), inverse_lerp(lower_house_pos, upper_house_pos, pos.y))
+			rpc("colorful_joy", Color(randf(), randf(), randf()), pos.y)
 
 @rpc("any_peer", "call_local")
 func colorful_joy(rng_color: Color, rng_range: float):
 	color = rng_color
-	height = lerp(lower_house_pos, upper_house_pos, rng_range)
+	height = rng_range
 	if audio_to_play != null:
 		$InteractSound.pitch_scale = 0.5 + rng_range
 		$InteractSound.play()
