@@ -126,8 +126,6 @@ func feature_legality_checker(feature: String) -> bool:
 
 func error_handler(text: String):
 	OS.alert(text, "Error! Encountered no-eyed deer!")
-	var file: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
-	file.store_string("")
 	get_tree().quit(1)
 
 ## Set audio.

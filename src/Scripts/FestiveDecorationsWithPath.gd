@@ -14,6 +14,7 @@ func _ready() -> void:
 			node.progress_ratio = 1.0 / 64 * i
 
 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta: float) -> void:
 #	pass

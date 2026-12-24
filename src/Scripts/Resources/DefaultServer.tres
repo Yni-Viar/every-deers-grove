@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_8h28o")
+ports = [7977, 7978, 7979, 7980]
 metadata/_custom_type_script = "uid://c6nrklhmgef2j"

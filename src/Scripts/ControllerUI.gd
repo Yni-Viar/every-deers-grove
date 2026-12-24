@@ -25,13 +25,14 @@ func _input(event: InputEvent) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	var abilities: float = get_tree().root.get_node("Main/Game/StaticPlayer").get_player_abilities()
-	$ScrollContainer/HBoxContainer/Magic.disabled = true if abilities < 1.0 else false
-	$ScrollContainer/HBoxContainer/Build.disabled = true if abilities < 3.5 else false
-	var emote: MovableNpc.Emote = get_tree().root.get_node("Main/Game/StaticPlayer").get_player_emotions()
-	$ScrollContainer/HBoxContainer/EmoteNod.disabled = true if emote == MovableNpc.Emote.NOD else false
-	$ScrollContainer/HBoxContainer/EmoteRear.disabled = true if emote == MovableNpc.Emote.REAR else false
-	$ScrollContainer/HBoxContainer/EmoteKick.disabled = true if emote == MovableNpc.Emote.KICK else false
+	if DisplayServer.get_name() != "headless" && !OS.has_feature("dedicated_server"):
+		var abilities: float = get_tree().root.get_node("Main/Game/StaticPlayer").get_player_abilities()
+		$ScrollContainer/HBoxContainer/Magic.disabled = true if abilities < 1.0 else false
+		$ScrollContainer/HBoxContainer/Build.disabled = true if abilities < 3.5 else false
+		var emote: MovableNpc.Emote = get_tree().root.get_node("Main/Game/StaticPlayer").get_player_emotions()
+		$ScrollContainer/HBoxContainer/EmoteNod.disabled = true if emote == MovableNpc.Emote.NOD else false
+		$ScrollContainer/HBoxContainer/EmoteRear.disabled = true if emote == MovableNpc.Emote.REAR else false
+		$ScrollContainer/HBoxContainer/EmoteKick.disabled = true if emote == MovableNpc.Emote.KICK else false
 
 
 func _on_camera_toggle_pressed() -> void:

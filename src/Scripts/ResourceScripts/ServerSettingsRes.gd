@@ -5,4 +5,6 @@ class_name ServerSettings
 
 @export var port: int = 7977
 
+@export var ports: PackedInt32Array = [7977]
+
 @export var max_players: int = 20

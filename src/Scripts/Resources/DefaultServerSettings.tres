@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_nq0h1")
+ports = [7977, 7978, 7979, 7980]
+max_players = 32
 metadata/_custom_type_script = "uid://c6nrklhmgef2j"

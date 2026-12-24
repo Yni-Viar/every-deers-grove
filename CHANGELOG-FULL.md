@@ -1,6 +1,11 @@
 # Creator's Grove changelog
 ## Alpha
 
+### v0.4.0 (Christmas update, 2026.11.24)
+
+- Added support for dedicated servers.
+- Fixed Christmas day and New Year have summer trees.
+
 ### v0.3.0 (Winter solstice 2026 update, 2026.12.21)
 
 - Fixed desync when connecting

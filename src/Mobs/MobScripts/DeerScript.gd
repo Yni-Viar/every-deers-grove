@@ -60,41 +60,42 @@ func set_eye_emission():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if get_node_or_null(get_tree().root.get_node("Main/Game/StaticPlayer").target_puppet_path) == null:
-		Settings.error_handler("Player is missing!")
-	elif get_node(get_tree().root.get_node("Main/Game/StaticPlayer").target_puppet_path).global_position.distance_to(global_position) < 64.0 && !custom_emote_playing:
-		match current_state:
-			MovableNpc.State.IDLE:
-				if animation_tree.get("parameters/AwakeState/current_state") == "sleep":
-					animation_tree.set("parameters/AwakeState/transition_request", "awake")
-				if !is_zero_approx(animation_tree.get("parameters/StateMachine/blend_amount")):
-					animation_tree.set("parameters/StateMachine/blend_amount", move_toward(animation_tree.get("parameters/StateMachine/blend_amount"), 0.0, 4 * delta))
-				if !is_equal_approx(animation_tree.get("parameters/MotionStateMachine/blend_amount"), -1.0):
-					animation_tree.set("parameters/MotionStateMachine/blend_amount", move_toward(animation_tree.get("parameters/MotionStateMachine/blend_amount"), -1.0, 2 * delta))
-			MovableNpc.State.WALKING:
-				if animation_tree.get("parameters/AwakeState/current_state") == "sleep":
-					animation_tree.set("parameters/AwakeState/transition_request", "awake")
-				if !is_equal_approx(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0):
-					animation_tree.set("parameters/StateMachine/blend_amount", move_toward(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0, 4 * delta))
-				if !is_equal_approx(animation_tree.get("parameters/MotionStateMachine/blend_amount"), -1.0):
-					animation_tree.set("parameters/MotionStateMachine/blend_amount", move_toward(animation_tree.get("parameters/MotionStateMachine/blend_amount"), -1.0, 2 * delta))
-			MovableNpc.State.RUNNING:
-				if animation_tree.get("parameters/AwakeState/current_state") == "sleep":
-					animation_tree.set("parameters/AwakeState/transition_request", "awake")
-				if !is_equal_approx(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0):
-					animation_tree.set("parameters/StateMachine/blend_amount", move_toward(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0, 4 * delta))
-				if !is_equal_approx(animation_tree.get("parameters/MotionStateMachine/blend_amount"), 0.0):
-					animation_tree.set("parameters/MotionStateMachine/blend_amount", move_toward(animation_tree.get("parameters/MotionStateMachine/blend_amount"), 0.0, 2 * delta))
-			MovableNpc.State.SPRINTING:
-				if animation_tree.get("parameters/AwakeState/current_state") == "sleep":
-					animation_tree.set("parameters/AwakeState/transition_request", "awake")
-				if !is_equal_approx(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0):
-					animation_tree.set("parameters/StateMachine/blend_amount", move_toward(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0, 4 * delta))
-				if !is_equal_approx(animation_tree.get("parameters/MotionStateMachine/blend_amount"), 1.0):
-					animation_tree.set("parameters/MotionStateMachine/blend_amount", move_toward(animation_tree.get("parameters/MotionStateMachine/blend_amount"), 1.0, 2 * delta))
-			MovableNpc.State.SLEEPING:
-				if animation_tree.get("parameters/AwakeState/current_state") == "awake":
-					animation_tree.set("parameters/AwakeState/transition_request", "sleep")
+	if DisplayServer.get_name() != "headless" && !OS.has_feature("dedicated_server"):
+		if get_node_or_null(get_tree().root.get_node("Main/Game/StaticPlayer").target_puppet_path) == null:
+			Settings.error_handler("Player is missing!")
+		elif get_node(get_tree().root.get_node("Main/Game/StaticPlayer").target_puppet_path).global_position.distance_to(global_position) < 64.0 && !custom_emote_playing:
+			match current_state:
+				MovableNpc.State.IDLE:
+					if animation_tree.get("parameters/AwakeState/current_state") == "sleep":
+						animation_tree.set("parameters/AwakeState/transition_request", "awake")
+					if !is_zero_approx(animation_tree.get("parameters/StateMachine/blend_amount")):
+						animation_tree.set("parameters/StateMachine/blend_amount", move_toward(animation_tree.get("parameters/StateMachine/blend_amount"), 0.0, 4 * delta))
+					if !is_equal_approx(animation_tree.get("parameters/MotionStateMachine/blend_amount"), -1.0):
+						animation_tree.set("parameters/MotionStateMachine/blend_amount", move_toward(animation_tree.get("parameters/MotionStateMachine/blend_amount"), -1.0, 2 * delta))
+				MovableNpc.State.WALKING:
+					if animation_tree.get("parameters/AwakeState/current_state") == "sleep":
+						animation_tree.set("parameters/AwakeState/transition_request", "awake")
+					if !is_equal_approx(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0):
+						animation_tree.set("parameters/StateMachine/blend_amount", move_toward(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0, 4 * delta))
+					if !is_equal_approx(animation_tree.get("parameters/MotionStateMachine/blend_amount"), -1.0):
+						animation_tree.set("parameters/MotionStateMachine/blend_amount", move_toward(animation_tree.get("parameters/MotionStateMachine/blend_amount"), -1.0, 2 * delta))
+				MovableNpc.State.RUNNING:
+					if animation_tree.get("parameters/AwakeState/current_state") == "sleep":
+						animation_tree.set("parameters/AwakeState/transition_request", "awake")
+					if !is_equal_approx(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0):
+						animation_tree.set("parameters/StateMachine/blend_amount", move_toward(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0, 4 * delta))
+					if !is_equal_approx(animation_tree.get("parameters/MotionStateMachine/blend_amount"), 0.0):
+						animation_tree.set("parameters/MotionStateMachine/blend_amount", move_toward(animation_tree.get("parameters/MotionStateMachine/blend_amount"), 0.0, 2 * delta))
+				MovableNpc.State.SPRINTING:
+					if animation_tree.get("parameters/AwakeState/current_state") == "sleep":
+						animation_tree.set("parameters/AwakeState/transition_request", "awake")
+					if !is_equal_approx(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0):
+						animation_tree.set("parameters/StateMachine/blend_amount", move_toward(animation_tree.get("parameters/StateMachine/blend_amount"), 1.0, 4 * delta))
+					if !is_equal_approx(animation_tree.get("parameters/MotionStateMachine/blend_amount"), 1.0):
+						animation_tree.set("parameters/MotionStateMachine/blend_amount", move_toward(animation_tree.get("parameters/MotionStateMachine/blend_amount"), 1.0, 2 * delta))
+				MovableNpc.State.SLEEPING:
+					if animation_tree.get("parameters/AwakeState/current_state") == "awake":
+						animation_tree.set("parameters/AwakeState/transition_request", "sleep")
 
 func emotion_animation() -> void:
 	if custom_emote_playing:

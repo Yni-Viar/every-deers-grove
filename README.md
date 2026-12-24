@@ -5,7 +5,7 @@ This prototype is an online/multiplayer deer game, inspired by The Endless Fores
 
 ## What's work
 
-- Multiplayer
+- Multiplayer + dedicated server support (latter not included in downloads - you have to [build it from sources (click for a tutorial)](./CONTRIBUTING.md))
 - Authentication and saving player data
 - Body magic
 - Map seamless looping.

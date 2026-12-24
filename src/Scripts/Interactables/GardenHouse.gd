@@ -35,7 +35,8 @@ func colorful_joy(rng_color: Color, rng_range: float):
 	if audio_to_play != null:
 		$InteractSound.pitch_scale = 0.5 + rng_range
 		$InteractSound.play()
-	var color_shader: ShaderMaterial = mesh.mesh.surface_get_material(0)
-	color_shader.set_shader_parameter("lower_color", color)
-	color_shader.set_shader_parameter("height", height)
-	mesh.mesh.surface_set_material(0, color_shader)
+	if DisplayServer.get_name() != "headless" && !OS.has_feature("dedicated_server"):
+		var color_shader: ShaderMaterial = mesh.mesh.surface_get_material(0)
+		color_shader.set_shader_parameter("lower_color", color)
+		color_shader.set_shader_parameter("height", height)
+		mesh.mesh.surface_set_material(0, color_shader)

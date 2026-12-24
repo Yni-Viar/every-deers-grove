@@ -13,6 +13,9 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	_on_load()
+
+func _on_load() -> void:
 	RenderingServer.viewport_set_measure_render_time(get_tree().root.get_viewport_rid(), true)
 	if multiplayer.is_server():
 		## Server methods
@@ -72,7 +75,7 @@ func client_login(id: int):
 				"name": "host",
 				"pelt": "default",
 				"deer_gender": false if rng.randi_range(0, 1) != 1 else true,
-				"position": [0.0, 23.0, 0.0],
+				"position": [0.0, 1.0, 0.0] if DisplayServer.get_name() == "headless" else [0.0, 23.0, 0.0],
 				"mana": 0.0,
 			}
 			spawn_player(id, default_settings)

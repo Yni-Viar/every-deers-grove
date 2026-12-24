@@ -23,7 +23,7 @@ const PREDEFINED_USERS: Dictionary = {
 	}
 }
 
-const DATA_COMPATIBILITY: PackedInt64Array = [0, 3, 0]
+const DATA_COMPATIBILITY: PackedInt64Array = [0, 4, 0]
 
 const LOAD_SINGLE_THREADED_FALLBACK: bool = true
 
@@ -38,10 +38,11 @@ var _auth_order: Dictionary[int, String] = {}
 
 ## Need for networking
 var peer: ENetMultiplayerPeer
+
 ## Scene file path
 const scene_to_load: String = "res://Scenes/Game.tscn"
 ## need for loading screen
-var loading: bool = false
+#var loading: bool = false
 ## Player name
 var player_name: String = ""
 ## Password
@@ -49,51 +50,88 @@ var password: String = ""
 
 var state: State = State.NONE
 
+var temp: FileAccess
+
+var temp_counter: float = 1.0
+
 var aes = AESContext.new()
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	_on_load()
+
+func _on_load():
 	#load settings
 	if FileAccess.file_exists("user://server_settings.json"):
 		server_settings = ResourceStorage.load_resource("user://server_settings.json", "ServerSettings")
 	else:
 		server_settings = load("res://Scripts/Resources/DefaultServerSettings.tres")
 		ResourceStorage.save_resource("user://server_settings.json", server_settings)
-	if FileAccess.file_exists("user://server_is_active.txt") && OS.get_name() != "Android":
-		var file: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.READ)
-		if file.get_as_text() == "Server":
+	if DisplayServer.get_name() == "headless" || OS.has_feature("dedicated_server"):
+		print("Launching server...")
+		if !server_settings.ports.is_empty():
+			var attempts: int = 0
+			for port in server_settings.ports:
+				if FileAccess.file_exists("user://grove-lock-" + str(port) + ".lock"):
+					if Time.get_unix_time_from_system() - FileAccess.get_modified_time("user://grove-lock-" + str(port) + ".lock") < 2:
+						attempts += 1
+						continue
+					else:
+						break
+				else:
+					break
+			if attempts == server_settings.ports.size():
+				print("[ERROR] Could not launch any instance of the game")
+			else:
+				host(server_settings.ports[attempts])
+		else:
+			print("[ERROR] You need to set up available ports in user://server_settings.json")
+	elif FileAccess.file_exists("user://grove-lock-" + str(server_settings.port) + ".lock") && OS.get_name() != "Android":
+		if Time.get_unix_time_from_system() - FileAccess.get_modified_time("user://grove-lock-" + str(server_settings.port) + ".lock") < 2.0:
+			print("Cannot launch 2 or more instances of every deer's grove!!!")
 			$Control.show()
 		else:
-			host()
+			host(server_settings.port)
 	else:
-		host()
-
+		host(server_settings.port)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if loading:
-		var progress: Array
-		var status = ResourceLoader.load_threaded_get_status(scene_to_load, progress)
-		match status:
-			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-				pass
-				#get_tree().root.get_node("Main/LoadingScreen/MainPanel/ProgressBar").value = progress[0] * 100
-			ResourceLoader.THREAD_LOAD_LOADED:
-				#get_tree().root.get_node("Main/LoadingScreen/MainPanel/ProgressBar").value = 100
-				prepare_level(ResourceLoader.load_threaded_get(scene_to_load))
-			ResourceLoader.THREAD_LOAD_FAILED:
-				Console.print_error("Could not load...", true)
+func _physics_process(delta: float) -> void:
+	if temp != null:
+		if temp_counter > 0.0:
+			temp_counter -= delta
+		else:
+			temp.store_8(ord(' '))
+			temp.flush()
+			temp_counter = 1.0
+	#if loading:
+	#	var progress: Array
+	#	var status = ResourceLoader.load_threaded_get_status(scene_to_load, progress)
+	#	match status:
+	#		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	#			pass
+	#			#get_tree().root.get_node("Main/LoadingScreen/MainPanel/ProgressBar").value = progress[0] * 100
+	#		ResourceLoader.THREAD_LOAD_LOADED:
+	#			#get_tree().root.get_node("Main/LoadingScreen/MainPanel/ProgressBar").value = 100
+	#			prepare_level(ResourceLoader.load_threaded_get(scene_to_load))
+	#		ResourceLoader.THREAD_LOAD_FAILED:
+	#			Console.print_error("Could not load...", true)
 
 ## General host method.
-func host():
+func host(port: int):
+	if OS.get_name() != "Android":
+		temp = FileAccess.open("user://grove-lock-" + str(port) + ".lock", FileAccess.WRITE_READ)
+		temp.store_8(0)
 	#prevent crashes
 	if state != State.NONE:
-		$Control.show()
+		if DisplayServer.get_name() != "headless" && !OS.has_feature("dedicated_server"):
+			$Control.show()
 		return
+	print("Initializing server...")
 	peer = ENetMultiplayerPeer.new()
-	peer.create_server(server_settings.port, server_settings.max_players)
+	peer.create_server(port, server_settings.max_players)
 	if FileAccess.file_exists("user://server_settings_internal.bin"):
 		var internal_data: FileAccess = FileAccess.open("user://server_settings_internal.bin", FileAccess.READ)
 		_server_settings_internal = internal_data.get_buffer(internal_data.get_length())
@@ -112,6 +150,7 @@ func host():
 			save_player_data()
 	else:
 		save_player_data()
+	print("Starting server...")
 	multiplayer.multiplayer_peer = peer
 	# This goes after `multiplayer.multiplayer_peer = peer`.
 	multiplayer.auth_timeout = 16.0
@@ -170,10 +209,11 @@ func host():
 			multiplayer.complete_auth(peer_id)
 	multiplayer.peer_connected.connect(add_player_server)
 	#multiplayer.peer_disconnected.connect(remove_player)
-	load_game(scene_to_load)
-	if OS.get_name() != "Android":
-		var file_signal: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
-		file_signal.store_string("Server")
+	print("Server started, loading game scene...")
+	#if DisplayServer.get_name() != "headless" && !OS.has_feature("dedicated_server"):
+	load_game()
+	#else:
+	#	$Game._on_load()
 	state = State.HOST
 ## General join method.
 func join():
@@ -208,28 +248,28 @@ func join():
 ## Loads the game server-side.
 ## NOT to be confused with LoadLevel, LoadGame is a serverside function, while LoadLevel - clientside.
 ## Both needed to spawn a level to every player via Multiplayer Spawner.
-func load_game(path: String):
+func load_game():
 	if multiplayer.is_server():
-		call_deferred("load_level", path)
+		call_deferred("prepare_level")
 
 ## First part of client-side loading
-func load_level(path: String):
+#func load_level(path: String):
 	# Used in case of encountering Godot bug
-	if !LOAD_SINGLE_THREADED_FALLBACK:
-		ResourceLoader.load_threaded_request(path)
-		loading = true
-	else:
-		prepare_level(load(path))
+	#if !LOAD_SINGLE_THREADED_FALLBACK:
+	#	ResourceLoader.load_threaded_request(path)
+	#	loading = true
+	#else:
+	#prepare_level(path)
 
 ## First part of client-side loading
-func prepare_level(scene: PackedScene):
+func prepare_level():
 	if get_node_or_null("Game") != null:
 		for node in get_node("Game").get_children():
 			get_node("Game").remove_child(node)
 			node.queue_free()
 		get_node("Game").queue_free()
-	loading = false
-	add_child(scene.instantiate(), true)
+	#loading = false
+	add_child(load("res://Scenes/Game.tscn").instantiate(), true)
 
 ## Emitted when successfully connected to server.
 func connected_to_server():
@@ -251,7 +291,7 @@ func server_disconnected():
 	peer.close()
 	if get_node_or_null("Game") != null:
 		get_node("Game").queue_free()
-	loading = false
+	#loading = false
 	Console.print_info("You are disconnected from the server.", true)
 	$Control.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -279,8 +319,6 @@ func _notification(what: int) -> void:
 func exit() -> void:
 	if !multiplayer.is_server():
 		server_disconnected()
-	var file: FileAccess = FileAccess.open("user://server_is_active.txt", FileAccess.WRITE)
-	file.store_string("")
 	get_tree().quit()
 
 func add_player_server(id: int):
