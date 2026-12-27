@@ -1,4 +1,4 @@
-# Every deer's grove
+# every deer's grove
 This prototype is an online/multiplayer deer game, inspired by The Endless Forest by ToT.
 
 ⚠️ This work **may be unstable**, since it is a prototype.
