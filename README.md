@@ -39,7 +39,7 @@ This prototype is an online/multiplayer deer game, inspired by The Endless Fores
 
 ## License
 
-Made by Yni Viar
+Code and most original assets - Copyright (c) Yni Viar, 2026
 Licensed under:
 - GPLv3 as the code (or MIT License for separate parts)
 - CC-BY 4.0 for most assets, not listed here.
@@ -51,11 +51,7 @@ upon Vixie/xx art.
 (c) Yni Viar, Vixie/xx
 Licensed under CC-BY-SA 4.0
 
----
-
-Third-party components
-
----
+### Third-party components
 
 Godot Engine
 (c) Godot Engine contributors
@@ -118,3 +114,5 @@ Copyright 2020 Adam Viola
 Licensed under MIT License
 
 ---
+
+The project also has CC0 assets, authors of which are saved in source code file names.
