@@ -39,7 +39,7 @@ This prototype is an online/multiplayer deer game, inspired by The Endless Fores
 
 ## License
 
-Code and most original assets - Copyright (c) Yni Viar, 2026
+Code and most original assets - Copyright (c) Yni Viar, 2026-2027
 Licensed under:
 - GPLv3 as the code (or MIT License for separate parts)
 - CC-BY 4.0 for most assets, not listed here.

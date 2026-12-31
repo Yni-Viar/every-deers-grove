@@ -1,7 +1,13 @@
 # Creator's Grove changelog
 ## Alpha
 
-### v0.4.0 (Christmas update, 2026.11.24)
+### v0.4.1 (New Year update, 2027.01.01)
+
+- Clearing your magic might turn you into a woman for 60 seconds (happens in 1/32 chance)
+- Increased default server settings to max 64 players. (You can change these settings anytime by editing server config in application data)
+- Update copyrights to 2027.
+
+### v0.4.0 (Christmas update, 2026.12.24)
 
 - Added support for dedicated servers.
 - Fixed Christmas day and New Year have summer trees.

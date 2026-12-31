@@ -332,3 +332,10 @@ func try_destructing(pos: Vector3i) -> void:
 		return
 	get_tree().root.get_node("Main/Game/BuildingController").rpc("destruction", pos)
 	rpc_id(multiplayer.get_remote_sender_id(), "set_mana", mana - 2.5)
+
+@rpc("any_peer", "call_local")
+func become_human_for_little() -> void:
+	var prev_mob_res: String = mob_res
+	mob_res = "res://Mobs/MobPrefabs/StylizedWoman_OWN/woman.tscn"
+	await get_tree().create_timer(60.0).timeout
+	mob_res = prev_mob_res
